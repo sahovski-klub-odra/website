@@ -301,8 +301,8 @@ dialog.lightbox.is-zoomed [data-lb-img]:active { cursor: grabbing; }
 dialog.lightbox .lb-zoom { will-change: transform; transform-origin: 50% 50%; }
 dialog.lightbox .lb-zoom.is-animating { transition: transform .28s cubic-bezier(.2, .7, .2, 1); }
 dialog.lightbox .lb-zoom-out { display: none; }
-dialog.lightbox [aria-pressed='true'] .lb-zoom-in { display: none; }
-dialog.lightbox [aria-pressed='true'] .lb-zoom-out { display: block; }
+dialog.lightbox [data-next='out'] .lb-zoom-in { display: none; }
+dialog.lightbox [data-next='out'] .lb-zoom-out { display: block; }
 dialog.lightbox [aria-pressed='true'] { color: var(--color-gold); }
 /* while a photo is zoomed, the caption and the arrows step aside */
 dialog.lightbox.is-zoomed [data-lb-caption] { opacity: 0; }

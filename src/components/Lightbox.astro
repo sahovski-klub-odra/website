@@ -142,7 +142,10 @@ const t = useTranslations(Astro.props.lang);
     zoomBox.style.transform = scale === 1 ? '' : `translate3d(${tx}px, ${ty}px, 0) scale(${scale})`;
     dlg.classList.toggle('is-zoomed', scale > 1);
     zoomBtn.setAttribute('aria-pressed', String(scale > 1));
-    zoomBtn.setAttribute('aria-label', scale > 1 ? 'Vrati na normalnu veličinu' : 'Povećaj fotografiju');
+    // the icon shows what the NEXT click does: "+" while it can still zoom in, "−" only at full zoom
+    const zoomsOut = scale >= MAX;
+    zoomBtn.dataset.next = zoomsOut ? 'out' : 'in';
+    zoomBtn.setAttribute('aria-label', zoomsOut ? 'Vrati na normalnu veličinu' : 'Povećaj fotografiju');
   }
   /** zoom to `next`, keeping the point (px, py) of the screen where it is */
   function setZoom(next: number, px?: number, py?: number) {
