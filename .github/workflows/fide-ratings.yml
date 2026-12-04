@@ -4,14 +4,15 @@ name: Update FIDE ratings
 # standard, rapid and blitz ratings of every member with a FIDE ID in src/data/members.json,
 # commits the change and redeploys the site. Nothing else in the member list is touched.
 #
-# Runs on the 1st of every month (and again on the 3rd, in case FIDE published late – a run with
-# no changes does nothing). Can also be started by hand: Actions → "Update FIDE ratings" → Run workflow.
+# Runs on the 1st of every month and again on the 3rd and 7th (in case FIDE published late or its
+# download server was too slow – a run with no changes does nothing). Can also be started by hand: Actions → "Update FIDE ratings" → Run workflow.
 # A push that changes this workflow or the script only does a test run (nothing is saved).
 
 on:
   schedule:
     - cron: '37 11 1 * *'
     - cron: '37 11 3 * *'
+    - cron: '37 11 7 * *'
   workflow_dispatch:
     inputs:
       dry_run:
@@ -36,11 +37,11 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 60
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
           node-version-file: .nvmrc
           cache: npm
@@ -48,11 +49,19 @@ jobs:
       - run: npm ci
 
       - name: Download the FIDE rating list
+        # The FIDE server is often very slow at the start of the month. A stalled download (less than
+        # 20 kB/s for a minute) is aborted and retried; if the XML list keeps failing, the smaller TXT
+        # list is tried. The script reads either format.
         run: |
-          curl -fsSL --retry 3 --retry-delay 20 -m 600 -o "$RUNNER_TEMP/fide.zip" https://ratings.fide.com/download/players_list_xml.zip
+          get() {
+            curl -fSL --connect-timeout 30 --speed-limit 20000 --speed-time 60 -m 1200 \
+              --retry 4 --retry-all-errors --retry-delay 45 -o "$RUNNER_TEMP/fide.zip" "$1"
+          }
+          get https://ratings.fide.com/download/players_list_xml.zip \
+            || get https://ratings.fide.com/download/players_list.zip
           unzip -o -q "$RUNNER_TEMP/fide.zip" -d "$RUNNER_TEMP/fide"
           ls -la "$RUNNER_TEMP/fide"
-          echo "FIDE_LIST=$(ls "$RUNNER_TEMP"/fide/*.xml | head -1)" >> "$GITHUB_ENV"
+          echo "FIDE_LIST=$(ls "$RUNNER_TEMP"/fide/*.xml "$RUNNER_TEMP"/fide/*.txt 2>/dev/null | head -1)" >> "$GITHUB_ENV"
 
       - name: Update ratings
         run: npx tsx scripts/update-fide-ratings.ts "$FIDE_LIST" ${{ (github.event_name == 'push' || inputs.dry_run) && '--dry-run' || '' }}
