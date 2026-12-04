@@ -73,8 +73,9 @@ jobs:
       - name: Build static website
         run: node scripts/copy-vendor-assets.mjs && npx astro build && node scripts/check-admin-config.mjs
         env:
-          # https://user.github.io (project site) or https://www.your-domain.hr (custom domain)
-          SITE_URL: ${{ steps.pages.outputs.origin }}
+          # https://user.github.io (project site) or https://your-domain.hr (custom domain);
+          # always https – GitHub reports http:// for a new custom domain until "Enforce HTTPS" is ticked
+          SITE_URL: ${{ format('https://{0}', steps.pages.outputs.host) }}
           # "/repo-name" for a project site, "" for a custom domain or user site
           BASE_PATH: ${{ steps.pages.outputs.base_path }}/
           # optional – OAuth helper URL for the CMS GitHub button (Settings → Secrets and variables → Variables)
