@@ -5,7 +5,7 @@ description: "Seniori – II. ekipa, 3.kolo Protekle nedjelje, 12. travnja, drug
 pubDate: 2026-04-13T18:57:32Z
 image: "./odra-maksimir.jpg"
 categories: ["Klupske vijesti"]
-tags: []
+tags: ["II. ekipa seniori"]
 translationKey: "wp-8620"
 wordpress:
   id: 8620

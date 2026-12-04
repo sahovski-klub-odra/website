@@ -6,7 +6,7 @@ pubDate: 2025-04-01T21:33:15Z
 updatedDate: 2025-05-28T09:25:43Z
 image: "./unnamed-1-1-min.jpg"
 categories: ["Klupske vijesti", "Sokolsky (1.b4)"]
-tags: []
+tags: ["II. ekipa seniori"]
 translationKey: "wp-8042"
 wordpress:
   id: 8042

@@ -1,0 +1,6 @@
+---
+import NewsListView from '../../../../views/NewsListView.astro';
+import { tagPages } from '../../../../lib/static-paths';
+export const getStaticPaths = () => tagPages('hr');
+---
+<NewsListView {...(Astro.props as any)} />

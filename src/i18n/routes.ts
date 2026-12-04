@@ -35,6 +35,8 @@ export const newsPagePath = (lang: Lang, page: number) =>
   page <= 1 ? routes.news[lang] : `${routes.news[lang]}stranica/${page}/`;
 export const categoryPath = (lang: Lang, cat: string, page = 1) =>
   `${routes.news[lang]}kategorija/${cat}/${page > 1 ? `${page}/` : ''}`;
+export const tagPath = (lang: Lang, tag: string, page = 1) =>
+  `${routes.news[lang]}oznaka/${tag}/${page > 1 ? `${page}/` : ''}`;
 export const albumPath = (lang: Lang, album: string) => `${routes.gallery[lang]}${album}/`;
 export const rssPath = (_lang: Lang) => '/rss.xml';
 export const searchIndexPath = (_lang: Lang) => '/search-index.json';

@@ -5,7 +5,7 @@ description: "Seniori – II. ekipa, 7.kolo Protekle nedjelje ŠK Odra II gostov
 pubDate: 2025-09-18T15:40:44Z
 image: "./f302b510-bdb9-47d5-bc46-4a66575c9b00.jpg"
 categories: ["Klupske vijesti"]
-tags: []
+tags: ["II. ekipa seniori"]
 translationKey: "wp-8319"
 wordpress:
   id: 8319

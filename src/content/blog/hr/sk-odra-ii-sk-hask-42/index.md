@@ -6,7 +6,7 @@ pubDate: 2025-03-17T10:05:11Z
 updatedDate: 2025-05-28T09:26:19Z
 image: "./mlaka.jpg"
 categories: ["Klupske vijesti"]
-tags: []
+tags: ["II. ekipa seniori"]
 translationKey: "wp-7971"
 wordpress:
   id: 7971

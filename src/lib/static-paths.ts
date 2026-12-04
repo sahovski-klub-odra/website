@@ -32,6 +32,21 @@ export async function categoryPages(lang: Lang) {
   });
 }
 
+/** /novosti/oznaka/<tag>/ – every article with that tag (Oznake in the CMS), newest first */
+export async function tagPages(lang: Lang) {
+  const posts = await postsForListing(lang);
+  const cats = await categoriesFor(lang);
+  const tags = new Map<string, string>();
+  for (const p of posts) for (const tag of p.data.tags) if (slugify(tag)) tags.set(slugify(tag), tags.get(slugify(tag)) ?? tag);
+  return [...tags].flatMap(([slug, name]) => {
+    const tagged = posts.filter((p) => p.data.tags.some((tg) => slugify(tg) === slug));
+    return paginate(tagged).map(({ page, pages, items }) => ({
+      params: { tag: slug, page: page > 1 ? String(page) : undefined },
+      props: { lang, posts: items, page, pages, categories: cats, category: { name, slug }, kind: 'tag' as const },
+    }));
+  });
+}
+
 export async function postPages(lang: Lang) {
   return (await postsByLang(lang)).map((post) => ({ params: { slug: postSlug(post) }, props: { post } }));
 }

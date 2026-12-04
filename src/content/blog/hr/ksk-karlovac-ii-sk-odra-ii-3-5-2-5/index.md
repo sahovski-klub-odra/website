@@ -6,7 +6,7 @@ pubDate: 2025-05-01T14:20:38Z
 updatedDate: 2025-05-28T09:25:27Z
 image: "./karlovac.png"
 categories: ["Klupske vijesti"]
-tags: []
+tags: ["II. ekipa seniori"]
 translationKey: "wp-8188"
 wordpress:
   id: 8188

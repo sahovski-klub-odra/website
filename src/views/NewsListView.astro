@@ -1,5 +1,5 @@
 ---
-/** Blog archive – used for /novosti/, /novosti/stranica/N/ and category pages */
+/** Blog archive – used for /novosti/, /novosti/stranica/N/, category pages and tag pages (kind: 'tag') */
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHeader from '../components/PageHeader.astro';
 import BlogCard from '../components/BlogCard.astro';
@@ -7,7 +7,7 @@ import Pagination from '../components/Pagination.astro';
 import Icon from '../components/Icon.astro';
 import type { Post } from '../lib/blog';
 import { useTranslations, type Lang } from '../i18n/ui';
-import { routes, withBase, categoryPath, newsPagePath } from '../i18n/routes';
+import { routes, withBase, categoryPath, newsPagePath, tagPath } from '../i18n/routes';
 
 interface Props {
   lang: Lang;
@@ -16,19 +16,24 @@ interface Props {
   pages: number;
   categories: { name: string; slug: string; count: number }[];
   category?: { name: string; slug: string };
+  /** 'tag' = a tag (Oznaka) page: same list, other label and URLs */
+  kind?: 'category' | 'tag';
 }
-const { lang, posts, page, pages, categories, category } = Astro.props;
+const { lang, posts, page, pages, categories, category, kind = 'category' } = Astro.props;
 const t = useTranslations(lang);
-const hrefFor = (n: number) => (category ? categoryPath(lang, category.slug, n) : newsPagePath(lang, n));
+const isTag = kind === 'tag';
+const hrefFor = (n: number) =>
+  category ? (isTag ? tagPath(lang, category.slug, n) : categoryPath(lang, category.slug, n)) : newsPagePath(lang, n);
+const eyebrow = category ? (isTag ? t('news.tag') : t('news.category')) : undefined;
 const title = category ? category.name : t('news.title');
 const pageSuffix = page > 1 ? ` – ${t('news.page')} ${page}` : '';
 ---
 <BaseLayout rails lang={lang}
   title={`${title}${pageSuffix}`}
-  description={category ? `${t('news.category')}: ${category.name}. ${t('news.intro')}` : t('news.intro')}
+  description={category ? `${eyebrow}: ${category.name}. ${t('news.intro')}` : t('news.intro')}
   section="news"
 >
-  <PageHeader title={title} intro={category ? undefined : t('news.intro')} eyebrow={category ? t('news.category') : undefined}>
+  <PageHeader title={title} intro={category ? undefined : t('news.intro')} eyebrow={eyebrow}>
     <form action={withBase(routes.search[lang])} method="get" role="search" class="mt-8 flex max-w-xl gap-2">
       <label for="news-q" class="sr-only">{t('search.label')}</label>
       <input id="news-q" name="q" type="search" placeholder={t('search.placeholder')} class="min-w-0 flex-1 rounded-md border border-white/15 bg-white/5 px-4 py-3 text-white placeholder:text-white/45 focus:border-gold focus:outline-none" />

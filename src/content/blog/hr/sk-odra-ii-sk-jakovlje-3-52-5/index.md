@@ -6,7 +6,7 @@ pubDate: 2025-05-18T14:01:11Z
 updatedDate: 2025-05-28T09:24:58Z
 image: "./mec.jpg"
 categories: ["Klupske vijesti"]
-tags: []
+tags: ["II. ekipa seniori"]
 translationKey: "wp-8216"
 wordpress:
   id: 8216

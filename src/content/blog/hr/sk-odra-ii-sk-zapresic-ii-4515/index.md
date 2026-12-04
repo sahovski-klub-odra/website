@@ -6,7 +6,7 @@ pubDate: 2025-10-07T12:04:00Z
 updatedDate: 2025-10-23T16:42:26Z
 image: "./114bf925-e44d-439c-9c65-bd158b29ffc5.jpg"
 categories: ["Klupske vijesti"]
-tags: []
+tags: ["II. ekipa seniori"]
 translationKey: "wp-8365"
 wordpress:
   id: 8365

@@ -43,6 +43,7 @@ export const ui = {
     'news.next': 'Starije objave',
     'news.related': 'Povezane objave',
     'news.tags': 'Oznake',
+    'news.tag': 'Oznaka',
     'news.back': 'Natrag na novosti',
     'news.share': 'Podijelite',
     'news.author': 'Članak napisao',

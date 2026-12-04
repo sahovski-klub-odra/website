@@ -5,7 +5,7 @@ description: "Seniori – II. ekipa, 10.kolo Protekle nedjelje, 19. listopada, d
 pubDate: 2025-10-23T17:29:28Z
 image: "./clanak-1.jpg"
 categories: ["Klupske vijesti"]
-tags: []
+tags: ["II. ekipa seniori"]
 translationKey: "wp-8418"
 wordpress:
   id: 8418

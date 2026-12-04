@@ -5,7 +5,7 @@ description: "Seniori – II. ekipa, 4.kolo Protekle nedjelje, 26. travnja, drug
 pubDate: 2026-04-29T14:04:28Z
 image: "./whatsapp-image-2026-04-26-at-12-50-28.jpg"
 categories: ["Klupske vijesti"]
-tags: []
+tags: ["II. ekipa seniori"]
 translationKey: "wp-8644"
 wordpress:
   id: 8644

@@ -11,7 +11,7 @@ import {
   type Post, postLang, postUrl, describe, formatDate, readingTime, relatedPosts, slugify,
 } from '../lib/blog';
 import { useTranslations } from '../i18n/ui';
-import { routes, withBase, categoryPath } from '../i18n/routes';
+import { routes, withBase, categoryPath, tagPath } from '../i18n/routes';
 
 interface Props { post: Post }
 const { post } = Astro.props;
@@ -131,7 +131,7 @@ const shareTitle = encodeURIComponent(d.title);
         <div class="mt-10 flex flex-wrap items-center gap-2 border-t border-ink/10 pt-6">
           <span class="mr-1 inline-flex items-center gap-1.5 text-sm font-semibold"><Icon name="tag" size={16} /> {t('news.tags')}:</span>
           {d.tags.map((tag) => (
-            <a href={`${withBase(routes.search[lang])}?q=${encodeURIComponent(tag)}`} class="rounded-full bg-white px-3 py-1 text-sm ring-1 ring-ink/10 hover:ring-gold">#{tag}</a>
+            <a href={withBase(tagPath(lang, slugify(tag)))} class="rounded-full bg-white px-3 py-1 text-sm ring-1 ring-ink/10 hover:ring-gold">#{tag}</a>
           ))}
         </div>
       )}

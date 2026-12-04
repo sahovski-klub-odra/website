@@ -5,7 +5,7 @@ description: "Seniori – II. ekipa, 5.kolo Prošle nedjelje, 4. listopada, drug
 pubDate: 2026-10-06T08:05:26Z
 image: "./20261004-100835-1.jpg"
 categories: ["Klupske vijesti"]
-tags: []
+tags: ["II. ekipa seniori"]
 translationKey: "wp-8727"
 wordpress:
   id: 8727

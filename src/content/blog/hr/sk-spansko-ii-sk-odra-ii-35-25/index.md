@@ -5,7 +5,7 @@ description: "Seniori – II. ekipa, 11.kolo Prošle nedjelje, 26. listopada, dr
 pubDate: 2025-11-02T13:31:56Z
 image: "./spansko.jpg"
 categories: ["Klupske vijesti"]
-tags: []
+tags: ["II. ekipa seniori"]
 translationKey: "wp-8445"
 wordpress:
   id: 8445

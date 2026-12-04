@@ -5,7 +5,7 @@ description: "Seniori – II. ekipa, 1.kolo Protekle nedjelje, 15. ožujka, u pr
 pubDate: 2026-03-18T20:00:05Z
 image: "./sk-travno-ii-sk-odra-ii.jpg"
 categories: ["Klupske vijesti"]
-tags: []
+tags: ["II. ekipa seniori"]
 translationKey: "wp-8571"
 wordpress:
   id: 8571

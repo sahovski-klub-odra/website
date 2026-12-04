@@ -5,7 +5,7 @@ description: "Seniori – II. ekipa, 6.kolo Protekle nedjelje, 11. listopada, dr
 pubDate: 2026-10-13T09:19:12Z
 image: "./analiza-nakon-meca-20261011.jpg"
 categories: ["Klupske vijesti"]
-tags: []
+tags: ["II. ekipa seniori"]
 translationKey: "wp-8741"
 wordpress:
   id: 8741

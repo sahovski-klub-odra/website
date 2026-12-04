@@ -5,7 +5,7 @@ description: "Seniori – II. ekipa, 6.kolo Protekle nedjelje ŠK Odra II ugosti
 pubDate: 2025-05-28T09:23:12Z
 image: "./nkmalamlaka.jpg"
 categories: ["Klupske vijesti"]
-tags: []
+tags: ["II. ekipa seniori"]
 translationKey: "wp-8237"
 wordpress:
   id: 8237

@@ -6,7 +6,7 @@ pubDate: 2026-03-25T10:52:27Z
 updatedDate: 2026-05-03T09:46:16Z
 image: "./dugoselo.jpg"
 categories: ["Klupske vijesti"]
-tags: []
+tags: ["II. ekipa seniori"]
 translationKey: "wp-8605"
 wordpress:
   id: 8605
