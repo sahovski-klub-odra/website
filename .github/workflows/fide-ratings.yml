@@ -4,15 +4,16 @@ name: Update FIDE ratings
 # standard, rapid and blitz ratings of every member with a FIDE ID in src/data/members.json,
 # commits the change and redeploys the site. Nothing else in the member list is touched.
 #
-# Runs on the 1st of every month and again on the 3rd and 7th (in case FIDE published late or its
-# download server was too slow – a run with no changes does nothing). Can also be started by hand: Actions → "Update FIDE ratings" → Run workflow.
+# Runs every day from the 1st to the 10th of the month until one run succeeds; after that the
+# remaining days of the month do nothing (.github/fide-last-list.txt remembers the month).
+# This is needed because the FIDE server sometimes does not answer GitHub's servers at all – on
+# such a day the run only notes that FIDE was unreachable and tries again the next day. Only if it
+# still fails on the 10th is the run marked as failed (GitHub then sends an e-mail). Can also be started by hand: Actions → "Update FIDE ratings" → Run workflow.
 # A push that changes this workflow or the script only does a test run (nothing is saved).
 
 on:
   schedule:
-    - cron: '37 11 1 * *'
-    - cron: '37 11 3 * *'
-    - cron: '37 11 7 * *'
+    - cron: '37 11 1-10 * *'
   workflow_dispatch:
     inputs:
       dry_run:
@@ -41,41 +42,77 @@ jobs:
     steps:
       - uses: actions/checkout@v5
 
+      - name: Already updated this month?
+        id: done
+        run: |
+          month=$(date -u +%Y-%m)
+          echo "month=$month" >> "$GITHUB_OUTPUT"
+          if [ "${{ github.event_name }}" = "schedule" ] && [ "$(cat .github/fide-last-list.txt 2>/dev/null)" = "$month" ]; then
+            echo "Ratings were already updated from the $month list."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          fi
+
       - uses: actions/setup-node@v5
+        if: steps.done.outputs.skip != 'true'
         with:
           node-version-file: .nvmrc
           cache: npm
 
       - run: npm ci
+        if: steps.done.outputs.skip != 'true'
 
       - name: Download the FIDE rating list
-        # The FIDE server is often very slow at the start of the month. A stalled download (less than
-        # 20 kB/s for a minute) is aborted and retried; if the XML list keeps failing, the smaller TXT
-        # list is tried. The script reads either format.
+        id: download
+        if: steps.done.outputs.skip != 'true'
+        # A stalled or refused connection is retried; if the XML list cannot be fetched the TXT list is
+        # tried (the script reads either). If FIDE does not answer at all, a scheduled run stops here
+        # without an error and the next day's run tries again (except on the 10th, the last try).
         run: |
           get() {
-            curl -fSL --connect-timeout 30 --speed-limit 20000 --speed-time 60 -m 1200 \
-              --retry 4 --retry-all-errors --retry-delay 45 -o "$RUNNER_TEMP/fide.zip" "$1"
+            curl -fSL --connect-timeout 20 --speed-limit 20000 --speed-time 60 -m 1200 \
+              --retry 3 --retry-all-errors --retry-delay 30 -o "$RUNNER_TEMP/fide.zip" "$1"
           }
-          get https://ratings.fide.com/download/players_list_xml.zip \
-            || get https://ratings.fide.com/download/players_list.zip
-          unzip -o -q "$RUNNER_TEMP/fide.zip" -d "$RUNNER_TEMP/fide"
-          ls -la "$RUNNER_TEMP/fide"
-          echo "FIDE_LIST=$(ls "$RUNNER_TEMP"/fide/*.xml "$RUNNER_TEMP"/fide/*.txt 2>/dev/null | head -1)" >> "$GITHUB_ENV"
+          if get https://ratings.fide.com/download/players_list_xml.zip \
+             || get https://ratings.fide.com/download/players_list.zip \
+             || get http://ratings.fide.com/download/players_list_xml.zip; then
+            unzip -o -q "$RUNNER_TEMP/fide.zip" -d "$RUNNER_TEMP/fide"
+            ls -la "$RUNNER_TEMP/fide"
+            echo "FIDE_LIST=$(ls "$RUNNER_TEMP"/fide/*.xml "$RUNNER_TEMP"/fide/*.txt 2>/dev/null | head -1)" >> "$GITHUB_ENV"
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          else
+            msg="The FIDE server (ratings.fide.com) did not answer today."
+            echo "### FIDE ratings" >> "$GITHUB_STEP_SUMMARY"
+            if [ "${{ github.event_name }}" = "schedule" ] && [ "$(date -u +%d)" -lt 10 ]; then
+              echo "::warning::$msg Another attempt runs tomorrow."
+              echo "$msg Another attempt runs tomorrow." >> "$GITHUB_STEP_SUMMARY"
+            else
+              echo "::error::$msg"
+              echo "$msg" >> "$GITHUB_STEP_SUMMARY"
+              exit 1
+            fi
+          fi
 
       - name: Update ratings
+        if: steps.download.outputs.ok == 'true'
         run: npx tsx scripts/update-fide-ratings.ts "$FIDE_LIST" ${{ (github.event_name == 'push' || inputs.dry_run) && '--dry-run' || '' }}
 
       - name: Commit and redeploy
-        if: ${{ github.event_name != 'push' && !inputs.dry_run }}
+        if: ${{ steps.download.outputs.ok == 'true' && github.event_name != 'push' && !inputs.dry_run }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if git diff --quiet -- src/data/members.json; then echo "No rating changes."; exit 0; fi
+          echo "${{ steps.done.outputs.month }}" > .github/fide-last-list.txt
+          changed=true
+          git diff --quiet -- src/data/members.json && changed=false
           git config user.name "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
-          git add src/data/members.json
-          git commit -m "FIDE ratings: $(date -u +%Y-%m) list"
+          git add src/data/members.json .github/fide-last-list.txt
+          if git diff --cached --quiet; then echo "Nothing to commit."; exit 0; fi
+          if [ "$changed" = true ]; then
+            git commit -m "FIDE ratings: ${{ steps.done.outputs.month }} list"
+          else
+            git commit -m "FIDE ratings: ${{ steps.done.outputs.month }} list checked, no changes"
+          fi
           git push
           # a push made with the workflow token does not start other workflows, so start the deploy explicitly
-          gh workflow run deploy.yml --ref main
+          if [ "$changed" = true ]; then gh workflow run deploy.yml --ref main; else echo "No rating changes."; fi
