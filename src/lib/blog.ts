@@ -52,6 +52,40 @@ export async function categoriesFor(lang: Lang) {
   return [...map.values()].sort((a, b) => b.count - a.count || a.name.localeCompare(b.name, 'hr'));
 }
 
+export interface NewsFilter { name: string; slug: string; count: number; kind: 'category' | 'tag' | 'group' }
+
+/**
+ * The filters of the news page: the main row (categories not in a group, groups, frequent tags) and, for
+ * each group, its categories. See src/lib/news-groups.ts.
+ */
+export async function newsFilters(lang: Lang) {
+  const { NEWS_GROUPS, MAIN_ORDER, groupOf } = await import('./news-groups');
+  const posts = await postsForListing(lang);
+  const cats = await categoriesFor(lang);
+  const tags = await tagsFor(lang);
+  const main: NewsFilter[] = [];
+  for (const c of cats) if (!groupOf(c.slug)) main.push({ ...c, kind: 'category' });
+  for (const g of NEWS_GROUPS) {
+    const count = posts.filter((p) => p.data.categories.some((c) => g.members.includes(slugify(c)))).length;
+    if (count) main.push({ name: g.name, slug: g.slug, count, kind: 'group' });
+  }
+  for (const tg of tags) main.push({ ...tg, kind: 'tag' });
+  const key = (f: NewsFilter) => (f.kind === 'tag' ? `tag:${f.slug}` : f.slug);
+  const rank = (f: NewsFilter) => { const i = MAIN_ORDER.indexOf(key(f)); return i < 0 ? MAIN_ORDER.length : i; };
+  main.sort((a, b) => rank(a) - rank(b) || b.count - a.count || a.name.localeCompare(b.name, 'hr'));
+  const groups = Object.fromEntries(
+    NEWS_GROUPS.map((g) => [
+      g.slug,
+      {
+        name: g.name,
+        // the group's own old category (Arhiva starih članaka) is reached through "Sve", so it is not repeated
+        members: cats.filter((c) => g.members.includes(c.slug) && c.slug !== g.slug).map((c) => ({ ...c, kind: 'category' as const })),
+      },
+    ]),
+  );
+  return { main, groups };
+}
+
 /** Tags used on at least `min` articles (e.g. "I. ekipa seniori") – shown as filters on the news page */
 export async function tagsFor(lang: Lang, min = 3) {
   const map = new Map<string, { name: string; slug: string; count: number }>();

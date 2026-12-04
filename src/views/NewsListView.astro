@@ -5,7 +5,8 @@ import PageHeader from '../components/PageHeader.astro';
 import BlogCard from '../components/BlogCard.astro';
 import Pagination from '../components/Pagination.astro';
 import Icon from '../components/Icon.astro';
-import type { Post } from '../lib/blog';
+import type { Post, NewsFilter } from '../lib/blog';
+import { groupBySlug, groupOf } from '../lib/news-groups';
 import { useTranslations, type Lang } from '../i18n/ui';
 import { routes, withBase, categoryPath, newsPagePath, tagPath } from '../i18n/routes';
 
@@ -14,18 +15,24 @@ interface Props {
   posts: Post[];
   page: number;
   pages: number;
-  categories: { name: string; slug: string; count: number }[];
-  /** frequently used tags (e.g. I. / II. ekipa seniori), shown as a second row of filters */
-  tags?: { name: string; slug: string; count: number }[];
+  /** from newsFilters(): main row + the categories of each group (src/lib/news-groups.ts) */
+  filters: { main: NewsFilter[]; groups: Record<string, { name: string; members: NewsFilter[] }> };
   category?: { name: string; slug: string };
   /** 'tag' = a tag (Oznaka) page: same list, other label and URLs */
   kind?: 'category' | 'tag';
 }
-const { lang, posts, page, pages, categories, tags = [], category, kind = 'category' } = Astro.props;
+const { lang, posts, page, pages, filters, category, kind = 'category' } = Astro.props;
 const t = useTranslations(lang);
 const isTag = kind === 'tag';
 const hrefFor = (n: number) =>
   category ? (isTag ? tagPath(lang, category.slug, n) : categoryPath(lang, category.slug, n)) : newsPagePath(lang, n);
+// the group whose second row is shown: the group itself, or the group of the open category
+const openGroup = !isTag && category ? (groupBySlug(category.slug) ?? groupOf(category.slug)) : undefined;
+const sub = openGroup ? filters.groups[openGroup.slug] : undefined;
+const hrefOf = (f: NewsFilter) => withBase(f.kind === 'tag' ? tagPath(lang, f.slug) : categoryPath(lang, f.slug));
+const isActive = (f: NewsFilter) =>
+  f.kind === 'tag' ? isTag && category?.slug === f.slug : !isTag && (category?.slug === f.slug || (f.kind === 'group' && openGroup?.slug === f.slug));
+const chip = 'inline-flex items-center gap-1 rounded-full px-4 py-1.5 text-sm font-medium ring-1';
 const eyebrow = category ? (isTag ? t('news.tag') : t('news.category')) : undefined;
 const title = category ? category.name : t('news.title');
 const pageSuffix = page > 1 ? ` – ${t('news.page')} ${page}` : '';
@@ -44,44 +51,43 @@ const pageSuffix = page > 1 ? ` – ${t('news.page')} ${page}` : '';
   </PageHeader>
 
   <div class="container-site py-12">
-    {categories.length > 0 && (
-      <nav aria-label={t('news.categories')} class="mb-10">
-        <ul class="flex flex-wrap gap-2">
+    <nav aria-label={t('news.categories')} class="mb-10">
+      <ul class="flex flex-wrap gap-2">
+        <li>
+          <a href={withBase(routes.news[lang])} aria-current={!category ? 'page' : undefined}
+             class:list={[chip, !category ? 'bg-ink text-gold ring-ink' : 'bg-white text-ink ring-ink/10 hover:ring-gold']}>
+            {t('news.allCategories')}
+          </a>
+        </li>
+        {filters.main.map((f) => (
           <li>
-            <a href={withBase(routes.news[lang])} aria-current={!category ? 'page' : undefined}
-               class:list={['inline-block rounded-full px-4 py-1.5 text-sm font-medium ring-1', !category ? 'bg-ink text-gold ring-ink' : 'bg-white text-ink ring-ink/10 hover:ring-gold']}>
-              {t('news.allCategories')}
+            <a href={hrefOf(f)} aria-current={isActive(f) && category?.slug === f.slug ? 'page' : undefined}
+               class:list={[chip, isActive(f) ? 'bg-ink text-gold ring-ink' : f.kind === 'tag' ? 'bg-white text-ink ring-gold/40 hover:ring-gold' : 'bg-white text-ink ring-ink/10 hover:ring-gold']}>
+              {f.kind === 'tag' ? `#${f.name}` : f.name} <span class="opacity-60">{f.count}</span>
+              {f.kind === 'group' && <Icon name="chevronDown" size={14} class={openGroup?.slug === f.slug ? 'rotate-180' : ''} />}
             </a>
           </li>
-          {categories.map((c) => (
+        ))}
+      </ul>
+      {sub && openGroup && (
+        <ul class="news-subfilters mt-3 flex flex-wrap gap-2 rounded-xl bg-ink/[0.04] p-3 ring-1 ring-ink/5" aria-label={openGroup.name}>
+          <li>
+            <a href={withBase(categoryPath(lang, openGroup.slug))} aria-current={category?.slug === openGroup.slug ? 'page' : undefined}
+               class:list={['inline-block rounded-full px-3 py-1 text-[0.82rem] font-medium ring-1', category?.slug === openGroup.slug ? 'bg-gold text-ink ring-gold' : 'bg-white text-ink ring-ink/10 hover:ring-gold']}>
+              {openGroup.allLabel}
+            </a>
+          </li>
+          {sub.members.map((m) => (
             <li>
-              <a href={withBase(categoryPath(lang, c.slug))} aria-current={!isTag && category?.slug === c.slug ? 'page' : undefined}
-                 class:list={['inline-block rounded-full px-4 py-1.5 text-sm font-medium ring-1', !isTag && category?.slug === c.slug ? 'bg-ink text-gold ring-ink' : 'bg-white text-ink ring-ink/10 hover:ring-gold']}>
-                {c.name} <span class="opacity-60">{c.count}</span>
+              <a href={withBase(categoryPath(lang, m.slug))} aria-current={category?.slug === m.slug ? 'page' : undefined}
+                 class:list={['inline-block rounded-full px-3 py-1 text-[0.82rem] font-medium ring-1', category?.slug === m.slug ? 'bg-gold text-ink ring-gold' : 'bg-white text-ink ring-ink/10 hover:ring-gold']}>
+                {m.name} <span class="opacity-60">{m.count}</span>
               </a>
             </li>
           ))}
         </ul>
-      </nav>
-    )}
-    {tags.length > 0 && (
-      <nav aria-label={t('news.tags')} class="-mt-6 mb-10">
-        <ul class="flex flex-wrap items-center gap-2">
-          <li class="mr-1 inline-flex items-center gap-1.5 text-sm font-semibold text-ink/70"><Icon name="tag" size={16} /> {t('news.tags')}:</li>
-          {tags.map((tg) => {
-            const active = isTag && category?.slug === tg.slug;
-            return (
-              <li>
-                <a href={withBase(tagPath(lang, tg.slug))} aria-current={active ? 'page' : undefined}
-                   class:list={['inline-block rounded-full px-4 py-1.5 text-sm font-medium ring-1', active ? 'bg-ink text-gold ring-ink' : 'bg-white text-ink ring-gold/40 hover:ring-gold']}>
-                  #{tg.name} <span class="opacity-60">{tg.count}</span>
-                </a>
-              </li>
-            );
-          })}
-        </ul>
-      </nav>
-    )}
+      )}
+    </nav>
 
     {posts.length > 0 ? (
       <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
