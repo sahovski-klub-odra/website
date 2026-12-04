@@ -5,7 +5,7 @@ description: "Seniori – I. ekipa, 3.kolo U nedjelju smo odigrali meč u Vatrog
 pubDate: 2025-04-10T09:15:41Z
 image: "./radoviuodri700.jpg"
 categories: ["Klupske vijesti", "Pirčeva obrana"]
-tags: []
+tags: ["I. ekipa seniori"]
 translationKey: "wp-8066"
 wordpress:
   id: 8066

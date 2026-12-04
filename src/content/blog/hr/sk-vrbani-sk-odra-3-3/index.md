@@ -6,7 +6,7 @@ pubDate: 2013-10-06T17:54:21Z
 updatedDate: 2013-10-21T16:32:56Z
 image: "./vrbani-odra-2-e1381083897706.jpg"
 categories: ["Klupske vijesti"]
-tags: []
+tags: ["I. ekipa seniori"]
 translationKey: "wp-2526"
 wordpress:
   id: 2526

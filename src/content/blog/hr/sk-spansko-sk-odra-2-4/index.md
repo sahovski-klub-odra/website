@@ -6,7 +6,7 @@ pubDate: 2026-09-13T16:49:39Z
 updatedDate: 2026-09-25T16:55:31Z
 image: "./spansko700.jpg"
 categories: ["Klupske vijesti"]
-tags: []
+tags: ["I. ekipa seniori"]
 translationKey: "wp-8702"
 wordpress:
   id: 8702

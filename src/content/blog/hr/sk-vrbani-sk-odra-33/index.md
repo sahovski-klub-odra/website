@@ -6,7 +6,7 @@ pubDate: 2016-05-08T18:17:12Z
 updatedDate: 2016-07-03T12:22:48Z
 image: "./dom-sportova-08052016.jpg"
 categories: ["Klupske vijesti"]
-tags: []
+tags: ["I. ekipa seniori"]
 translationKey: "wp-4663"
 wordpress:
   id: 4663

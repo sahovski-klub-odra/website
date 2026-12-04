@@ -15,11 +15,13 @@ interface Props {
   page: number;
   pages: number;
   categories: { name: string; slug: string; count: number }[];
+  /** frequently used tags (e.g. I. / II. ekipa seniori), shown as a second row of filters */
+  tags?: { name: string; slug: string; count: number }[];
   category?: { name: string; slug: string };
   /** 'tag' = a tag (Oznaka) page: same list, other label and URLs */
   kind?: 'category' | 'tag';
 }
-const { lang, posts, page, pages, categories, category, kind = 'category' } = Astro.props;
+const { lang, posts, page, pages, categories, tags = [], category, kind = 'category' } = Astro.props;
 const t = useTranslations(lang);
 const isTag = kind === 'tag';
 const hrefFor = (n: number) =>
@@ -53,12 +55,30 @@ const pageSuffix = page > 1 ? ` – ${t('news.page')} ${page}` : '';
           </li>
           {categories.map((c) => (
             <li>
-              <a href={withBase(categoryPath(lang, c.slug))} aria-current={category?.slug === c.slug ? 'page' : undefined}
-                 class:list={['inline-block rounded-full px-4 py-1.5 text-sm font-medium ring-1', category?.slug === c.slug ? 'bg-ink text-gold ring-ink' : 'bg-white text-ink ring-ink/10 hover:ring-gold']}>
+              <a href={withBase(categoryPath(lang, c.slug))} aria-current={!isTag && category?.slug === c.slug ? 'page' : undefined}
+                 class:list={['inline-block rounded-full px-4 py-1.5 text-sm font-medium ring-1', !isTag && category?.slug === c.slug ? 'bg-ink text-gold ring-ink' : 'bg-white text-ink ring-ink/10 hover:ring-gold']}>
                 {c.name} <span class="opacity-60">{c.count}</span>
               </a>
             </li>
           ))}
+        </ul>
+      </nav>
+    )}
+    {tags.length > 0 && (
+      <nav aria-label={t('news.tags')} class="-mt-6 mb-10">
+        <ul class="flex flex-wrap items-center gap-2">
+          <li class="mr-1 inline-flex items-center gap-1.5 text-sm font-semibold text-ink/70"><Icon name="tag" size={16} /> {t('news.tags')}:</li>
+          {tags.map((tg) => {
+            const active = isTag && category?.slug === tg.slug;
+            return (
+              <li>
+                <a href={withBase(tagPath(lang, tg.slug))} aria-current={active ? 'page' : undefined}
+                   class:list={['inline-block rounded-full px-4 py-1.5 text-sm font-medium ring-1', active ? 'bg-ink text-gold ring-ink' : 'bg-white text-ink ring-gold/40 hover:ring-gold']}>
+                  #{tg.name} <span class="opacity-60">{tg.count}</span>
+                </a>
+              </li>
+            );
+          })}
         </ul>
       </nav>
     )}

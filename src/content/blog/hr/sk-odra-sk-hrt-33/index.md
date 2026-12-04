@@ -5,7 +5,7 @@ description: "Seniori, 10. kolo Danas je odigrano deseto kolo, rezultatski nebit
 pubDate: 2014-11-09T15:48:50Z
 image: "./odra-09112014.jpg"
 categories: ["Klupske vijesti"]
-tags: []
+tags: ["I. ekipa seniori"]
 translationKey: "wp-3219"
 wordpress:
   id: 3219

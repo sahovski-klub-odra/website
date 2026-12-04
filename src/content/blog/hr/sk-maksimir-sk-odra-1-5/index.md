@@ -5,7 +5,7 @@ description: "5. kolo, seniori U petome, završnome proljetnom kolu, odigranome 
 pubDate: 2013-05-04T22:43:15Z
 updatedDate: 2013-10-09T06:34:00Z
 categories: ["Klupske vijesti"]
-tags: []
+tags: ["I. ekipa seniori"]
 translationKey: "wp-2006"
 wordpress:
   id: 2006

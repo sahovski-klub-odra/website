@@ -6,7 +6,7 @@ pubDate: 2013-10-20T17:39:58Z
 updatedDate: 2013-11-10T20:40:38Z
 image: "./sv-nedjelja-vs-odra.jpg"
 categories: ["Klupske vijesti"]
-tags: []
+tags: ["I. ekipa seniori"]
 translationKey: "wp-2617"
 wordpress:
   id: 2617

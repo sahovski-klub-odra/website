@@ -5,7 +5,7 @@ description: "Seniori, 4. kolo Zasluženu pobjedu odnijela je ekipa Karlovačkog
 pubDate: 2018-04-22T18:40:54Z
 image: "./karlovac-22042018.jpg"
 categories: ["Klupske vijesti"]
-tags: []
+tags: ["I. ekipa seniori"]
 translationKey: "wp-5921"
 wordpress:
   id: 5921

@@ -6,7 +6,7 @@ pubDate: 2025-10-30T18:30:31Z
 updatedDate: 2025-12-20T17:02:12Z
 image: "./oroslavje700.jpg"
 categories: ["Klupske vijesti", "Slavenska obrana"]
-tags: []
+tags: ["I. ekipa seniori"]
 translationKey: "wp-8481"
 wordpress:
   id: 8481

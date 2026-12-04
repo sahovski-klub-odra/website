@@ -5,7 +5,7 @@ description: "Seniori, 11. kolo U prošlu nedjelju završena je seniorska liga z
 pubDate: 2014-11-23T11:04:01Z
 image: "./karlovac-11-kolo.jpg"
 categories: ["Klupske vijesti"]
-tags: []
+tags: ["I. ekipa seniori"]
 translationKey: "wp-3381"
 wordpress:
   id: 3381

@@ -6,7 +6,7 @@ pubDate: 2025-05-14T10:44:47Z
 updatedDate: 2025-10-24T14:41:29Z
 image: "./karlovacodra700.jpg"
 categories: ["Klupske vijesti"]
-tags: []
+tags: ["I. ekipa seniori"]
 translationKey: "wp-8269"
 wordpress:
   id: 8269

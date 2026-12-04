@@ -6,7 +6,7 @@ pubDate: 2021-10-24T15:11:01Z
 updatedDate: 2021-11-03T21:27:18Z
 image: "./odra-vs-sv-nedjelja.jpg"
 categories: ["Arhiva partija - šahovska otvaranja", "Klupske vijesti", "Kraljeva indijska obrana"]
-tags: []
+tags: ["I. ekipa seniori"]
 translationKey: "wp-7183"
 wordpress:
   id: 7183

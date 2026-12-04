@@ -6,7 +6,7 @@ pubDate: 2014-03-02T21:57:17Z
 updatedDate: 2014-11-01T21:13:28Z
 image: "./dugo-selo-2014.jpg"
 categories: ["Klupske vijesti", "Vijesti HR"]
-tags: []
+tags: ["I. ekipa seniori"]
 translationKey: "wp-2925"
 wordpress:
   id: 2925

@@ -6,7 +6,7 @@ pubDate: 2025-10-17T12:26:51Z
 updatedDate: 2026-03-20T18:28:58Z
 image: "./odrakoncar700.jpg"
 categories: ["Klupske vijesti"]
-tags: []
+tags: ["I. ekipa seniori"]
 translationKey: "wp-8384"
 wordpress:
   id: 8384

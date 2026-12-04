@@ -6,7 +6,7 @@ pubDate: 2013-03-17T19:18:48Z
 updatedDate: 2013-10-09T06:36:55Z
 image: "./opt-3099.jpg"
 categories: ["Arhiva starih članaka", "Klupske vijesti"]
-tags: []
+tags: ["I. ekipa seniori"]
 translationKey: "wp-1471"
 wordpress:
   id: 1471

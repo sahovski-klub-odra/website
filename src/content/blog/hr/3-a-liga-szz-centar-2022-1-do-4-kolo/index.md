@@ -6,7 +6,7 @@ pubDate: 2022-04-03T16:57:13Z
 updatedDate: 2022-04-11T19:56:53Z
 image: "./2-kolo-20032022.jpg"
 categories: ["Klupske vijesti"]
-tags: []
+tags: ["I. ekipa seniori"]
 translationKey: "wp-7270"
 wordpress:
   id: 7270

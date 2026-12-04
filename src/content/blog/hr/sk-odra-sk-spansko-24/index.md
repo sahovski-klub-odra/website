@@ -6,7 +6,7 @@ pubDate: 2020-03-08T21:14:12Z
 updatedDate: 2020-03-15T00:20:40Z
 image: "./hrasce-01032020.jpg"
 categories: ["Klupske vijesti"]
-tags: []
+tags: ["I. ekipa seniori"]
 translationKey: "wp-6819"
 wordpress:
   id: 6819

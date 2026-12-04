@@ -6,7 +6,7 @@ pubDate: 2014-05-11T21:05:08Z
 updatedDate: 2014-05-14T13:05:22Z
 image: "./odra-jaska-2014-2.jpg"
 categories: ["Caro - Kann", "Klupske vijesti"]
-tags: []
+tags: ["I. ekipa seniori"]
 translationKey: "wp-3011"
 wordpress:
   id: 3011

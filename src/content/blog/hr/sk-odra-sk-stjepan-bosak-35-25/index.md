@@ -6,7 +6,7 @@ pubDate: 2013-04-21T21:37:00Z
 updatedDate: 2013-10-09T06:35:07Z
 image: "./odra-bosak-2013.jpg"
 categories: ["Klupske vijesti"]
-tags: []
+tags: ["I. ekipa seniori"]
 translationKey: "wp-1925"
 wordpress:
   id: 1925

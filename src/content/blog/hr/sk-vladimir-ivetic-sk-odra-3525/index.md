@@ -6,7 +6,7 @@ pubDate: 2016-03-22T18:47:08Z
 updatedDate: 2016-04-20T16:18:09Z
 image: "./zagreb-20032016.jpg"
 categories: ["Klupske vijesti"]
-tags: []
+tags: ["I. ekipa seniori"]
 translationKey: "wp-4560"
 wordpress:
   id: 4560

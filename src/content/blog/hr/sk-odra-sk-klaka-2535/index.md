@@ -6,7 +6,7 @@ pubDate: 2016-11-07T20:39:35Z
 updatedDate: 2016-11-20T22:06:52Z
 image: "./sk-odra-vs-sk-klaka-06112016.jpg"
 categories: ["Klupske vijesti"]
-tags: []
+tags: ["I. ekipa seniori"]
 translationKey: "wp-4944"
 wordpress:
   id: 4944

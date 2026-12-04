@@ -5,7 +5,7 @@ description: "Seniori, 3. kolo Uz dobru dozu sportske sreće, seniorska ekipa ub
 pubDate: 2014-03-30T19:53:41Z
 image: "./dom-sportova-30032014.jpg"
 categories: ["Klupske vijesti"]
-tags: []
+tags: ["I. ekipa seniori"]
 translationKey: "wp-2977"
 wordpress:
   id: 2977

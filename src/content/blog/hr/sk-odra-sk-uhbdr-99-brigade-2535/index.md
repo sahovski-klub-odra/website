@@ -6,7 +6,7 @@ pubDate: 2019-10-20T22:25:15Z
 updatedDate: 2019-11-24T08:49:17Z
 image: "./odra-vs-uhbdr-99-brigade-2019.jpg"
 categories: ["Klupske vijesti"]
-tags: []
+tags: ["I. ekipa seniori"]
 translationKey: "wp-6654"
 wordpress:
   id: 6654

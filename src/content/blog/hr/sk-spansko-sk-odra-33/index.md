@@ -6,7 +6,7 @@ pubDate: 2019-03-17T15:43:00Z
 updatedDate: 2019-03-20T18:55:02Z
 image: "./spansko.jpg"
 categories: ["Klupske vijesti"]
-tags: []
+tags: ["I. ekipa seniori"]
 translationKey: "wp-6445"
 wordpress:
   id: 6445

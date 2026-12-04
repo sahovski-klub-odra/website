@@ -6,7 +6,7 @@ pubDate: 2024-03-22T18:55:06Z
 updatedDate: 2024-04-25T12:38:45Z
 image: "./travnoodra700.jpg"
 categories: ["Klupske vijesti"]
-tags: []
+tags: ["I. ekipa seniori"]
 translationKey: "wp-7738"
 wordpress:
   id: 7738

@@ -6,7 +6,7 @@ pubDate: 2023-10-26T15:20:41Z
 updatedDate: 2023-11-06T15:20:54Z
 image: "./malamlaka700.jpg"
 categories: ["Klupske vijesti"]
-tags: []
+tags: ["I. ekipa seniori"]
 translationKey: "wp-7573"
 wordpress:
   id: 7573

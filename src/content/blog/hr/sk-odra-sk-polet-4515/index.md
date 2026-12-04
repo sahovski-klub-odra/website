@@ -5,7 +5,7 @@ description: "Seniori, 3. kolo Pl. ŠK Odra – ŠK Polet 4,5-1,5 1. MK Karlić,
 pubDate: 2023-03-20T19:14:31Z
 image: "./odrapolet700piksela.jpg"
 categories: ["Klupske vijesti"]
-tags: []
+tags: ["I. ekipa seniori"]
 translationKey: "wp-7432"
 wordpress:
   id: 7432

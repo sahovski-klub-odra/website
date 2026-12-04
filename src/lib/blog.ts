@@ -52,6 +52,21 @@ export async function categoriesFor(lang: Lang) {
   return [...map.values()].sort((a, b) => b.count - a.count || a.name.localeCompare(b.name, 'hr'));
 }
 
+/** Tags used on at least `min` articles (e.g. "I. ekipa seniori") – shown as filters on the news page */
+export async function tagsFor(lang: Lang, min = 3) {
+  const map = new Map<string, { name: string; slug: string; count: number }>();
+  for (const p of await postsForListing(lang)) {
+    for (const tag of p.data.tags) {
+      const slug = slugify(tag);
+      if (!slug) continue;
+      const e = map.get(slug) ?? { name: tag, slug, count: 0 };
+      e.count++;
+      map.set(slug, e);
+    }
+  }
+  return [...map.values()].filter((t) => t.count >= min).sort((a, b) => a.name.localeCompare(b.name, 'hr'));
+}
+
 export async function relatedPosts(post: Post, limit = 3): Promise<Post[]> {
   const pool = await postsForListing(postLang(post));
   const cats = new Set(post.data.categories.map(slugify));

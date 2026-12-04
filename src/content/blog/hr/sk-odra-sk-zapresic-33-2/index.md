@@ -6,7 +6,7 @@ pubDate: 2023-09-15T10:35:05Z
 updatedDate: 2023-10-07T11:26:50Z
 image: "./whatsapp-image-2023-09-10-at-13-53-34-e1695982142840.jpg"
 categories: ["Klupske vijesti"]
-tags: []
+tags: ["I. ekipa seniori"]
 translationKey: "wp-7522"
 wordpress:
   id: 7522

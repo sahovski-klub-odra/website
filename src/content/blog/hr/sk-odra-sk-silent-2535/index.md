@@ -5,7 +5,7 @@ description: "Seniori, 9. kolo Po pravome jesenskom vremenu ŠK Odra ugostio je 
 pubDate: 2016-10-02T19:40:27Z
 image: "./laskocica-02102016.jpg"
 categories: ["Caro - Kann", "Damin gambit", "Klupske vijesti"]
-tags: []
+tags: ["I. ekipa seniori"]
 translationKey: "wp-4914"
 wordpress:
   id: 4914

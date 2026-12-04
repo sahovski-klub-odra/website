@@ -5,7 +5,7 @@ description: "Seniori, 5. kolo ŠK Silent je zasluženo odnio bodove u petom kol
 pubDate: 2018-05-06T19:26:48Z
 image: "./odra-vs-silent-06052018.jpg"
 categories: ["Klupske vijesti"]
-tags: []
+tags: ["I. ekipa seniori"]
 translationKey: "wp-5941"
 wordpress:
   id: 5941

@@ -6,7 +6,7 @@ pubDate: 2016-04-17T19:29:36Z
 updatedDate: 2016-04-20T16:17:42Z
 image: "./dugo-selo-17042016.jpg"
 categories: ["Klupske vijesti"]
-tags: []
+tags: ["I. ekipa seniori"]
 translationKey: "wp-4625"
 wordpress:
   id: 4625

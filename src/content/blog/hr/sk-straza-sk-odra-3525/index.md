@@ -6,7 +6,7 @@ pubDate: 2023-03-13T22:09:01Z
 updatedDate: 2023-03-19T15:18:33Z
 image: "./skstrazaskodra.jpg"
 categories: ["Klupske vijesti"]
-tags: []
+tags: ["I. ekipa seniori"]
 translationKey: "wp-7411"
 wordpress:
   id: 7411

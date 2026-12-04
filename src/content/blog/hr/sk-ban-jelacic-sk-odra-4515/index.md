@@ -6,7 +6,7 @@ pubDate: 2023-04-02T16:28:10Z
 updatedDate: 2023-09-29T09:37:18Z
 image: "./zapresic2.jpg"
 categories: ["Klupske vijesti"]
-tags: []
+tags: ["I. ekipa seniori"]
 translationKey: "wp-7451"
 wordpress:
   id: 7451

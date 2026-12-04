@@ -6,7 +6,7 @@ pubDate: 2021-10-23T20:54:58Z
 updatedDate: 2021-11-03T17:59:16Z
 image: "./kod-ds.jpg"
 categories: ["Klupske vijesti"]
-tags: []
+tags: ["I. ekipa seniori"]
 translationKey: "wp-7172"
 wordpress:
   id: 7172

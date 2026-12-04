@@ -6,7 +6,7 @@ pubDate: 2019-04-07T17:06:37Z
 updatedDate: 2019-04-21T20:39:05Z
 image: "./dubrava-07042019.jpg"
 categories: ["Klupske vijesti"]
-tags: []
+tags: ["I. ekipa seniori"]
 translationKey: "wp-6473"
 wordpress:
   id: 6473

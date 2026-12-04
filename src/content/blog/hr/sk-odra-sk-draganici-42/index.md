@@ -6,7 +6,7 @@ pubDate: 2017-09-17T17:35:25Z
 updatedDate: 2017-10-24T16:46:13Z
 image: "./hrasce-17092017.jpg"
 categories: ["Klupske vijesti"]
-tags: []
+tags: ["I. ekipa seniori"]
 translationKey: "wp-5468"
 wordpress:
   id: 5468

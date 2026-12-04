@@ -5,7 +5,7 @@ description: "Seniori, 1. kolo Svim ženama želimo sretan Dan žena! Prvo kolo 
 pubDate: 2015-03-08T17:41:22Z
 image: "./odra-08032015.jpg"
 categories: ["Klupske vijesti"]
-tags: []
+tags: ["I. ekipa seniori"]
 translationKey: "wp-3691"
 wordpress:
   id: 3691

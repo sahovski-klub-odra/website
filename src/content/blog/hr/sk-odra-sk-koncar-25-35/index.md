@@ -6,7 +6,7 @@ pubDate: 2013-04-07T16:51:55Z
 updatedDate: 2013-10-09T06:35:07Z
 image: "./odra-koncar-07042013.jpg"
 categories: ["Klupske vijesti"]
-tags: []
+tags: ["I. ekipa seniori"]
 translationKey: "wp-1776"
 wordpress:
   id: 1776

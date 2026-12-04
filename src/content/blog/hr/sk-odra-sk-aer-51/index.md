@@ -5,7 +5,7 @@ description: "Seniori, 9. kolo U nedjelju, 22. listopada, odigrano je posljednje
 pubDate: 2017-10-24T16:45:47Z
 image: "./pilana-bliznec-sljeme-22102017.jpg"
 categories: ["Klupske vijesti"]
-tags: []
+tags: ["I. ekipa seniori"]
 translationKey: "wp-5535"
 wordpress:
   id: 5535

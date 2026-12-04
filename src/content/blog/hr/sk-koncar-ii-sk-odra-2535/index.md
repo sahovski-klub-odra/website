@@ -6,7 +6,7 @@ pubDate: 2017-09-10T15:48:15Z
 updatedDate: 2017-09-11T13:39:30Z
 image: "./fallerovo-setaliste.jpg"
 categories: ["Klupske vijesti"]
-tags: []
+tags: ["I. ekipa seniori"]
 translationKey: "wp-5458"
 wordpress:
   id: 5458

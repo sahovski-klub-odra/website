@@ -6,7 +6,7 @@ pubDate: 2026-04-30T15:44:46Z
 updatedDate: 2026-09-13T16:14:09Z
 image: "./zagreb-u-proljece700.jpg"
 categories: ["Klupske vijesti"]
-tags: []
+tags: ["I. ekipa seniori"]
 translationKey: "wp-8689"
 wordpress:
   id: 8689

@@ -5,7 +5,7 @@ description: "Seniori, 5. kolo Jura pobijedio, ekipa remizirala, Monika odigrala
 pubDate: 2019-04-14T16:50:34Z
 image: "./odra-vs-podsused-14042019.jpg"
 categories: ["Klupske vijesti"]
-tags: []
+tags: ["I. ekipa seniori"]
 translationKey: "wp-6488"
 wordpress:
   id: 6488

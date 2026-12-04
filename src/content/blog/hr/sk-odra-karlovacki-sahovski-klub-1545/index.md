@@ -5,7 +5,7 @@ description: "Seniori, 1. kolo Prvo kolo seniorske IV. A lige centar, bili smo d
 pubDate: 2019-03-10T19:17:27Z
 image: "./odra-vs-karlovac-10032019.jpg"
 categories: ["Klupske vijesti"]
-tags: []
+tags: ["I. ekipa seniori"]
 translationKey: "wp-6400"
 wordpress:
   id: 6400

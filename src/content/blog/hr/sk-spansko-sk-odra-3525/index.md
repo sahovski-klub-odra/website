@@ -5,7 +5,7 @@ description: "Seniori, 2. kolo Drugo kolo seniorske lige gostovali smo kod Å K Å
 pubDate: 2018-04-08T18:26:50Z
 image: "./spansko-08042018.jpg"
 categories: ["Klupske vijesti"]
-tags: []
+tags: ["I. ekipa seniori"]
 translationKey: "wp-5815"
 wordpress:
   id: 5815

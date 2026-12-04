@@ -6,7 +6,7 @@ pubDate: 2014-03-16T21:36:54Z
 updatedDate: 2014-03-17T16:49:13Z
 image: "./odra-koncar-2014-lokacija.jpg"
 categories: ["Klupske vijesti"]
-tags: []
+tags: ["I. ekipa seniori"]
 translationKey: "wp-2942"
 wordpress:
   id: 2942

@@ -5,7 +5,7 @@ description: "III A. liga, 1. kolo Pl. ŠK Odra – ŠK Velika Gorica 2-4 1. MK 
 pubDate: 2023-03-06T20:51:20Z
 image: "./odra-vs-velika-gorica-05032023.jpg"
 categories: ["Klupske vijesti"]
-tags: []
+tags: ["I. ekipa seniori"]
 translationKey: "wp-7402"
 wordpress:
   id: 7402

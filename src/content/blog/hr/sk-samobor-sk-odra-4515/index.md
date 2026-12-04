@@ -6,7 +6,7 @@ pubDate: 2023-04-24T10:40:00Z
 updatedDate: 2023-09-29T18:24:46Z
 image: "./samobor.jpg"
 categories: ["Klupske vijesti"]
-tags: []
+tags: ["I. ekipa seniori"]
 translationKey: "wp-7518"
 wordpress:
   id: 7518

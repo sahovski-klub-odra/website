@@ -5,7 +5,7 @@ description: "Seniori, 7. kolo Važan bod u borbi za opstanak osvojili smo danas
 pubDate: 2018-09-30T18:11:27Z
 image: "./odra-30092018.jpg"
 categories: ["Klupske vijesti"]
-tags: []
+tags: ["I. ekipa seniori"]
 translationKey: "wp-6214"
 wordpress:
   id: 6214

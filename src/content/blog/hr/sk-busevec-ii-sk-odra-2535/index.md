@@ -5,7 +5,7 @@ description: "Seniori, 6. kolo Po hladnom i ki≈°nom vremenu, na gostovanju u Bu≈
 pubDate: 2019-05-05T20:00:08Z
 image: "./busevec-05052019.jpg"
 categories: ["Klupske vijesti"]
-tags: []
+tags: ["I. ekipa seniori"]
 translationKey: "wp-6522"
 wordpress:
   id: 6522

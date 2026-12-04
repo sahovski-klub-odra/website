@@ -5,7 +5,7 @@ description: "Seniori, 1. kolo Danas je počela IV seniorska liga, a prvo kolo u
 pubDate: 2018-03-25T19:44:05Z
 image: "./mala-mlaka-25032018.jpg"
 categories: ["Klupske vijesti"]
-tags: []
+tags: ["I. ekipa seniori"]
 translationKey: "wp-5807"
 wordpress:
   id: 5807

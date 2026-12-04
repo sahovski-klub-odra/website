@@ -6,7 +6,7 @@ pubDate: 2024-04-30T07:16:28Z
 updatedDate: 2024-07-05T07:18:49Z
 image: "./odramace700.jpg"
 categories: ["Klupske vijesti"]
-tags: []
+tags: ["I. ekipa seniori"]
 translationKey: "wp-7782"
 wordpress:
   id: 7782

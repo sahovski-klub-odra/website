@@ -6,7 +6,7 @@ pubDate: 2023-11-06T15:21:00Z
 updatedDate: 2023-11-09T18:20:42Z
 image: "./sisak700.jpg"
 categories: ["Klupske vijesti"]
-tags: []
+tags: ["I. ekipa seniori"]
 translationKey: "wp-7575"
 wordpress:
   id: 7575

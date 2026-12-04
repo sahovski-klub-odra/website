@@ -6,7 +6,7 @@ pubDate: 2014-09-10T09:32:29Z
 updatedDate: 2014-09-11T00:56:22Z
 image: "./gajeva-zg-september2014.jpg"
 categories: ["Klupske vijesti"]
-tags: []
+tags: ["I. ekipa seniori"]
 translationKey: "wp-3131"
 wordpress:
   id: 3131

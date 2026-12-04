@@ -6,7 +6,7 @@ pubDate: 2017-04-09T20:53:55Z
 updatedDate: 2017-04-10T17:09:37Z
 image: "./trg-kresimira-cosica.jpg"
 categories: ["Klupske vijesti"]
-tags: []
+tags: ["I. ekipa seniori"]
 translationKey: "wp-5280"
 wordpress:
   id: 5280

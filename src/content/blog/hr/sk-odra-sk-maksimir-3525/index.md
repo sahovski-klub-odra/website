@@ -5,7 +5,7 @@ description: "Seniori, 3. kolo Nakon dugo, dugo vremena, i seniori ŠK Odra uspj
 pubDate: 2017-04-02T17:00:17Z
 image: "./odra-02042017.jpg"
 categories: ["Klupske vijesti"]
-tags: []
+tags: ["I. ekipa seniori"]
 translationKey: "wp-5259"
 wordpress:
   id: 5259

@@ -6,7 +6,7 @@ pubDate: 2019-10-06T21:58:55Z
 updatedDate: 2019-10-29T13:38:24Z
 image: "./prigorje-vs-odra-06102019.jpg"
 categories: ["Klupske vijesti"]
-tags: []
+tags: ["I. ekipa seniori"]
 translationKey: "wp-6642"
 wordpress:
   id: 6642

@@ -6,7 +6,7 @@ pubDate: 2024-09-20T09:38:37Z
 updatedDate: 2024-09-27T10:09:59Z
 image: "./ovojedarkoslikaopajezatotakolosaslika700.jpg"
 categories: ["Klupske vijesti", "Sicilijanska obrana"]
-tags: []
+tags: ["I. ekipa seniori"]
 translationKey: "wp-7825"
 wordpress:
   id: 7825

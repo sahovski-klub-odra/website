@@ -6,7 +6,7 @@ pubDate: 2013-11-10T17:47:26Z
 updatedDate: 2013-12-24T21:49:59Z
 image: "./ina-vs-odra-10112013.jpg"
 categories: ["Klupske vijesti"]
-tags: []
+tags: ["I. ekipa seniori"]
 translationKey: "wp-2656"
 wordpress:
   id: 2656

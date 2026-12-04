@@ -6,7 +6,7 @@ pubDate: 2024-04-25T13:17:59Z
 updatedDate: 2024-04-27T10:08:40Z
 image: "./oroslavjeodra2-1.jpg"
 categories: ["Klupske vijesti"]
-tags: []
+tags: ["I. ekipa seniori"]
 translationKey: "wp-7763"
 wordpress:
   id: 7763

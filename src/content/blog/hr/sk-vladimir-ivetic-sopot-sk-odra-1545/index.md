@@ -5,7 +5,7 @@ description: "Seniori, 11. kolo U nedjelju, 27. listopada završila je ovogodiš
 pubDate: 2019-10-29T20:16:13Z
 image: "./masarykova-27102019.jpg"
 categories: ["Klupske vijesti"]
-tags: []
+tags: ["I. ekipa seniori"]
 translationKey: "wp-6662"
 wordpress:
   id: 6662

@@ -6,7 +6,7 @@ pubDate: 2022-10-29T20:50:53Z
 updatedDate: 2022-10-30T18:30:27Z
 image: "./mmm.jpg"
 categories: ["Klupske vijesti"]
-tags: []
+tags: ["I. ekipa seniori"]
 translationKey: "wp-7336"
 wordpress:
   id: 7336

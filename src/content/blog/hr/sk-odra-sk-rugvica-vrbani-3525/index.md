@@ -5,7 +5,7 @@ description: "Seniori, 9. kolo Drugom ovogodišnjom pobjedom, popeli smo se za j
 pubDate: 2018-10-21T16:48:35Z
 image: "./odra-vs-vrbani-rugvica-21102018.jpg"
 categories: ["Klupske vijesti"]
-tags: []
+tags: ["I. ekipa seniori"]
 translationKey: "wp-6246"
 wordpress:
   id: 6246

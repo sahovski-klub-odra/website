@@ -6,7 +6,7 @@ pubDate: 2024-10-31T18:50:49Z
 updatedDate: 2024-12-26T18:51:46Z
 image: "./krajliga.jpg"
 categories: ["Klupske vijesti"]
-tags: []
+tags: ["I. ekipa seniori"]
 translationKey: "wp-7913"
 wordpress:
   id: 7913

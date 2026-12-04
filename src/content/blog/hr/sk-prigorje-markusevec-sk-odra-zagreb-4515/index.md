@@ -5,7 +5,7 @@ description: "Seniori, 8. kolo Seniori ŠK Odra danas su odigrali osmo kolo IV. 
 pubDate: 2016-09-25T20:04:19Z
 image: "./markusevec-25092016.jpg"
 categories: ["Klupske vijesti"]
-tags: []
+tags: ["I. ekipa seniori"]
 translationKey: "wp-4874"
 wordpress:
   id: 4874

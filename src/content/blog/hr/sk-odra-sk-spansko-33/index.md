@@ -5,7 +5,7 @@ description: "Seniori, 5. kolo Prilično ravnopravan meč odigrale su danas ekip
 pubDate: 2015-05-10T18:29:14Z
 image: "./os-odra-10052015.jpg"
 categories: ["Klupske vijesti"]
-tags: []
+tags: ["I. ekipa seniori"]
 translationKey: "wp-3802"
 wordpress:
   id: 3802

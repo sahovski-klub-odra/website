@@ -6,7 +6,7 @@ pubDate: 2015-11-08T17:07:51Z
 updatedDate: 2016-01-09T21:00:57Z
 image: "./os-odra-08112015.jpg"
 categories: ["Klupske vijesti"]
-tags: []
+tags: ["I. ekipa seniori"]
 translationKey: "wp-4215"
 wordpress:
   id: 4215

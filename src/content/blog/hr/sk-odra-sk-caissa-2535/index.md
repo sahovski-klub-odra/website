@@ -5,7 +5,7 @@ description: "Seniori, 5. kolo Dan poslije Jurjeva, u polukišno prohladno jutro
 pubDate: 2016-04-24T17:58:08Z
 image: "./odra-24042016.jpg"
 categories: ["Klupske vijesti"]
-tags: []
+tags: ["I. ekipa seniori"]
 translationKey: "wp-4646"
 wordpress:
   id: 4646

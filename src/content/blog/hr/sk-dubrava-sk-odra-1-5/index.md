@@ -6,7 +6,7 @@ pubDate: 2021-09-12T15:56:11Z
 updatedDate: 2021-10-24T20:17:34Z
 image: "./dubravaodra.jpg"
 categories: ["Klupske vijesti"]
-tags: []
+tags: ["I. ekipa seniori"]
 translationKey: "wp-7144"
 wordpress:
   id: 7144

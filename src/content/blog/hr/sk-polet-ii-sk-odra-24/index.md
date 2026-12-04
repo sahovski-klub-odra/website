@@ -5,7 +5,7 @@ description: "Seniori, 10. kolo Na gostovanju u Buševcu, po vjetrovitom i neuob
 pubDate: 2018-10-28T19:30:51Z
 image: "./busevec-28102018.jpg"
 categories: ["Klupske vijesti"]
-tags: []
+tags: ["I. ekipa seniori"]
 translationKey: "wp-6260"
 wordpress:
   id: 6260

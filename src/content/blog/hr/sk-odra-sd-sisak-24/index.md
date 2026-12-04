@@ -6,7 +6,7 @@ pubDate: 2025-04-19T09:00:06Z
 updatedDate: 2025-04-23T09:01:32Z
 image: "./oblacnovrijeme700.jpg"
 categories: ["Klupske vijesti"]
-tags: []
+tags: ["I. ekipa seniori"]
 translationKey: "wp-8172"
 wordpress:
   id: 8172

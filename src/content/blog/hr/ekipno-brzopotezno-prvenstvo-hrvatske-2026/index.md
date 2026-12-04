@@ -8,7 +8,7 @@ image: "./odra-ekipa-petrcane-2026.jpg"
 imageAlt: "Ekipa ŠK Odre za šahovskim pločama u hotelu Pinija u Petrčanima, iza njih pogled na more"
 author: "Ivan V"
 categories: ["Klupske vijesti"]
-tags: []
+tags: ["I. ekipa seniori"]
 ---
 ###### Seniori – I. ekipa
 

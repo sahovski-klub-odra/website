@@ -5,7 +5,7 @@ description: "Seniori, 5. kolo U danas odigranome šestom kolu, u meču između 
 pubDate: 2014-04-13T19:16:35Z
 image: "./odra-13042014.jpg"
 categories: ["Klupske vijesti"]
-tags: []
+tags: ["I. ekipa seniori"]
 translationKey: "wp-2988"
 wordpress:
   id: 2988

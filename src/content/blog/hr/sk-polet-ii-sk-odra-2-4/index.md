@@ -6,7 +6,7 @@ pubDate: 2021-09-01T10:47:11Z
 updatedDate: 2021-09-12T16:47:19Z
 image: "./poletiiodra.jpg"
 categories: ["Klupske vijesti"]
-tags: []
+tags: ["I. ekipa seniori"]
 translationKey: "wp-7125"
 wordpress:
   id: 7125

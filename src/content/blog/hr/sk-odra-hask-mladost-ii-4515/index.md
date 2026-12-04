@@ -5,7 +5,7 @@ description: "Seniori, 8. kolo Rezultatski najuvjerljiviju pobjedu, ove godine, 
 pubDate: 2019-09-22T21:10:15Z
 image: "./odra-vs-hask-mladost-ii.jpg"
 categories: ["Klupske vijesti"]
-tags: []
+tags: ["I. ekipa seniori"]
 translationKey: "wp-6634"
 wordpress:
   id: 6634

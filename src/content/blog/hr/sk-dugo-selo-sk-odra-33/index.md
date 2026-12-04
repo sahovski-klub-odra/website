@@ -5,7 +5,7 @@ description: "Seniori, 8. kolo U maglovito jesenje jutro uspješno je odigrano j
 pubDate: 2018-10-07T15:49:33Z
 image: "./dugo-selo-07102018.jpg"
 categories: ["Klupske vijesti"]
-tags: []
+tags: ["I. ekipa seniori"]
 translationKey: "wp-6223"
 wordpress:
   id: 6223

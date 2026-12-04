@@ -6,7 +6,7 @@ pubDate: 2013-11-17T17:35:59Z
 updatedDate: 2014-03-17T16:49:45Z
 image: "./odra-vs-zapresic-20131.jpg"
 categories: ["Klupske vijesti"]
-tags: []
+tags: ["I. ekipa seniori"]
 translationKey: "wp-2689"
 wordpress:
   id: 2689

@@ -5,7 +5,7 @@ description: "Seniori, 1. kolo Odigrano je prvo kolo V. seniorske lige. U goste 
 pubDate: 2017-03-19T16:46:44Z
 image: "./odra-vs-zapresic-ii-19032017.jpg"
 categories: ["Klupske vijesti"]
-tags: []
+tags: ["I. ekipa seniori"]
 translationKey: "wp-5234"
 wordpress:
   id: 5234

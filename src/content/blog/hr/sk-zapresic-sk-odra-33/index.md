@@ -5,7 +5,7 @@ description: "Seniori, 9. kolo Iako je dobro počelo, 9. kolo loše je završilo
 pubDate: 2014-10-26T22:15:27Z
 image: "./zapresic26102014.jpg"
 categories: ["Klupske vijesti"]
-tags: []
+tags: ["I. ekipa seniori"]
 translationKey: "wp-3175"
 wordpress:
   id: 3175

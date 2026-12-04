@@ -5,7 +5,7 @@ description: "Seniori, 6. kolo Danas je završen proljetni dio seniorske lige. U
 pubDate: 2015-05-17T20:16:25Z
 image: "./gornja-lomnica-svibanj-2015.jpg"
 categories: ["Klupske vijesti"]
-tags: []
+tags: ["I. ekipa seniori"]
 translationKey: "wp-3845"
 wordpress:
   id: 3845

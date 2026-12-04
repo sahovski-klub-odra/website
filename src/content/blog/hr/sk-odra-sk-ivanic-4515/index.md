@@ -5,7 +5,7 @@ description: "Seniori, 8.kolo Protekli vikend smo ugostili ŠK Ivanić i osvojil
 pubDate: 2024-09-27T10:01:41Z
 image: "./odraivanicgrad700.jpg"
 categories: ["Klupske vijesti", "Retijevo otvaranje"]
-tags: []
+tags: ["I. ekipa seniori"]
 translationKey: "wp-7847"
 wordpress:
   id: 7847

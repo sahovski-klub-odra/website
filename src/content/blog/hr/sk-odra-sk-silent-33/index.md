@@ -5,7 +5,7 @@ description: "Seniori, 3. kolo Danas je malo nedostajalo za pobjedu nad ekipom Å
 pubDate: 2019-03-31T16:14:25Z
 image: "./odra-31032019.jpg"
 categories: ["Klupske vijesti"]
-tags: []
+tags: ["I. ekipa seniori"]
 translationKey: "wp-6456"
 wordpress:
   id: 6456

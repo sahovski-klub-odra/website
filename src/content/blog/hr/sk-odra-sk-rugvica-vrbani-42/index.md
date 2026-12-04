@@ -6,7 +6,7 @@ pubDate: 2019-09-15T21:19:10Z
 updatedDate: 2019-09-22T20:32:53Z
 image: "./odra-vs-vrbani-15092019s.jpg"
 categories: ["Klupske vijesti"]
-tags: []
+tags: ["I. ekipa seniori"]
 translationKey: "wp-6594"
 wordpress:
   id: 6594

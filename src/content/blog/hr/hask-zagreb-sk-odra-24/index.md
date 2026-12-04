@@ -6,7 +6,7 @@ pubDate: 2021-11-15T16:38:06Z
 updatedDate: 2022-01-08T18:06:38Z
 image: "./plasman-u-iii-ligu-1.jpg"
 categories: ["Klupske vijesti"]
-tags: []
+tags: ["I. ekipa seniori"]
 translationKey: "wp-7232"
 wordpress:
   id: 7232

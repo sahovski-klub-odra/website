@@ -6,7 +6,7 @@ pubDate: 2024-03-06T18:33:04Z
 updatedDate: 2024-04-29T17:59:43Z
 image: "./spanskoodra700.jpg"
 categories: ["Klupske vijesti"]
-tags: []
+tags: ["I. ekipa seniori"]
 translationKey: "wp-7729"
 wordpress:
   id: 7729

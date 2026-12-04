@@ -6,7 +6,7 @@ pubDate: 2025-09-20T18:44:19Z
 updatedDate: 2025-10-07T11:52:48Z
 image: "./analiza-nakon-meca.jpg"
 categories: ["Klupske vijesti"]
-tags: []
+tags: ["I. ekipa seniori"]
 translationKey: "wp-8338"
 wordpress:
   id: 8338

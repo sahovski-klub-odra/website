@@ -6,7 +6,7 @@ pubDate: 2014-02-23T16:04:54Z
 updatedDate: 2014-03-02T21:03:04Z
 image: "./odra-maksimir-2014.jpg"
 categories: ["Klupske vijesti", "Vijesti HR"]
-tags: []
+tags: ["I. ekipa seniori"]
 translationKey: "wp-2886"
 wordpress:
   id: 2886

@@ -6,7 +6,7 @@ pubDate: 2026-03-31T11:47:30Z
 updatedDate: 2026-05-03T09:45:22Z
 image: "./zapresicslika700.jpg"
 categories: ["Klupske vijesti"]
-tags: []
+tags: ["I. ekipa seniori"]
 translationKey: "wp-8613"
 wordpress:
   id: 8613

@@ -6,7 +6,7 @@ pubDate: 2017-10-15T17:09:58Z
 updatedDate: 2017-10-16T20:52:03Z
 image: "./vurnovec-15102017.jpg"
 categories: ["Klupske vijesti"]
-tags: []
+tags: ["I. ekipa seniori"]
 translationKey: "wp-5505"
 wordpress:
   id: 5505

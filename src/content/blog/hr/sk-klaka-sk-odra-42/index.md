@@ -6,7 +6,7 @@ pubDate: 2015-10-25T17:10:56Z
 updatedDate: 2016-01-09T21:12:54Z
 image: "./dubrava-zgreb-25102015.jpg"
 categories: ["Klupske vijesti"]
-tags: []
+tags: ["I. ekipa seniori"]
 translationKey: "wp-4191"
 wordpress:
   id: 4191

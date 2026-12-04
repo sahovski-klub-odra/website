@@ -6,7 +6,7 @@ pubDate: 2025-04-01T19:12:07Z
 updatedDate: 2025-04-02T19:15:31Z
 image: "./travno700.jpg"
 categories: ["Klupske vijesti", "Sicilijanska obrana"]
-tags: []
+tags: ["I. ekipa seniori"]
 translationKey: "wp-8052"
 wordpress:
   id: 8052

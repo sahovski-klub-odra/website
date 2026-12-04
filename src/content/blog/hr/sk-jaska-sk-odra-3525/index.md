@@ -6,7 +6,7 @@ pubDate: 2015-09-13T16:24:54Z
 updatedDate: 2016-01-09T22:12:56Z
 image: "./jaska-vs-odra-13092015.jpg"
 categories: ["Klupske vijesti"]
-tags: []
+tags: ["I. ekipa seniori"]
 translationKey: "wp-4021"
 wordpress:
   id: 4021

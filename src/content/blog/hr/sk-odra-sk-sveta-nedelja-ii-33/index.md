@@ -6,7 +6,7 @@ pubDate: 2025-03-23T20:44:45Z
 updatedDate: 2025-03-24T19:12:33Z
 image: "./odrasvnedelja700.jpg"
 categories: ["Holandska obrana", "Klupske vijesti"]
-tags: []
+tags: ["I. ekipa seniori"]
 translationKey: "wp-8027"
 wordpress:
   id: 8027

@@ -6,7 +6,7 @@ pubDate: 2023-10-07T18:14:00Z
 updatedDate: 2023-10-08T17:32:10Z
 image: "./odraspansko700.jpg"
 categories: ["Klupske vijesti"]
-tags: []
+tags: ["I. ekipa seniori"]
 translationKey: "wp-7539"
 wordpress:
   id: 7539

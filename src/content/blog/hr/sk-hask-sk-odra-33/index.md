@@ -5,7 +5,7 @@ description: "Seniori, 2. kolo Za drugo kolo seniorske lige skupili smo respekta
 pubDate: 2017-03-26T15:09:48Z
 image: "./hask.jpg"
 categories: ["Klupske vijesti"]
-tags: []
+tags: ["I. ekipa seniori"]
 translationKey: "wp-5250"
 wordpress:
   id: 5250

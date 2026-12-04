@@ -6,7 +6,7 @@ pubDate: 2013-10-27T19:55:49Z
 updatedDate: 2013-11-10T20:41:15Z
 image: "./odravsina-2013listopad.jpg"
 categories: ["Klupske vijesti"]
-tags: []
+tags: ["I. ekipa seniori"]
 translationKey: "wp-2637"
 wordpress:
   id: 2637

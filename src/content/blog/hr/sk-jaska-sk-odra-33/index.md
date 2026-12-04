@@ -6,7 +6,7 @@ pubDate: 2016-10-23T17:47:02Z
 updatedDate: 2016-10-25T08:42:28Z
 image: "./jastrebarsko.jpg"
 categories: ["Arhiva partija - šahovska otvaranja", "Klupske vijesti", "Kraljev gambit"]
-tags: []
+tags: ["I. ekipa seniori"]
 translationKey: "wp-4931"
 wordpress:
   id: 4931

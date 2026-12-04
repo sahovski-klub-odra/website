@@ -5,7 +5,7 @@ description: "Seniori, 6. kolo I seniori ŠK Odra dočekali su prvu ligašku pob
 pubDate: 2018-09-23T17:36:33Z
 image: "./zagreb-23092018.jpg"
 categories: ["Klupske vijesti"]
-tags: []
+tags: ["I. ekipa seniori"]
 translationKey: "wp-6206"
 wordpress:
   id: 6206

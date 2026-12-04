@@ -5,7 +5,7 @@ description: "Seniori – I. ekipa, 10.kolo Prošli vikend smo pobijedili ekipu 
 pubDate: 2025-10-24T15:27:07Z
 image: "./suncananedjelja700.jpg"
 categories: ["Klupske vijesti"]
-tags: []
+tags: ["I. ekipa seniori"]
 translationKey: "wp-8427"
 wordpress:
   id: 8427

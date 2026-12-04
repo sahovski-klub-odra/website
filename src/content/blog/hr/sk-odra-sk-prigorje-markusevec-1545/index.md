@@ -5,7 +5,7 @@ description: "Seniori, 3. kolo Po lijepu i sunčanu proljetnom danu, u trećem k
 pubDate: 2015-04-12T18:07:03Z
 image: "./odra-12-travanj-2015.jpg"
 categories: ["Klupske vijesti"]
-tags: []
+tags: ["I. ekipa seniori"]
 translationKey: "wp-3755"
 wordpress:
   id: 3755

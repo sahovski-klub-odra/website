@@ -5,7 +5,7 @@ description: "Seniori, 2. kolo U drugom kolu seniorske lige prilično pomlađena
 pubDate: 2015-03-22T19:33:49Z
 image: "./dugo-selo-22032015r.jpg"
 categories: ["Klupske vijesti"]
-tags: []
+tags: ["I. ekipa seniori"]
 translationKey: "wp-3727"
 wordpress:
   id: 3727

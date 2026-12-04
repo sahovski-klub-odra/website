@@ -6,7 +6,7 @@ pubDate: 2024-04-18T18:59:00Z
 updatedDate: 2024-04-25T12:37:47Z
 image: "./odravszapresic700.jpg"
 categories: ["Klupske vijesti"]
-tags: []
+tags: ["I. ekipa seniori"]
 translationKey: "wp-7740"
 wordpress:
   id: 7740
