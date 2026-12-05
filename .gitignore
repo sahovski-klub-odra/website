@@ -12,6 +12,7 @@ dist/
 # generated from node_modules by scripts/copy-vendor-assets.mjs
 public/vendor/
 public/admin/sveltia/
+public/admin/cms.js
 public/admin/cms-chess.js
 
 # CMS test harness output

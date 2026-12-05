@@ -25,6 +25,60 @@ export function adminPage(opts: { title: string; assets: string; repo: string; w
     #odra-publish[data-s=fail] i{background:#e5484d}
     @keyframes odra-p{50%{opacity:.25}}
     @media (prefers-reduced-motion:reduce){#odra-publish i{animation:none!important}}
+    /* phones: the status badge shrinks to a dot (text only while publishing or on error) so it does not cover fields */
+    @media (max-width:640px){#odra-publish{right:8px;bottom:72px;padding:9px;font-size:12px}#odra-publish:not([data-s=running]):not([data-s=fail]) span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}}
+    /* ---- ŠK Odra look for the CMS: warm neutral surfaces + gold accent (Sveltia's own theme variable) ---- */
+    :root:root{--sui-base-hue:40}
+    /* section headings in the article form (field type "odra-section", src/cms/editorial/index.ts) */
+    .odra-section{border-top:2px solid #d9b56d;margin-top:-4px;padding-top:6px}
+    .odra-section p{margin:0;font-size:13px;line-height:1.45;color:var(--sui-secondary-foreground-color,#6b6f75)}
+    [data-key-path^="_odra_s"] > header, [data-key-path^="_odra_s"] .label{font-size:17px!important;letter-spacing:.01em}
+    /* SEO panel */
+    .odra-seo{display:grid;gap:12px;font-size:14px}
+    .odra-serp{background:#fff;color:#202124;border:1px solid #e4e1da;border-radius:12px;padding:12px 14px;font-family:Arial,sans-serif;max-width:640px}
+    .odra-serp-url{font-size:12px;color:#4d5156;overflow-wrap:anywhere}
+    .odra-serp-title{font-size:19px;line-height:1.3;color:#1a0dab;margin:4px 0;overflow-wrap:anywhere}
+    .odra-serp-desc{font-size:13.5px;line-height:1.5;color:#4d5156}
+    .odra-meta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12.5px;color:var(--sui-secondary-foreground-color,#6b6f75)}
+    .odra-count{font-variant-numeric:tabular-nums;font-weight:700;color:#2f7d32}
+    .odra-count.over{color:#c0392b}
+    .odra-suggs{display:grid;gap:8px}
+    .odra-sugg{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center;padding:8px 10px;border-radius:10px;background:hsl(40 60% 50% / .1);border:1px solid hsl(40 60% 45% / .3)}
+    .odra-sugg span{grid-column:1/-1;font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:hsl(40 70% 30%)}
+    .odra-sugg q{quotes:none;line-height:1.4}
+    .odra-sugg button,.odra-ai button{font:600 13px/1 inherit;cursor:pointer;border-radius:999px;padding:9px 14px;min-height:36px;border:1px solid hsl(40 70% 35%);background:transparent;color:inherit}
+    .odra-ai button{background:#17191c;color:#f5d58f;border-color:#17191c}
+    .odra-sugg button:hover,.odra-ai button:hover{filter:brightness(1.1)}
+    .odra-checks{list-style:none;margin:0;padding:10px 12px;display:grid;gap:5px;border-radius:10px;border:1px solid var(--sui-primary-border-color,#ddd)}
+    .odra-checks li{display:flex;gap:8px;align-items:baseline;line-height:1.35}
+    .odra-checks i{font-style:normal;font-weight:800;width:1.2em;text-align:center}
+    .odra-checks .ok i{color:#2f7d32}.odra-checks .todo i{color:#c0392b}.odra-checks .opt i{color:#9a8a5a}
+    .odra-checks small{color:var(--sui-secondary-foreground-color,#6b6f75)}
+    .odra-ai{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+    .odra-ai small{flex:1 1 220px;color:var(--sui-secondary-foreground-color,#6b6f75);line-height:1.4}
+    /* match table preview inside the text editor */
+    .odra-mt{overflow-x:auto}
+    .odra-mt table{border-collapse:collapse;font:14px system-ui,sans-serif;min-width:100%;background:#17191c;color:#f5f0e6;border-radius:10px;overflow:hidden}
+    .odra-mt th{color:#d9b56d;text-align:left;padding:7px 9px;border-bottom:1px solid rgba(217,181,109,.6);font-size:12px;text-transform:uppercase;letter-spacing:.05em}
+    .odra-mt td{padding:6px 9px;border-top:1px solid rgba(255,255,255,.06)}
+    .odra-mt .t,.odra-mt .r{color:#d9b56d;font-weight:700;text-align:center;white-space:nowrap}
+    .odra-mt small{opacity:.6}
+    /* "Novi članak" page */
+    .odra-new{max-width:980px;margin:0 auto;padding:24px 20px 60px;line-height:1.5}
+    .odra-new h1{font-size:28px;margin:0 0 6px}
+    .odra-new h2{font-size:19px;margin:36px 0 10px}
+    .odra-new-lead{margin:0 0 20px;color:var(--sui-secondary-foreground-color,#6b6f75)}
+    .odra-new-grid{list-style:none;margin:0;padding:0;display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+    .odra-new-grid a,.odra-new-grid a *{text-decoration:none!important}
+    .odra-new-grid a{display:grid;align-content:start;justify-items:start;gap:6px;height:100%;box-sizing:border-box;padding:18px;border-radius:14px;text-decoration:none;color:inherit;background:var(--sui-primary-background-color,#fff);border:1px solid var(--sui-primary-border-color,#ddd);transition:border-color .15s,transform .15s}
+    .odra-new-grid a:hover,.odra-new-grid a:focus-visible{border-color:#c9a14f;transform:translateY(-2px)}
+    .odra-new-grid a:focus-visible{outline:2px solid #c9a14f;outline-offset:2px}
+    .odra-new-grid .material-symbols-outlined{font-size:30px;color:#b8892f}
+    .odra-new-grid strong{font-size:17px}
+    .odra-new-grid small{font-size:13.5px;color:var(--sui-secondary-foreground-color,#6b6f75)}
+    .odra-new-steps{padding-left:22px;display:grid;gap:6px}
+    .odra-new-note{margin-top:18px;padding:12px 14px;border-radius:10px;background:hsl(40 60% 50% / .1);border:1px solid hsl(40 60% 45% / .3)}
+    @media (prefers-reduced-motion:reduce){.odra-new-grid a{transition:none}.odra-new-grid a:hover{transform:none}}
   </style>
 </head>
 <body>
@@ -38,8 +92,8 @@ export function adminPage(opts: { title: string; assets: string; repo: string; w
   </script>
   <!-- Sveltia CMS, self-hosted (version pinned in package.json, copied by scripts/copy-vendor-assets.mjs) -->
   <script src="${assets}sveltia/sveltia-cms.js"></script>
-  <!-- custom editor components: chess game, chess diagram, table -->
-  <script src="${assets}cms-chess.js"></script>
+  <!-- add-ons (src/cms/main.ts): chess game/diagram/table, match table, article templates, SEO panel, live preview -->
+  <script src="${assets}cms.js"></script>
   <a id="odra-publish" href="https://github.com/${repo}/actions/workflows/${workflowFile}" target="_blank" rel="noopener" hidden aria-live="polite"><i></i><span>Status objave</span></a>
   <script>
   (function () {

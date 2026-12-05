@@ -36,7 +36,7 @@ copy('../node_modules/@sveltia/cms/locales', '../public/admin/sveltia/locales');
 const n = readdirSync(new URL('../public/admin/sveltia/chunks/', import.meta.url), { recursive: true }).length;
 console.log(`♞ vendor assets → public/vendor/cm-chessboard/, public/admin/sveltia/ (${n} chunk files)`);
 
-// CMS editor components (src/cms/cms-chess.ts) → one self-contained script for /admin/
+// CMS add-ons (src/cms/main.ts: chess components + editorial tools) → one self-contained script for /admin/
 // The chess viewer and PGN parser are the same code the website uses.
 import { build } from 'esbuild';
 import { createRequire } from 'node:module';
@@ -56,8 +56,15 @@ const cssAsText = {
   },
 };
 const result = await build({
-  entryPoints: [new URL('../src/cms/cms-chess.ts', import.meta.url).pathname],
-  outfile: new URL('../public/admin/cms-chess.js', import.meta.url).pathname,
+  entryPoints: [new URL('../src/cms/main.ts', import.meta.url).pathname],
+  outfile: new URL('../public/admin/cms.js', import.meta.url).pathname,
+  // the preview runs the website's own Markdown plugins in the browser; their Node-only file access is stubbed
+  alias: {
+    'node:fs': new URL('../src/cms/editorial/shims/fs.js', import.meta.url).pathname,
+    'node:path': new URL('../src/cms/editorial/shims/path.js', import.meta.url).pathname,
+    'node:crypto': new URL('../src/cms/editorial/shims/crypto.js', import.meta.url).pathname,
+  },
+  define: { 'process.env.NODE_ENV': '"production"' },
   bundle: true,
   format: 'iife',
   target: 'es2020',
@@ -68,4 +75,4 @@ const result = await build({
   logLevel: 'warning',
 });
 const bytes = Object.values(result.metafile.outputs)[0].bytes;
-console.log(`♞ CMS chess component → public/admin/cms-chess.js (${Math.round(bytes / 1024)} KB)`);
+console.log(`♞ CMS add-ons (chess, templates, SEO, preview) → public/admin/cms.js (${Math.round(bytes / 1024)} KB)`);

@@ -1,0 +1,53 @@
+{
+  "_napomena": "Popisi za padajuće izbornike u CMS-u (kategorije, oznake, autori). Postojeće vrijednosti ne preimenovati bez provjere – koriste se u člancima i adresama.",
+  "categories": [
+    "Klupske vijesti",
+    "Vijesti svijet",
+    "Vijesti HR",
+    "Arhiva starih članaka",
+    "Najava",
+    "Sicilijanska obrana",
+    "Domaća zadaća",
+    "Španjolska",
+    "Meč za prvaka svijeta",
+    "Slavenska obrana",
+    "Intervju",
+    "Caro - Kann",
+    "Damin gambit",
+    "Kviz",
+    "Holandska obrana",
+    "Arhiva partija - šahovska otvaranja",
+    "Kraljeva indijska obrana",
+    "Grunfeldova obrana",
+    "Kraljev gambit",
+    "Katalonsko otvaranje",
+    "Kako se snaći na stranici",
+    "Problemi",
+    "Retijevo otvaranje",
+    "Nimcovićeva Indijska",
+    "Francuska obrana",
+    "Ruska obrana",
+    "Šahovska škola - testovi",
+    "Upute",
+    "Crtice",
+    "Pirčeva obrana",
+    "Damina indijska",
+    "Sokolsky (1.b4)",
+    "Alati"
+  ],
+  "tags": [
+    "I. ekipa seniori",
+    "II. ekipa seniori",
+    "pgn",
+    "partije"
+  ],
+  "authors": [
+    "Darko",
+    "Ivan M",
+    "Ivan V",
+    "V. D.",
+    "Trenić D.",
+    "Darko Vidaković",
+    "D. V."
+  ]
+}

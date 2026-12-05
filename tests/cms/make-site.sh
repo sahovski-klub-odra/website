@@ -8,7 +8,7 @@ OUT="$HERE/site"
 rm -rf "$OUT"; mkdir -p "$OUT/admin" "$OUT/seed"
 [ -f "$REPO/dist/admin/config.yml" ] || { echo "Run npm run build first (needs dist/admin)"; exit 1; }
 cp -r "$REPO/dist/admin/." "$OUT/admin/"
-cp "$REPO/public"/admin/cms-chess.js "$OUT/admin/cms-chess.js"  # always test the freshly bundled component
+cp "$REPO/public"/admin/cms.js "$OUT/admin/cms.js"  # always test the freshly bundled add-ons
 # swap only the backend block (main admin and coach admin)
 for cfg in "$OUT/admin/config.yml" "$OUT/admin/trener/config.yml"; do
 python3 - "$cfg" <<'PY'

@@ -182,7 +182,7 @@ Write PGN in a ```` ```pgn ```` block, link a `.pgn` file in its own paragraph, 
 | PGN → move tree (comments, variations, NAGs, multi-game, error messages) | `src/lib/pgn/parse.ts` (uses **chess.js**, BSD-2) |
 | Markdown → viewer placeholder + plain-text fallback for SEO/no-JS | `src/lib/pgn/remark-pgn.mjs` |
 | Interactive viewer | `src/scripts/pgn-viewer.ts` (board: **cm-chessboard**, MIT) – loaded only on pages with a game |
-| CMS buttons "Dodaj šahovsku partiju" / "Dodaj šahovski dijagram" with live preview | `src/cms/cms-chess.ts` → bundled to `/admin/cms-chess.js` at build time; integration tests in `tests/cms/` |
+| CMS buttons "Dodaj šahovsku partiju" / "Dodaj šahovski dijagram" / "Tablica ligaškog meča", article templates, SEO panel and live article preview | `src/cms/main.ts` (`cms-chess.ts` + `editorial/`) → bundled to `/admin/cms.js` at build time; unit tests in `tests/cms-editorial.test.ts`, integration tests in `tests/cms/` |
 | Piece/marker sprites | copied to `public/vendor/cm-chessboard/` automatically before `dev`/`build` |
 
 The pieces are the Wikimedia "Cburnett" set (CC BY-SA 3.0); the viewer shows the required credit. **chessground** (Lichess's board) was not used because it is GPL-3.0, which would require releasing the whole site under the GPL.

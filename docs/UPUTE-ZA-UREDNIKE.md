@@ -19,34 +19,56 @@ Uređivač je na hrvatskom. Lijevo su odjeljci: *Novosti*, *Galerija – albumi*
 *Raspored, članovi, videozapisi, postavke*.
 
 ### Nova objava (kao u WordPressu)
-1. **Novosti** → **Novo**.
-2. Upišite **Naslov**. Adresu ne morate upisivati – nastaje iz naslova
-   („Božićni turnir 2026” → `bozicni-turnir-2026`).
-3. **Kratki opis** (1–2 rečenice, vidi se na karticama i u Googleu) i po želji **SEO naslov**.
-4. **Naslovna fotografija** → **Pregledaj** → **Prenesi** → odaberite fotografiju → potvrdite. Upišite i kratki opis
-   fotografije (za slabovidne). Naslovna fotografija prikazuje se iznad teksta – istu fotografiju ne treba
-   umetati i u tekst (ako je ipak umetnete, na stranici se prikaže samo jednom).
-   - **Autor članka** (neobavezno): ime ili inicijali kako se potpisujete, npr. *Darko* ili *Ivan M*.
-     Ispod članka prikazuje se kao „Članak napisao: …”, pa potpis ne pišite na kraj teksta.
-   - **Album u galeriji** (neobavezno): odaberite postojeći album – fotografije iz članka tada se automatski
-     prikazuju i u tom albumu (datoteke se ne kopiraju).
-5. **Kategorije** i **Oznake**: upišite jednu, za sljedeću kliknite **Dodaj**.
-6. **Tekst** – alatna traka iznad teksta:
+Obrazac je podijeljen u tri dijela: **① Osnovno**, **② Sadržaj** i **③ Objava i SEO**. Obavezni su samo
+naslov i tekst – sve ostalo je neobavezno ili se popunjava automatski.
+
+1. Gore lijevo kliknite ikonu **Novi članak** i odaberite vrstu: *Klupska vijest*, *Ligaški meč*, *Turnir*,
+   *Mladi i juniori*, *Najava ili obavijest* ili *Foto-izvještaj*. Otvara se obrazac s pripremljenim tekstom –
+   dijelove u [uglatim zagradama] zamijenite svojim, a nepotrebno obrišite. (Može i **Novosti → Novo** za
+   prazan članak.)
+2. **① Osnovno**
+   - **Naslov** – adresa nastaje iz njega („Božićni turnir 2026” → `bozicni-turnir-2026`).
+   - **Naslovna fotografija** → **Pregledaj** → **Prenesi** → odaberite fotografiju. Pri uploadu se automatski
+     smanjuje i pretvara u WebP. Upišite i **opis fotografije** (za slabovidne i Google). Istu fotografiju ne
+     treba umetati u tekst (ako je ipak umetnete, na stranici se prikaže samo jednom).
+   - **Kratki opis** – možete ostaviti prazno: pri spremanju nastaje automatski iz prvih rečenica teksta.
+   - **Kategorija**, **Oznake** i **Autor članka** biraju se s popisa (upišite dio riječi za pretragu), pa nema
+     duplikata ni tipfelera. Nova kategorija, oznaka ili autor dodaje se jednom u **Raspored, članovi, postavke →
+     Kategorije, oznake i autori**. Autor je onaj tko je napisao tekst – ne mora biti osoba koja ga unosi.
+3. **② Sadržaj** – alatna traka iznad teksta:
    - ¶ izbornik: naslovi (Naslov 2, Naslov 3), **B** podebljano, *I* kurziv, 🔗 poveznica, popisi;
    - gumb **tablica**: odaberite broj redaka i stupaca, pa upisujte u polja (Tab = sljedeće polje).
-     Tablicu iz Excela zalijepite preko **Insert → Dodaj tablicu**;
+     Tablicu iz Excela ili chess-resultsa zalijepite preko **Umetni → Dodaj tablicu**;
+   - **Umetni → Tablica ligaškog meča**: upišete domaćina, gosta i za svaku ploču titulu, igrača, rejting i
+     rezultat (padajući izbornik). Konačni rezultat se zbraja sam, a tablica dobije isti tamno-zlatni izgled kao
+     ostali izvještaji prve ekipe. Klik na postojeću tablicu u članku ponovno otvara isti obrazac;
    - gumb **slika**: fotografija u tekstu. **Galerija u članku:** nekoliko fotografija jednu ispod druge,
      bez teksta između – prikažu se kao mreža;
    - **YouTube**: zalijepite poveznicu na video u zaseban redak – na stranici postaje video;
    - **Dodaj šahovsku partiju** / **Dodaj šahovski dijagram**: vidi „Šahovske partije u člancima” niže.
-7. Desno je **Pretpregled**.
-8. **Objava:**
+4. **Pregled** – desno se članak prikazuje točno kao na stranici (isti stil, tablice, partije, oznake kola).
+   Gumbi **Računalo** / **Mobitel** mijenjaju širinu, a **Cijela stranica ↗** otvara članak s izbornikom i
+   podnožjem u novoj kartici. Pregled vidite samo vi – ništa se ne objavljuje dok ne spremite. Na mobitelu je
+   pregled pod ikonom oka.
+5. **③ Objava i SEO**
+   - **Pregled u Googleu i provjera**: kako bi članak izgledao u Googleu (s brojem znakova), prijedlozi za SEO
+     naslov, opis i opis fotografije (gumb *Kopiraj*) te kratka provjera prije objave. Ništa od toga ne
+     sprječava spremanje.
+   - **Kopiraj upit za AI**: kopira upit s naslovom i tekstom – zalijepite ga u ChatGPT, Claude ili Gemini i
+     prijedloge prepišite u polja. Ne treba nikakav ključ ni pretplata.
+   - **Datum objave**: za stariji događaj upišite stvarni datum (članak se svrstava po datumu); budući datum =
+     zakazana objava.
+   - **SEO naslov** i **Adresa**: neobavezno, obično ostaju prazni.
+6. **Objava:**
    - da članak odmah bude na stranici: ostavite *Skica (ne objavljuj)* isključeno i kliknite **Spremi**;
-   - samo spremiti (nije vidljivo na stranici): uključite *Skica*, **Spremi**. Kasnije ga otvorite,
-     isključite *Skica* i opet **Spremi**;
-   - zakazana objava: **Datum objave** postavite u budućnost – članak se pojavi tog jutra.
-9. Dolje desno je oznaka stanja: *Objavljivanje u tijeku…* → **Objavljeno na stranici ✓** (oko 2 minute).
+   - samo spremiti (nije vidljivo na stranici): uključite *Skica*, **Spremi**. Na popisu članaka takav članak
+     ima oznaku **[SKICA]**. Kasnije ga otvorite, isključite *Skica* i opet **Spremi**.
+7. Dolje desno je oznaka stanja: *Objavljivanje u tijeku…* → **Objavljeno na stranici ✓** (oko 2 minute).
    Ako piše *Objava nije uspjela*, kliknite je – GitHub pokazuje što ne valja, a stranica ostaje kakva je bila.
+   Na mobitelu je to mala točka (žuta = u tijeku, zelena = objavljeno, crvena = greška).
+
+Na popisu **Novosti** najnoviji su gore; **Filtriraj** (skice, prva/druga ekipa, klupske vijesti) i **Grupiraj**
+(godina, status, autor) pomažu naći stariji članak.
 
 **Izmjena:** otvorite članak s popisa, promijenite, **Spremi**. **Brisanje:** otvorite članak → ⋮ (gore
 desno) → **Izbriši**. Adresu objavljenog članka ne mijenjajte (stare poveznice prestale bi raditi).

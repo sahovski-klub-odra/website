@@ -17,10 +17,17 @@ export function GET({ site: siteUrl }: APIContext) {
   const url = new URL(base, siteUrl).href;
 
   const trainingCollection = trainingCollectionYaml();
+  const img = 'accept: "image/jpeg,image/png,image/webp,image/gif"';
+  // form-only helpers (section headings, SEO panel) – names start with _odra_, the preSave hook in
+  // src/cms/editorial/index.ts removes them, so they are never written to the article file
+  const section = (n: number, label: string, text = '') =>
+    `      - { label: "${label}", name: _odra_s${n}, widget: odra-section, required: false${text ? `, odra_text: "${text}"` : ''} }`;
   const blog = (lang: 'hr', label: string) => `
   - name: blog-${lang}
     label: "${label}"
-    label_singular: "Objava"
+    label_singular: "Članak"
+    description: "Članci i izvještaji. Predlošci: ikona „Novi članak” gore lijevo."
+    icon: newspaper
     folder: src/content/blog/${lang}
     path: "{{slug}}/index"
     media_folder: ""
@@ -29,25 +36,39 @@ export function GET({ site: siteUrl }: APIContext) {
     # folder (and, unless "Adresa" is filled in, the web address) comes from the title: "Božićni turnir" → bozicni-turnir
     slug: "{{slug}}"
     identifier_field: title
-    summary: "{{title}} – {{pubDate | date('YYYY-MM-DD')}}"
-    sortable_fields: [pubDate, title]
+    summary: "{{draft | ternary('[SKICA] ', '')}}{{title}}"
+    thumbnail: image
+    sortable_fields:
+      fields: [pubDate, title]
+      default: { field: pubDate, direction: descending }
     view_filters:
-      - { label: "Skice", field: draft, pattern: true }
+      - { label: "Skice (neobjavljeno)", field: draft, pattern: true }
+      - { label: "Prva ekipa seniori", field: tags, pattern: "^I\\\\. ekipa seniori$" }
+      - { label: "Druga ekipa seniori", field: tags, pattern: "^II\\\\. ekipa seniori$" }
+      - { label: "Klupske vijesti", field: categories, pattern: "^Klupske vijesti$" }
+    view_groups:
+      - { label: "Godina", field: pubDate, pattern: "\\\\d{4}" }
+      - { label: "Status (skica / objavljeno)", field: draft }
+      - { label: "Autor", field: author }
     fields:
-      - { label: "Naslov", name: title, widget: string }
-      - { label: "Adresa (neobavezno)", name: slug, widget: string, required: false, pattern: ["^([a-z0-9]+(-[a-z0-9]+)*)?$", "Samo mala slova bez dijakritika, brojke i crtice, npr. bozicni-turnir-2026"], hint: "Ostavite prazno – adresa nastaje iz naslova. Upišite samo ako želite drukčiju, npr. bozicni-turnir-2026. Ne mijenjajte kod objavljenih članaka." }
-      - { label: "Kratki opis (SEO opis)", name: description, widget: text, required: false, hint: "1–2 rečenice (do ~160 znakova). Prikazuje se na karticama i kao opis u Googleu." }
-      - { label: "SEO naslov (neobavezno)", name: seoTitle, widget: string, required: false, hint: "Naslov u Googleu i na kartici preglednika, ako treba biti drukčiji od naslova članka (do ~50 znakova; „| ŠK Odra” dodaje se automatski)." }
-      - { label: "Datum objave", name: pubDate, widget: datetime, format: "YYYY-MM-DDTHH:mm:ssZ", default: "{{now}}", hint: "Budući datum = zakazana objava: članak se pojavi tog dana (stranica se osvježava svako jutro)." }
-      - { label: "Naslovna fotografija", name: image, widget: image, accept: "image/jpeg,image/png,image/webp,image/gif", required: false }
-      - { label: "Opis naslovne fotografije (za slabovidne)", name: imageAlt, widget: string, required: false }
+${section(1, '① Osnovno', 'Naslov, fotografija, kategorija i oznake – sve ostalo se popunjava automatski ili je neobavezno.')}
+      - { label: "Naslov", name: title, widget: string, hint: "Npr. ŠK Odra – ŠK Polet 3:3. Adresa članka nastaje iz naslova." }
+      - { label: "Naslovna fotografija", name: image, widget: image, ${img}, required: false, hint: "Prikazuje se iznad teksta i na karticama – ne umećite je ponovno u tekst. Fotografije se pri uploadu automatski smanjuju i pretvaraju u WebP." }
+      - { label: "Opis naslovne fotografije (za slabovidne i Google)", name: imageAlt, widget: string, required: false, hint: "Što se vidi na fotografiji, npr. Igrači za pločama na turniru u Maloj Mlaki. Prijedlog je u odjeljku ③." }
+      - { label: "Kratki opis", name: description, widget: text, required: false, hint: "1–2 rečenice za kartice i Google (do ~158 znakova). Ostavite prazno – pri spremanju nastaje automatski iz teksta." }
+      - { label: "Kategorija", name: categories, widget: relation, collection: data, file: taxonomy, value_field: "categories.*", search_fields: ["categories.*"], display_fields: ["categories.*"], multiple: true, required: false, default: ["Klupske vijesti"], dropdown_threshold: 0, hint: "Obično Klupske vijesti. Nova kategorija: Raspored, članovi… → Kategorije, oznake i autori." }
+      - { label: "Oznake", name: tags, widget: relation, collection: data, file: taxonomy, value_field: "tags.*", search_fields: ["tags.*"], display_fields: ["tags.*"], multiple: true, required: false, default: [], dropdown_threshold: 0, hint: "Npr. I. ekipa seniori za izvještaje prve ekipe. Upišite dio riječi za pretragu. Nova oznaka dodaje se u Kategorije, oznake i autori." }
+      - { label: "Autor članka", name: author, widget: relation, collection: data, file: taxonomy, value_field: "authors.*", search_fields: ["authors.*"], display_fields: ["authors.*"], required: false, dropdown_threshold: 0, hint: "Tko je napisao tekst (ne mora biti osoba koja ga unosi). Prikazuje se ispod članka kao „Članak napisao”." }
+${section(2, '② Sadržaj', 'Tekst članka. U alatnoj traci (Umetni): Tablica ligaškog meča, Tablica, Šahovska partija, Dijagram. Desno je pregled članka. Predlošci za nove članke: ikona „Novi članak” gore lijevo.')}
+      - { label: "Tekst", name: body, widget: markdown, hint: "Fotografije: gumb za sliku (više fotografija jednu ispod druge = galerija; naslov slike = potpis). YouTube: poveznica u zasebnom retku. Tablice i partije: gumbi u alatnoj traci – bez pisanja koda." }
       - { label: "Potpis ispod naslovne fotografije (neobavezno)", name: imageCaption, widget: string, required: false }
-      - { label: "Autor članka (neobavezno)", name: author, widget: string, required: false, hint: "Ime ili inicijali kako se autor potpisuje, npr. Darko ili Ivan M. Prikazuje se ispod članka kao „Članak napisao”." }
-      - { label: "Album u galeriji (neobavezno)", name: album, widget: relation, collection: albums, value_field: "{{slug}}", search_fields: [title], display_fields: [title], required: false, hint: "Fotografije iz ovog članka automatski se prikazuju i u odabranom albumu galerije (datoteke se ne kopiraju)." }
-      - { label: "Kategorije", name: categories, widget: list, required: false, default: [] }
-      - { label: "Oznake", name: tags, widget: list, required: false, default: [] }
-      - { label: "Skica (ne objavljuj)", name: draft, widget: boolean, default: false, required: false, hint: "Uključeno = spremljeno, ali nije vidljivo na stranici. Isključite i spremite za objavu." }
-      - { label: "Tekst", name: body, widget: markdown, hint: "Naslovna fotografija prikazuje se iznad teksta – ne umećite je ponovno u tekst (ako je umetnete, na stranici se prikazuje samo jednom). Fotografije: gumb za sliku. Galerija: nekoliko fotografija jednu ispod druge. YouTube: zalijepite poveznicu u zaseban redak. Tablica, šahovska partija i dijagram: gumbi u alatnoj traci ili izbornik Insert." }`;
+      - { label: "Album u galeriji (neobavezno)", name: album, widget: relation, collection: albums, value_field: "{{slug}}", search_fields: [title], display_fields: [title], required: false, hint: "Fotografije iz članka prikazuju se i u odabranom albumu galerije (datoteke se ne kopiraju)." }
+${section(3, '③ Objava i SEO')}
+      - { label: "Pregled u Googleu i provjera", name: _odra_seo, widget: odra-seo, required: false }
+      - { label: "Skica (ne objavljuj)", name: draft, widget: boolean, default: false, required: false, hint: "Uključeno = spremljeno, ali nije vidljivo na stranici. Za objavu isključite i spremite." }
+      - { label: "Datum objave", name: pubDate, widget: datetime, format: "YYYY-MM-DDTHH:mm:ssZ", default: "{{now}}", hint: "Za stariji događaj upišite stvarni datum – članak se svrstava po datumu. Budući datum = zakazana objava (stranica se osvježava svako jutro)." }
+      - { label: "SEO naslov (neobavezno)", name: seoTitle, widget: string, required: false, hint: "Samo ako naslov u Googleu treba biti kraći ili drukčiji (do ~50 znakova; „| ŠK Odra” dodaje se automatski)." }
+      - { label: "Adresa (neobavezno)", name: slug, widget: string, required: false, pattern: ["^([a-z0-9]+(-[a-z0-9]+)*)?$", "Samo mala slova bez dijakritika, brojke i crtice, npr. bozicni-turnir-2026"], hint: "Ostavite prazno – adresa nastaje iz naslova. Ne mijenjajte kod objavljenih članaka (stare poveznice prestaju raditi)." }`;
 
   const yml = `# Generated at build time by src/pages/admin/config.yml.ts – edit that file, not this output.
 backend:
@@ -62,6 +83,10 @@ backend:
     delete: "Brisanje: {{collection}} „{{slug}}”"
     uploadMedia: "Upload: {{path}}"
     deleteMedia: "Brisanje datoteke: {{path}}"
+
+# optional fields left empty are not written as '' into the files
+output:
+  omit_empty_optional_fields: true
 
 site_url: ${url}
 display_url: ${url}
@@ -88,6 +113,9 @@ collections:${blog('hr', 'Novosti')}
   - name: albums
     label: "Galerija – albumi"
     label_singular: "Album"
+    description: "Foto-albumi na stranici Galerija."
+    icon: photo_library
+    thumbnail: cover
     folder: src/content/gallery
     path: "{{slug}}/index"
     media_folder: ""
@@ -116,10 +144,22 @@ collections:${blog('hr', 'Novosti')}
           - { label: "Istakni na naslovnici", name: featured, widget: boolean, required: false, default: false, hint: "Istaknute fotografije prikazuju se prve u izmjeni fotografija na naslovnici; ostatak se automatski popunjava najnovijima." }
       - { label: "Skica (ne objavljuj)", name: draft, widget: boolean, default: false, required: false }
 
+  - divider: true
+
   - name: data
-    label: "Raspored, članovi, videozapisi, postavke"
+    label: "Raspored, članovi, postavke"
+    description: "Raspored treninga, popis članova, videozapisi, kategorije/oznake/autori i podaci o klubu."
+    icon: tune
     editor: { preview: false }
     files:
+      - name: taxonomy
+        label: "Kategorije, oznake i autori"
+        file: src/data/taxonomy.json
+        fields:
+          - { label: "Napomena", name: _napomena, widget: hidden }
+          - { label: "Kategorije", name: categories, widget: list, required: false, hint: "Popis za izbor kategorije u članku. Postojeće ne preimenujte – o njima ovise adrese kategorija i filtri na Novostima." }
+          - { label: "Oznake", name: tags, widget: list, required: false, hint: "Popis za izbor oznaka u članku. Pišite dosljedno, npr. „I. ekipa seniori”." }
+          - { label: "Autori", name: authors, widget: list, required: false, hint: "Imena kako se autori potpisuju ispod članka, npr. Ivan M." }
 ${scheduleRepo() ? '' : trainingCollection}
       - name: members
         label: "Članovi kluba"

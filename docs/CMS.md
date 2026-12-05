@@ -222,3 +222,25 @@ Sveltia's documented `CMS.registerEditorComponent` API: **Dodaj šahovsku partij
 `.pgn` file), **Dodaj šahovski dijagram** (FEN) and **Dodaj tablicu** (paste from Excel/Google
 Sheets). The chess preview uses the same viewer as the public site, with validation above the board.
 The output is plain Markdown, so articles stay editable on GitHub.
+
+Since December 2026 the bundle is `src/cms/main.ts` → `/admin/cms.js` (chess components + `src/cms/editorial/`),
+again only through documented Sveltia APIs:
+
+- `registerFieldType('odra-section')` – section headings ① Osnovno / ② Sadržaj / ③ Objava i SEO;
+  `registerFieldType('odra-seo')` – Google preview, SEO suggestions, checklist, "Kopiraj upit za AI".
+  These form-only fields are named `_odra_*`; a `preSave` listener removes them, so they never reach a file.
+- `registerEventListener('preSave')` – fills an empty `description` from the text (never overwrites).
+- `registerEditorComponent('match-table')` – "Tablica ligaškog meča": a form that writes/reads the exact HTML
+  table format of the first-team reports.
+- `registerCustomPage('novi-clanak')` – template picker; it opens `#/collections/blog-hr/new?body=…&tags=…`
+  (Sveltia pre-fills fields from the URL). Templates: `src/cms/editorial/templates.ts`.
+- `registerPreviewTemplate('blog-hr')` + `registerPreviewStyle` – live preview rendered with the website's own
+  remark/rehype plugins (`editorial/markdown.ts`, Node-only `fs`/`path` stubbed) and the site's stylesheet
+  read from the home page. "Cijela stranica" builds a blob: page from `/novosti/` with the article inserted.
+  The preview exists only in the editor's browser – no draft is ever published.
+- Categories, tags and authors are relation fields to `src/data/taxonomy.json` (editable in the CMS).
+- `output.omit_empty_optional_fields: true` – empty optional fields are not written as `''`.
+- Theme: `--sui-base-hue: 40` in `src/lib/cms/admin-page.ts` (gold accent, warm neutrals).
+
+No AI service is connected. A secure AI button would need an external API key kept server-side (e.g. a
+Cloudflare Worker); keys must never be put in the CMS, the repository or the browser.

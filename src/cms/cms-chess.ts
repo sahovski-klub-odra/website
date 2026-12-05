@@ -1,5 +1,5 @@
 /**
- * Sveltia CMS editor components for chess (bundled to public/admin/cms-chess.js by
+ * Sveltia CMS editor components for chess (bundled to public/admin/cms.js (entry src/cms/main.ts) by
  * scripts/copy-vendor-assets.mjs – do not edit the bundled file).
  *
  *  ♞ "Dodaj šahovsku partiju" – paste PGN or upload a .pgn file (one or more games)
