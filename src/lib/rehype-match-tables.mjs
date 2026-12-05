@@ -23,7 +23,7 @@ const addClass = (n, c) => {
   n.properties.className = [...(Array.isArray(cur) ? cur : cur ? String(cur).split(/\s+/) : []), c];
 };
 
-const SCORE = /^(?:\d+(?:[,.]5)?|½)\s*[-–:]\s*(?:\d+(?:[,.]5)?|½)$/;
+const SCORE = /^(?:(?:\d+(?:[,.]5)?|½)\s*[-–:]\s*(?:\d+(?:[,.]5)?|½)|[+−-]\s*[:–-]\s*[+−-])$/;
 /** a single "½" or "1/2" is a game result in a pairing table, but just one of many cells in a cross table */
 const HALF = /^(?:½|1\/2)$/;
 const RANK = /^\d{1,3}\.$/;
