@@ -266,7 +266,7 @@ html.is-hidden .featured-photo::after { animation-play-state: paused; }
 .prose-odra table.chess-table .col-title { width: 1%; }
 .prose-odra table.chess-table :where(.cell-rank, .cell-title, .cell-dash) { width: 1%; }
 .prose-odra table.chess-table thead :where(th, td) {
-  background-color: rgb(12 13 15 / .55); color: #fff; font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+  background-color: rgb(12 13 15 / .55); color: var(--color-gold); font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
   border-bottom: 1px solid rgb(217 181 109 / .7); line-height: 1.3;
 }
 .prose-odra table.chess-table thead :where(th, td) :where(strong, b, a) { color: inherit; }
