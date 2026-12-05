@@ -28,7 +28,7 @@ const SCORE = /^(?:\d+(?:[,.]5)?|½)\s*[-–:]\s*(?:\d+(?:[,.]5)?|½)$/;
 const HALF = /^(?:½|1\/2)$/;
 const RANK = /^\d{1,3}\.$/;
 const NUM = /^\d{3,4}(?:[,.]\d{1,2})?$/;
-const TITLE = /^(?:GM|IM|FM|CM|WGM|WIM|WFM|WCM|MK|KM|VK|vk|I{1,3}|IV|V)$/;
+const TITLE = /^(?:GM|IM|FM|CM|WGM|WIM|WFM|WCM|NM|MK|KM|VK|vk|I{1,3}|IV|V)$/;
 // typical column names in Croatian and chess-results tables
 const HEADER_WORDS = /^(?:pl\.?|mj\.?|rk\.?|bo\.?|br\.?|r\.?\s?br\.?|no\.?|s?no\.?|sbr\.?|#|\.|ime|name|igrač|ekipa|momčad|klub|club\/city|fed|fide\s?id|zemlja|rating|rtg\w*|rtg\s?\+\/-|bod\.?|bodovi|bod\.?\s?ukup\.?|meč\s?bod\.?|mečbodovi|poj\.?\s?bod\.?|partije|tb\d?|rp|n|w|sex|typ|rezultat|kolo|\d{1,2}\.?(?:\s?rd)?|\+|=|–|-|domaćin|gost|kod kuće|u gostima|)$/i;
 
