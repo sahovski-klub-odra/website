@@ -100,3 +100,12 @@ test('preview renders Markdown with the website plugins (badges, match table cla
 test('every template is plain Markdown without HTML the editor would drop', () => {
   for (const t of TEMPLATES) assert.doesNotMatch(t.body(), /<table/, t.id);
 });
+
+import { initials } from '../src/lib/initials';
+test('member initials keep the Croatian digraphs Lj, Nj, Dž whole', () => {
+  assert.equal(initials('Mario Ljubičić'), 'MLJ');
+  assert.equal(initials('Njegoslav Džaja'), 'NJDŽ');
+  assert.equal(initials('Ivan Vraneša'), 'IV');
+  assert.equal(initials('Luka Dzaja'), 'LD');
+  assert.equal(initials('Ivana'), 'I');
+});
