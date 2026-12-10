@@ -76,6 +76,7 @@ export function adminPage(opts: { title: string; assets: string; repo: string; w
     .odra-new-grid .material-symbols-outlined{font-size:30px;color:#b8892f}
     .odra-new-grid strong{font-size:17px}
     .odra-new-grid small{font-size:13.5px;color:var(--sui-secondary-foreground-color,#6b6f75)}
+    .odra-stats-btn{display:inline-block;padding:12px 22px;border-radius:999px;background:#17191c;color:#f5d58f!important;font-weight:700;text-decoration:none!important}
     .odra-new-steps{padding-left:22px;display:grid;gap:6px}
     .odra-new-note{margin-top:18px;padding:12px 14px;border-radius:10px;background:hsl(40 60% 50% / .1);border:1px solid hsl(40 60% 45% / .3)}
     @media (prefers-reduced-motion:reduce){.odra-new-grid a{transition:none}.odra-new-grid a:hover{transform:none}}

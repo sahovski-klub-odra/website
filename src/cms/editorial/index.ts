@@ -13,6 +13,7 @@
 import { autoDescription, seoTitleSuggestion, altSuggestion, checklist, aiPrompt, slugify, SITE_SUFFIX, DESC_MAX, TITLE_MAX } from './seo';
 import { MATCH_PATTERN, matchToHtml, htmlToMatch, computeScore, emptyBoards, RESULTS, type Match } from './match-table';
 import { TEMPLATES } from './templates';
+import { STATS_URL } from '../../lib/stats';
 import { registerPreview } from './preview';
 import type { MiniReact } from './react-types';
 
@@ -169,9 +170,21 @@ function register(CMS: CmsApi) {
       h('p', { className: 'odra-new-note' }, 'SEO opis nastaje automatski iz teksta ako polje ostane prazno. U odjeljku ③ je pregled u Googleu, provjera prije objave i gumb „Kopiraj upit za AI”.'),
     );
   }
+  /* ---------- "Statistika": opens the GoatCounter dashboard ---------- */
+  function Stats() {
+    return h('div', { className: 'odra-new' },
+      h('h1', null, 'Statistika posjeta'),
+      h('p', { className: 'odra-new-lead' }, 'Posjeti stranice broje se GoatCounterom – bez kolačića i bez osobnih podataka. Vidi se broj posjeta po danu, najčitanije stranice i članci, odakle posjetitelji dolaze (Google, Facebook, WhatsApp…) te uređaji i zemlje.'),
+      h('p', null, h('a', { href: STATS_URL, target: '_blank', rel: 'noopener', className: 'odra-stats-btn' }, 'Otvori statistiku ↗')),
+      h('p', { className: 'odra-new-note' }, 'Za ulaz treba prijava u GoatCounter račun. Brojanje radi od 10. prosinca 2026. – za starije razdoblje podataka nema.'),
+    );
+  }
+
   // the coach's CMS (/admin/trener/) has no news collection
   if (!/\/trener\/?$/.test(location.pathname)) {
-    (CMS as unknown as { registerCustomPage?: (d: Record<string, unknown>) => void }).registerCustomPage?.({ id: 'novi-clanak', label: 'Novi članak', icon: 'note_add', component: NewArticle });
+    const reg = (CMS as unknown as { registerCustomPage?: (d: Record<string, unknown>) => void }).registerCustomPage;
+    reg?.({ id: 'novi-clanak', label: 'Novi članak', icon: 'note_add', component: NewArticle });
+    reg?.({ id: 'statistika', label: 'Statistika', icon: 'monitoring', component: Stats });
   }
 
   registerPreview(CMS, BLOG);
