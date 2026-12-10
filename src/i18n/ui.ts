@@ -110,6 +110,8 @@ export const ui = {
     'homework.title': 'Zadaća',
     'homework.intro': 'Domaće zadaće i vježbe za polaznike šahovske škole – najnovije su prve.',
     'homework.empty': 'Trenutačno nema objavljenih zadaća.',
+    'homework.new': 'Nove zadaće',
+    'homework.old': 'Stare zadaće',
     'schedule.title': 'Raspored treninga',
     'schedule.intro': 'Redoviti tjedni treninzi i aktualne promjene termina.',
     'schedule.next': 'Sljedeći trening',

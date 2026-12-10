@@ -6,7 +6,7 @@ pubDate: 2013-03-13T18:42:21Z
 updatedDate: 2013-10-09T06:36:56Z
 image: "./screenshot004.jpg"
 categories: ["Arhiva starih članaka", "Domaća zadaća"]
-tags: []
+tags: ["Stare zadaće"]
 translationKey: "wp-1365"
 wordpress:
   id: 1365

@@ -2,12 +2,12 @@
   "_napomena": "Popisi za padajuće izbornike u CMS-u (kategorije, oznake, autori). Postojeće vrijednosti ne preimenovati bez provjere – koriste se u člancima i adresama.",
   "categories": [
     "Klupske vijesti",
+    "Domaća zadaća",
     "Vijesti svijet",
     "Vijesti HR",
     "Arhiva starih članaka",
     "Najava",
     "Sicilijanska obrana",
-    "Domaća zadaća",
     "Španjolska",
     "Meč za prvaka svijeta",
     "Slavenska obrana",
@@ -36,6 +36,8 @@
     "Alati"
   ],
   "tags": [
+    "Stare zadaće",
+    "Nove zadaće",
     "I. ekipa seniori",
     "II. ekipa seniori",
     "pgn",

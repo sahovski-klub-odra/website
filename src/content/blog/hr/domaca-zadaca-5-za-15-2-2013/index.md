@@ -5,7 +5,7 @@ description: "Šahovski kviz…"
 pubDate: 2013-02-10T16:04:38Z
 updatedDate: 2013-10-09T06:37:43Z
 categories: ["Arhiva starih članaka", "Domaća zadaća", "Kviz"]
-tags: []
+tags: ["Stare zadaće"]
 translationKey: "wp-625"
 wordpress:
   id: 625

@@ -5,7 +5,7 @@ description: "Šahovski kviz 2…"
 pubDate: 2013-02-21T18:55:35Z
 updatedDate: 2013-10-09T06:37:43Z
 categories: ["Domaća zadaća", "Kviz"]
-tags: []
+tags: ["Stare zadaće"]
 translationKey: "wp-867"
 wordpress:
   id: 867

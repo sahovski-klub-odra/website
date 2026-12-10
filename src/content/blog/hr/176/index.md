@@ -5,7 +5,7 @@ description: "Bijeli vuče i dobiva u jednom potezu."
 pubDate: 2012-12-12T18:05:45Z
 updatedDate: 2018-07-26T15:29:27Z
 categories: ["Arhiva starih članaka", "Domaća zadaća"]
-tags: []
+tags: ["Stare zadaće"]
 translationKey: "wp-176"
 wordpress:
   id: 176

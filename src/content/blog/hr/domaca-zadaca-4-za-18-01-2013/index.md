@@ -5,7 +5,7 @@ description: "Odgovore zapišite u bilježnicu. (ako nešto ne znate slobodno za
 pubDate: 2013-01-17T13:12:26Z
 updatedDate: 2018-07-26T15:44:05Z
 categories: ["Domaća zadaća"]
-tags: []
+tags: ["Stare zadaće"]
 translationKey: "wp-437"
 wordpress:
   id: 437

@@ -6,7 +6,7 @@ pubDate: 2013-10-28T20:07:48Z
 updatedDate: 2013-11-10T20:40:23Z
 image: "./black-to-force-mate-in-two.jpg"
 categories: ["Domaća zadaća", "Klupske vijesti"]
-tags: []
+tags: ["Stare zadaće"]
 translationKey: "wp-2648"
 wordpress:
   id: 2648

@@ -41,7 +41,7 @@ function splitGames(text) {
 }
 const known = (v) => v && !/^\?+$/.test(v) && !v.startsWith('????');
 
-function viewerHtml(pgn, { lang, assets, title }) {
+function viewerHtml(pgn, { lang, assets, title, orientation, diagram }) {
   const games = splitGames(pgn);
   const fallback = games
     .map((g) => {
@@ -56,7 +56,7 @@ function viewerHtml(pgn, { lang, assets, title }) {
     })
     .join('');
   return (
-    `<div class="pgn-viewer not-prose" data-pgn-viewer data-pgn="${esc(pgn)}" data-lang="${lang}" data-assets="${esc(assets)}"${title ? ` data-title="${esc(title)}"` : ''}>` +
+    `<div class="pgn-viewer${diagram ? ' pgn-viewer--diagram' : ''} not-prose" data-pgn-viewer data-pgn="${esc(pgn)}" data-lang="${lang}" data-assets="${esc(assets)}"${title ? ` data-title="${esc(title)}"` : ''}${orientation ? ` data-orientation="${orientation}"` : ''}>` +
     `<div class="pgnv-fallback">${title ? `<p class="pgnv-fallback-label">${esc(title)}</p>` : ''}${fallback}</div></div>`
   );
 }
@@ -76,8 +76,11 @@ export function remarkPgn(options = {}) {
         // ```pgn / ```chess / ```fen
         if (child.type === 'code' && /^(pgn|chess|fen)$/i.test(child.lang ?? '')) {
           if (!child.value.trim()) return { type: 'html', value: '' }; // empty block from the CMS dialog
-          const pgn = /^fen$/i.test(child.lang) ? `[SetUp "1"]\n[FEN "${child.value.trim()}"]\n\n*` : child.value;
-          return { type: 'html', value: viewerHtml(pgn, { lang, assets, title: child.meta ?? '' }) };
+          const isFen = /^fen$/i.test(child.lang);
+          const pgn = isFen ? `[SetUp "1"]\n[FEN "${child.value.trim()}"]\n\n*` : child.value;
+          // a position with Black to move (e.g. a puzzle) is shown from Black's side, like in puzzle books
+          const orientation = isFen && /^\S+\s+b\b/.test(child.value.trim()) ? 'b' : '';
+          return { type: 'html', value: viewerHtml(pgn, { lang, assets, title: child.meta ?? '', orientation, diagram: isFen }), data: { diagram: isFen } };
         }
         // paragraph containing only a link to a .pgn file
         if (child.type === 'paragraph') {
@@ -98,6 +101,22 @@ export function remarkPgn(options = {}) {
         visit(child);
         return child;
       });
+      // two or more diagrams in a row (e.g. homework puzzles) are laid out side by side in a grid
+      const out = [];
+      for (const c of node.children) {
+        const prev = out[out.length - 1];
+        if (c.data?.diagram && prev?.data?.diagram) {
+          prev.data.items.push(c.value);
+          continue;
+        }
+        out.push(c.data?.diagram ? { type: 'html', value: '', data: { diagram: true, items: [c.value] } } : c);
+      }
+      for (const c of out) {
+        if (!c.data?.items) continue;
+        c.value = c.data.items.length > 1 ? `<div class="diagram-grid not-prose">${c.data.items.join('')}</div>` : c.data.items[0];
+        delete c.data;
+      }
+      node.children = out;
     };
     visit(tree);
   };

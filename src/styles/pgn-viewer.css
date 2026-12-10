@@ -125,3 +125,20 @@
 .pgnv-info-row + .pgnv-info-row { border-top: 1px solid rgb(255 255 255 / .07); }
 .pgnv-info dt { font-size: .68rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--color-gold); }
 .pgnv-info dd { margin: 0; font-size: .9rem; line-height: 1.35; color: rgb(255 255 255 / .92); overflow-wrap: anywhere; }
+
+/* ---- static position diagrams (```fen): board + title only, flip button kept; several in a row form a grid ---- */
+.pgn-viewer--diagram .pgnv-side,
+.pgn-viewer--diagram .pgnv-nav,
+.pgn-viewer--diagram .pgnv-speed,
+.pgn-viewer--diagram [data-act="download"],
+.pgn-viewer--diagram .pgnv-hint,
+.pgn-viewer--diagram .pgnv-note,
+.pgn-viewer--diagram .pgnv-player { display: none !important; }
+.pgn-viewer--diagram .pgnv-body { grid-template-columns: minmax(0, 1fr) !important; }
+.pgn-viewer--diagram .pgnv-controls { margin-top: .5rem; justify-content: flex-end; }
+.pgn-viewer--diagram .pgnv-tools { width: auto !important; margin-left: auto !important; }
+.diagram-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15.5rem), 1fr)); margin: 2rem 0; }
+.diagram-grid > .pgn-viewer { margin: 0 !important; }
+.diagram-grid .pgnv { padding: .75rem .75rem .6rem; height: 100%; }
+.diagram-grid .pgnv-label { font-size: 1.02rem; }
+@media (max-width: 639px) { .diagram-grid { margin-inline: 0; } .diagram-grid .pgnv { border-radius: .75rem; } }

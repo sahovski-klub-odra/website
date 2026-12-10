@@ -93,8 +93,9 @@ export const TEMPLATES: Template[] = [
     id: 'tpl-homework',
     label: 'Domaća zadaća',
     icon: 'school',
-    description: 'Zadaća za polaznike šahovske škole – prikazuje se pod Škola šaha → Zadaća.',
+    description: 'Zadaća za polaznike šahovske škole – prikazuje se pod Škola šaha → Zadaća (Nove zadaće). Kad zastari, oznaku promijenite u Stare zadaće.',
     categories: 'Domaća zadaća',
+    tags: 'Nove zadaće',
     body: () => [
       '[Za koju skupinu i do kada: npr. mlađa skupina, do petka.]',
       '',

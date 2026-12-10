@@ -6,7 +6,7 @@ pubDate: 2016-06-30T12:02:51Z
 updatedDate: 2016-12-04T09:29:53Z
 image: "./mat-u-dva-sergej-sedej-1969.jpg"
 categories: ["Domaća zadaća", "Problemi"]
-tags: []
+tags: ["Stare zadaće"]
 translationKey: "wp-4801"
 wordpress:
   id: 4801

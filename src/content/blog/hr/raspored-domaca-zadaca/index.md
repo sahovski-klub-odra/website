@@ -5,7 +5,7 @@ description: "Šahovska škola nastavlja se nakon uskršnjih praznika, 5. travnj
 pubDate: 2013-03-26T18:47:38Z
 updatedDate: 2013-10-09T06:36:55Z
 categories: ["Arhiva starih članaka", "Domaća zadaća", "Klupske vijesti"]
-tags: []
+tags: ["Stare zadaće"]
 translationKey: "wp-1550"
 wordpress:
   id: 1550

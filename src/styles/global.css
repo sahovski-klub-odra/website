@@ -145,6 +145,12 @@ dialog.lightbox::backdrop { background: rgb(10 11 13 / 0.9); }
     width: min(64rem, calc(100vw - 4rem));
     margin-left: calc(50% - min(32rem, 50vw - 2rem));
   }
+  /* a grid of diagrams breaks out the same way; the diagrams inside it do not */
+  .prose-odra .diagram-grid {
+    width: min(64rem, calc(100vw - 4rem));
+    margin-left: calc(50% - min(32rem, 50vw - 2rem));
+  }
+  .prose-odra .diagram-grid .pgn-viewer { width: auto; margin-left: 0 !important; }
 }
 
 /* team / round labels under the article title (Seniori · Druga ekipa · 6. kolo) */

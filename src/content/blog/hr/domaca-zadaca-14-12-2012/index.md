@@ -5,7 +5,7 @@ description: "Odgovorite na ova pitanja: Koliko polja ima šahovska ploča? Koje
 pubDate: 2012-12-11T21:40:03Z
 updatedDate: 2013-10-09T06:38:00Z
 categories: ["Arhiva starih članaka", "Domaća zadaća"]
-tags: []
+tags: ["Stare zadaće"]
 translationKey: "wp-138"
 wordpress:
   id: 138

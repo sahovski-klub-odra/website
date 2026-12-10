@@ -5,7 +5,7 @@ description: "Odgovorite na pitanja, barem neka, a odgovore zapišite u bilježn
 pubDate: 2013-01-08T13:33:57Z
 updatedDate: 2018-07-26T15:41:46Z
 categories: ["Arhiva starih članaka", "Domaća zadaća"]
-tags: []
+tags: ["Stare zadaće"]
 translationKey: "wp-335"
 wordpress:
   id: 335
