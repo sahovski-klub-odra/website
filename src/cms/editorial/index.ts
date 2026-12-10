@@ -225,8 +225,9 @@ function register(CMS: CmsApi) {
       h('p', { className: 'odra-new-lead' }, 'Broj pregleda stranica (GoatCounter – bez kolačića i osobnih podataka). Podaci se prikupljaju od 10. prosinca 2026.'),
       blocked
         ? h('div', { className: 'odra-new-note' },
-            h('b', null, 'Brojke se još ne mogu prikazati. '),
-            'U GoatCounteru otvorite Settings → Site settings, uključite „Allow adding visitor counts on your website” i spremite. Nakon toga osvježite ovu stranicu.')
+            h('b', null, 'Brojke se trenutačno ne mogu učitati. '),
+            'Najčešći uzrok je blokator oglasa u pregledniku (uBlock, AdBlock, Brave štit, Opera blokator…): isključite ga za sahovski-klub.com i osvježite stranicu. ',
+            'Ako ne koristite blokator: u GoatCounteru provjerite Settings → „Allow adding visitor counts on your website”.')
         : h('div', null,
             h('div', { className: 'odra-stats' }, tile('danas', totals?.d), tile('ovaj tjedan', totals?.w), tile('ovaj mjesec', totals?.m), tile('ukupno', totals?.all)),
             h('h2', null, 'Najposjećenije stranice'),
