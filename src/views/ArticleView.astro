@@ -9,6 +9,7 @@ import SideRails from '../components/SideRails.astro';
 import { site } from '../lib/data';
 import {
   type Post, postLang, postUrl, describe, formatDate, readingTime, relatedPosts, slugify,
+  isHomework, HOMEWORK_CATEGORY,
 } from '../lib/blog';
 import { useTranslations } from '../i18n/ui';
 import { routes, withBase, categoryPath, tagPath } from '../i18n/routes';
@@ -21,6 +22,11 @@ const { Content, remarkPluginFrontmatter } = await render(post);
 // team / round labels taken from the first line of the article (src/lib/remark-article-badges.mjs)
 const badges: string[] = Array.isArray(remarkPluginFrontmatter?.badges) ? remarkPluginFrontmatter.badges : [];
 const d = post.data;
+// homework lives under Škola šaha → Zadaća: breadcrumb, category/tag links and "back" point there
+const homework = isHomework(post);
+const hwUrl = routes.homework[lang];
+const catHref = (c: string) => (homework && slugify(c) === HOMEWORK_CATEGORY ? hwUrl : categoryPath(lang, slugify(c)));
+const tagHref = (tag: string) => (homework ? (slugify(tag) === 'stare-zadace' ? `${hwUrl}stare/` : hwUrl) : tagPath(lang, slugify(tag)));
 
 const related = await relatedPosts(post, 3);
 const description = d.seo?.description ?? describe(post, 160);
@@ -66,7 +72,7 @@ const shareTitle = encodeURIComponent(d.title);
   jsonLd={jsonLd}
   published={d.pubDate}
   modified={d.updatedDate}
-  section="news"
+  section={homework ? "school" : "news"}
 >
   <article>
     <header class:list={['chess-texture bg-ink text-white', d.image && 'article-hero--photo']}>
@@ -75,8 +81,18 @@ const shareTitle = encodeURIComponent(d.title);
           <ol class="flex flex-wrap items-center gap-1.5">
             <li><a href={withBase(routes.home[lang])} class="hover:text-gold">{t('nav.home')}</a></li>
             <li aria-hidden="true">/</li>
-            <li><a href={withBase(routes.news[lang])} class="hover:text-gold">{t('nav.news')}</a></li>
-            {d.categories[0] && <><li aria-hidden="true">/</li><li><a href={withBase(categoryPath(lang, slugify(d.categories[0])))} class="hover:text-gold">{d.categories[0]}</a></li></>}
+            {homework ? (
+              <>
+                <li><a href={withBase(routes.school[lang])} class="hover:text-gold">{t('nav.school')}</a></li>
+                <li aria-hidden="true">/</li>
+                <li><a href={withBase(hwUrl)} class="hover:text-gold">{t('nav.homework')}</a></li>
+              </>
+            ) : (
+              <>
+                <li><a href={withBase(routes.news[lang])} class="hover:text-gold">{t('nav.news')}</a></li>
+                {d.categories[0] && <><li aria-hidden="true">/</li><li><a href={withBase(categoryPath(lang, slugify(d.categories[0])))} class="hover:text-gold">{d.categories[0]}</a></li></>}
+              </>
+            )}
           </ol>
         </nav>
         <h1 class="mt-5 font-display text-3xl font-bold leading-tight tracking-tight sm:text-5xl">{d.title}</h1>
@@ -90,7 +106,7 @@ const shareTitle = encodeURIComponent(d.title);
           {d.updatedDate && <span>{t('news.updated')}: <time datetime={d.updatedDate.toISOString()}>{formatDate(d.updatedDate, lang)}</time></span>}
           <span class="inline-flex items-center gap-2"><Icon name="clock" size={16} />{readingTime(post.body)} {t('news.minRead')}</span>
           {d.categories.map((c) => (
-            <a href={withBase(categoryPath(lang, slugify(c)))} class="rounded-full border border-white/25 px-3 py-0.5 hover:border-gold hover:text-gold">{c}</a>
+            <a href={withBase(catHref(c))} class="rounded-full border border-white/25 px-3 py-0.5 hover:border-gold hover:text-gold">{c}</a>
           ))}
         </div>
       </div>
@@ -131,13 +147,13 @@ const shareTitle = encodeURIComponent(d.title);
         <div class="mt-10 flex flex-wrap items-center gap-2 border-t border-ink/10 pt-6">
           <span class="mr-1 inline-flex items-center gap-1.5 text-sm font-semibold"><Icon name="tag" size={16} /> {t('news.tags')}:</span>
           {d.tags.map((tag) => (
-            <a href={withBase(tagPath(lang, slugify(tag)))} class="rounded-full bg-white px-3 py-1 text-sm ring-1 ring-ink/10 hover:ring-gold">#{tag}</a>
+            <a href={withBase(tagHref(tag))} class="rounded-full bg-white px-3 py-1 text-sm ring-1 ring-ink/10 hover:ring-gold">#{tag}</a>
           ))}
         </div>
       )}
 
       <div class="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-ink/10 pt-6">
-        <a href={withBase(routes.news[lang])} class="inline-flex items-center gap-2 font-semibold hover:text-gold-deep"><Icon name="arrowLeft" size={18} /> {t('news.back')}</a>
+        <a href={withBase(homework ? hwUrl : routes.news[lang])} class="inline-flex items-center gap-2 font-semibold hover:text-gold-deep"><Icon name="arrowLeft" size={18} /> {homework ? t('homework.back') : t('news.back')}</a>
         <div class="flex items-center gap-2 text-sm">
           <span class="font-semibold">{t('news.share')}:</span>
           <a class="grid h-9 w-9 place-items-center rounded-full bg-white ring-1 ring-ink/10 hover:ring-gold" href={`https://www.facebook.com/sharer/sharer.php?u=${share}`} target="_blank" rel="noopener noreferrer" aria-label="Facebook"><Icon name="facebook" size={16} /></a>

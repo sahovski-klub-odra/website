@@ -23,9 +23,13 @@ export async function postsByLang(lang: Lang) {
   return (await allPosts()).filter((p) => postLang(p) === lang);
 }
 
-/** Posts shown in listings (the website is Croatian only). */
+/** Homework (category "Domaća zadaća") lives under Škola šaha → Zadaća, not in the news. */
+export const HOMEWORK_CATEGORY = 'domaca-zadaca';
+export const isHomework = (p: Post) => p.data.categories.some((c) => slugify(c) === HOMEWORK_CATEGORY);
+
+/** Posts shown in news listings, on the home page, in RSS and in related posts (homework excluded). */
 export async function postsForListing(lang: Lang): Promise<Post[]> {
-  return postsByLang(lang);
+  return (await postsByLang(lang)).filter((p) => !isHomework(p));
 }
 
 /** Croatian-aware URL slug: "Ekipno prvenstvo Županije" → "ekipno-prvenstvo-zupanije" */
@@ -102,7 +106,8 @@ export async function tagsFor(lang: Lang, min = 3) {
 }
 
 export async function relatedPosts(post: Post, limit = 3): Promise<Post[]> {
-  const pool = await postsForListing(postLang(post));
+  // homework suggests other homework; news suggests news
+  const pool = isHomework(post) ? (await postsByLang(postLang(post))).filter(isHomework) : await postsForListing(postLang(post));
   const cats = new Set(post.data.categories.map(slugify));
   const tags = new Set(post.data.tags.map(slugify));
   return pool

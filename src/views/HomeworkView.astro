@@ -7,7 +7,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHeader from '../components/PageHeader.astro';
 import BlogCard from '../components/BlogCard.astro';
-import { postsForListing, slugify } from '../lib/blog';
+import { postsByLang, isHomework, slugify } from '../lib/blog';
 import { useTranslations } from '../i18n/ui';
 import { routes, withBase } from '../i18n/routes';
 interface Props { which: 'new' | 'old' }
@@ -15,7 +15,7 @@ const { which } = Astro.props;
 const lang = 'hr';
 const t = useTranslations(lang);
 const OLD = 'stare-zadace';
-const all = (await postsForListing(lang)).filter((p) => p.data.categories.some((c) => slugify(c) === 'domaca-zadaca'));
+const all = (await postsByLang(lang)).filter(isHomework);
 const isOld = (p: (typeof all)[number]) => p.data.tags.some((x) => slugify(x) === OLD);
 const posts = all.filter((p) => (which === 'old' ? isOld(p) : !isOld(p)));
 const tabs = [

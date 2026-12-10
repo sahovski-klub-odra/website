@@ -1,10 +1,10 @@
 import type { Lang } from '../i18n/ui';
 import { withBase } from '../i18n/routes';
-import { describe, plainText, postLang, postsForListing, postUrl } from './blog';
+import { describe, plainText, postLang, postsByLang, postUrl } from './blog';
 
 /** Compact static search index, loaded only on the search page. */
 export async function buildSearchIndex(lang: Lang) {
-  const posts = await postsForListing(lang);
+  const posts = await postsByLang(lang); // homework stays searchable
   return posts.map((p) => ({
     t: p.data.title,
     d: describe(p, 160),
