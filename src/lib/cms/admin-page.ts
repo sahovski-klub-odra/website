@@ -77,6 +77,15 @@ export function adminPage(opts: { title: string; assets: string; repo: string; w
     .odra-new-grid strong{font-size:17px}
     .odra-new-grid small{font-size:13.5px;color:var(--sui-secondary-foreground-color,#6b6f75)}
     .odra-stats-btn{display:inline-block;padding:12px 22px;border-radius:999px;background:#17191c;color:#f5d58f!important;font-weight:700;text-decoration:none!important}
+    .odra-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:8px 0 6px}
+    .odra-stat{padding:16px 18px;border-radius:14px;background:#17191c;color:#f5f0e6;display:grid;gap:4px}
+    .odra-stat b{font-size:30px;line-height:1;color:#d9b56d;font-variant-numeric:tabular-nums}
+    .odra-stat span{font-size:13px;text-transform:uppercase;letter-spacing:.08em;opacity:.75}
+    .odra-top{padding:0;margin:0;list-style:none;counter-reset:t;display:grid;gap:2px}
+    .odra-top li{counter-increment:t;display:flex;gap:10px;align-items:baseline;padding:9px 12px;border-radius:10px;background:var(--sui-primary-background-color,#fff);border:1px solid var(--sui-primary-border-color,#e5e5e5)}
+    .odra-top li::before{content:counter(t) '.';width:1.8em;color:#b8892f;font-weight:700}
+    .odra-top a{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:inherit}
+    .odra-top b{font-variant-numeric:tabular-nums}
     .odra-new-steps{padding-left:22px;display:grid;gap:6px}
     .odra-new-note{margin-top:18px;padding:12px 14px;border-radius:10px;background:hsl(40 60% 50% / .1);border:1px solid hsl(40 60% 45% / .3)}
     @media (prefers-reduced-motion:reduce){.odra-new-grid a{transition:none}.odra-new-grid a:hover{transform:none}}

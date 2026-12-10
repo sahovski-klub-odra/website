@@ -170,13 +170,73 @@ function register(CMS: CmsApi) {
       h('p', { className: 'odra-new-note' }, 'SEO opis nastaje automatski iz teksta ako polje ostane prazno. U odjeljku ③ je pregled u Googleu, provjera prije objave i gumb „Kopiraj upit za AI”.'),
     );
   }
-  /* ---------- "Statistika": opens the GoatCounter dashboard ---------- */
+  /* ---------- "Statistika": visitor numbers from GoatCounter's public counter (no key needed) ---------- */
+  const num = (v: unknown) => Number(String(v ?? '0').replace(/[^0-9]/g, '')) || 0;
+  async function counter(path: string, start = ''): Promise<number | null> {
+    const q = start ? `?start=${encodeURIComponent(start)}` : '';
+    try {
+      const r = await fetch(`${STATS_URL}/counter/${path === 'TOTAL' ? 'TOTAL' : encodeURIComponent(path)}.json${q}`);
+      if (r.status === 404) return 0; // page without visits yet
+      if (!r.ok) return null;
+      return num((await r.json()).count);
+    } catch {
+      return null;
+    }
+  }
+  const KEY_PAGES: [string, string][] = [
+    ['/', 'Naslovnica'], ['/novosti/', 'Novosti'], ['/clanovi/', 'Članovi kluba'], ['/galerija/', 'Galerija'],
+    ['/skola-saha/', 'Škola šaha'], ['/raspored/', 'Raspored treninga'], ['/skola-saha/zadaca/', 'Zadaća'], ['/kontakt/', 'Kontakt'],
+  ];
   function Stats() {
+    const [totals, setTotals] = React.useState<Record<string, number | null> | null>(null);
+    const [top, setTop] = React.useState<{ path: string; title: string; n: number }[] | null>(null);
+    const [blocked, setBlocked] = React.useState(false);
+    React.useEffect(() => {
+      let alive = true;
+      (async () => {
+        const today = new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Zagreb' });
+        const [d, w, m, all] = await Promise.all([counter('TOTAL', today), counter('TOTAL', 'week'), counter('TOTAL', 'month'), counter('TOTAL')]);
+        if (!alive) return;
+        if (all === null) { setBlocked(true); return; }
+        setTotals({ d, w, m, all });
+        // most visited: main pages + the 40 newest articles (titles from the site's search index)
+        const site = new URL('../', location.href.split('#')[0]);
+        let pages: [string, string][] = [...KEY_PAGES];
+        try {
+          const idx = (await (await fetch(new URL('search-index.json', site))).json()) as { t: string; u: string }[];
+          pages = pages.concat(idx.slice(0, 40).map((x) => [x.u, x.t] as [string, string]));
+        } catch { /* only the main pages */ }
+        const base = site.pathname.replace(/\/$/, '');
+        const out: { path: string; title: string; n: number }[] = [];
+        for (let i = 0; i < pages.length; i += 6) {
+          const chunk = pages.slice(i, i + 6);
+          const ns = await Promise.all(chunk.map(([p]) => counter(base + p)));
+          chunk.forEach(([p, t], j) => out.push({ path: p, title: t, n: ns[j] ?? 0 }));
+          if (!alive) return;
+        }
+        setTop(out.filter((x) => x.n > 0).sort((a, b) => b.n - a.n).slice(0, 15));
+      })();
+      return () => { alive = false; };
+    }, []);
+    const fmt = (n: number | null | undefined) => (n == null ? '–' : n.toLocaleString('hr-HR'));
+    const tile = (label: string, n: number | null | undefined) => h('div', { className: 'odra-stat' }, h('b', null, fmt(n)), h('span', null, label));
     return h('div', { className: 'odra-new' },
       h('h1', null, 'Statistika posjeta'),
-      h('p', { className: 'odra-new-lead' }, 'Posjeti stranice broje se GoatCounterom – bez kolačića i bez osobnih podataka. Vidi se broj posjeta po danu, najčitanije stranice i članci, odakle posjetitelji dolaze (Google, Facebook, WhatsApp…) te uređaji i zemlje.'),
-      h('p', null, h('a', { href: STATS_URL, target: '_blank', rel: 'noopener', className: 'odra-stats-btn' }, 'Otvori statistiku ↗')),
-      h('p', { className: 'odra-new-note' }, 'Za ulaz treba prijava u GoatCounter račun. Brojanje radi od 10. prosinca 2026. – za starije razdoblje podataka nema.'),
+      h('p', { className: 'odra-new-lead' }, 'Broj pregleda stranica (GoatCounter – bez kolačića i osobnih podataka). Podaci se prikupljaju od 10. prosinca 2026.'),
+      blocked
+        ? h('div', { className: 'odra-new-note' },
+            h('b', null, 'Brojke se još ne mogu prikazati. '),
+            'U GoatCounteru otvorite Settings → Site settings, uključite „Allow adding visitor counts on your website” i spremite. Nakon toga osvježite ovu stranicu.')
+        : h('div', null,
+            h('div', { className: 'odra-stats' }, tile('danas', totals?.d), tile('ovaj tjedan', totals?.w), tile('ovaj mjesec', totals?.m), tile('ukupno', totals?.all)),
+            h('h2', null, 'Najposjećenije stranice'),
+            top === null
+              ? h('p', { className: 'odra-new-lead' }, 'Učitavanje…')
+              : top.length
+                ? h('ol', { className: 'odra-top' }, top.map((x) => h('li', { key: x.path }, h('a', { href: new URL(x.path.replace(/^\//, ''), new URL('../', location.href.split('#')[0])).href, target: '_blank', rel: 'noopener' }, x.title), h('b', null, fmt(x.n)))))
+                : h('p', { className: 'odra-new-lead' }, 'Još nema posjeta za prikaz.'),
+            h('p', { className: 'odra-new-lead' }, 'Popis obuhvaća glavne stranice i 40 najnovijih članaka. Izvori posjeta (Google, Facebook…), uređaji i grafovi po danima su u punoj statistici.')),
+      h('p', null, h('a', { href: STATS_URL, target: '_blank', rel: 'noopener', className: 'odra-stats-btn' }, 'Puna statistika (GoatCounter) ↗')),
     );
   }
 
