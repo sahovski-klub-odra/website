@@ -83,7 +83,6 @@ export const ui = {
     'members.sortRating': 'Standard rating (najviši – najniži)',
     'members.search': 'Traži člana',
     'members.noMatch': 'Nijedan član ne odgovara pretrazi.',
-    'members.ratingsNote': 'Rejtinzi su preneseni s popisa članova; aktualne vrijednosti nalaze se na FIDE profilu.',
 
     'gallery.title': 'Galerija',
     'gallery.intro': 'Fotografije i videozapisi s turnira, treninga i klupskih druženja.',
