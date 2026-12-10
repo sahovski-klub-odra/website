@@ -135,8 +135,11 @@
 .pgn-viewer--diagram .pgnv-note,
 .pgn-viewer--diagram .pgnv-player { display: none !important; }
 .pgn-viewer--diagram .pgnv-body { grid-template-columns: minmax(0, 1fr) !important; }
-.pgn-viewer--diagram .pgnv-controls { margin-top: .5rem; justify-content: flex-end; }
-.pgn-viewer--diagram .pgnv-tools { width: auto !important; margin-left: auto !important; }
+.pgn-viewer--diagram .pgnv { position: relative; display: flex; flex-direction: column; }
+/* the label ("Bijeli na potezu" …) sits centred under the board; the flip button moves to the bottom-right corner */
+.pgn-viewer--diagram .pgnv-head { order: 2; margin: .6rem 0 0; padding-inline: 2.75rem; text-align: center; min-height: 2.25rem; align-content: center; }
+.pgn-viewer--diagram .pgnv-controls { position: absolute; right: .5rem; bottom: .5rem; margin: 0; }
+.pgn-viewer--diagram .pgnv-tools { width: auto !important; margin-left: 0 !important; }
 .diagram-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15.5rem), 1fr)); margin: 2rem 0; }
 .diagram-grid > .pgn-viewer { margin: 0 !important; }
 .diagram-grid .pgnv { padding: .75rem .75rem .6rem; height: 100%; }
