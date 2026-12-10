@@ -1,0 +1,24 @@
+---
+/** "Zadaća" – homework for the chess school: all articles in the category "Domaća zadaća", newest first. */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import BlogCard from '../../components/BlogCard.astro';
+import { postsForListing, slugify } from '../../lib/blog';
+import { useTranslations } from '../../i18n/ui';
+const lang = 'hr';
+const t = useTranslations(lang);
+const HOMEWORK_CATEGORY = 'domaca-zadaca';
+const posts = (await postsForListing(lang)).filter((p) => p.data.categories.some((c) => slugify(c) === HOMEWORK_CATEGORY));
+---
+<BaseLayout rails lang={lang} title={t('homework.title')} description={t('homework.intro')}>
+  <PageHeader title={t('homework.title')} intro={t('homework.intro')} eyebrow={t('school.title')} />
+  <div class="container-site py-12">
+    {posts.length ? (
+      <ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {posts.map((post, i) => <li><BlogCard post={post} lang={lang} index={i} headingLevel="h2" /></li>)}
+      </ul>
+    ) : (
+      <p class="rounded-xl bg-white p-6 text-ink/70 shadow-card">{t('homework.empty')}</p>
+    )}
+  </div>
+</BaseLayout>

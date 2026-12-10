@@ -10,20 +10,29 @@ const { lang, section } = Astro.props;
 const t = useTranslations(lang);
 const path = stripBase(Astro.url.pathname);
 
-const nav: { key: RouteKey; label: string }[] = [
+interface NavItem { key: RouteKey; label: string; children?: NavItem[] }
+const nav: NavItem[] = [
   { key: 'home', label: t('nav.home') },
   { key: 'news', label: t('nav.news') },
   { key: 'members', label: t('nav.members') },
   { key: 'gallery', label: t('nav.gallery') },
-  { key: 'schedule', label: t('nav.schedule') },
+  // "Škola šaha" groups the training schedule (still at /raspored/) and homework
+  { key: 'school', label: t('nav.school'), children: [
+    { key: 'schedule', label: t('nav.schedule') },
+    { key: 'homework', label: t('nav.homework') },
+  ] },
   { key: 'contact', label: t('nav.contact') },
 ];
-const isActive = (key: RouteKey) => {
+const isActive = (key: RouteKey): boolean => {
   if (section) return section === key;
   const target = routes[key][lang];
   if (key === 'home') return path === target || path === target.replace(/\/$/, '');
+  if (key === 'school' && path.startsWith(routes.school[lang])) return true;
   return path.startsWith(target);
 };
+const isActiveItem = (item: NavItem): boolean => isActive(item.key) || !!item.children?.some((c) => isActive(c.key));
+/** a child is current only on its own page (/skola-saha/zadaca/ must not light up both) */
+const isCurrent = (key: RouteKey) => path === routes[key][lang] || path === routes[key][lang].replace(/\/$/, '');
 ---
 <header class="site-header sticky top-0 z-50 border-b border-white/5 bg-ink/95 text-white backdrop-blur supports-[backdrop-filter]:bg-ink/85" data-header>
   <div class="container-site flex h-[72px] items-center gap-2 sm:gap-4 lg:h-20">
@@ -37,16 +46,32 @@ const isActive = (key: RouteKey) => {
 
     <nav class="ml-auto hidden xl:block" aria-label={t('nav.menu')}>
       <ul class="flex items-center gap-1">
-        {nav.map(({ key, label }) => (
-          <li>
+        {nav.map((item) => (
+          <li class={item.children ? 'nav-drop relative' : undefined}>
             <a
-              href={withBase(routes[key][lang])}
-              aria-current={isActive(key) ? 'page' : undefined}
+              href={withBase(routes[item.key][lang])}
+              aria-current={isCurrent(item.key) || (!item.children && isActive(item.key)) ? 'page' : undefined}
               class:list={[
-                'nav-link block px-3.5 py-2 text-[0.95rem] font-medium',
-                isActive(key) ? 'text-gold' : 'text-white/85 hover:text-white',
+                'nav-link flex items-center gap-1 px-3.5 py-2 text-[0.95rem] font-medium',
+                isActiveItem(item) ? 'text-gold' : 'text-white/85 hover:text-white',
               ]}
-            >{label}</a>
+            >{item.label}{item.children && <Icon name="chevronDown" size={15} class="nav-drop__chev opacity-70" />}</a>
+            {item.children && (
+              <ul class="nav-drop__menu absolute left-1/2 top-full z-50 min-w-56 rounded-xl border border-white/10 bg-ink p-2 shadow-card" aria-label={item.label}>
+                {item.children.map((c) => (
+                  <li>
+                    <a
+                      href={withBase(routes[c.key][lang])}
+                      aria-current={isActive(c.key) ? 'page' : undefined}
+                      class:list={[
+                        'block rounded-md px-3.5 py-2.5 text-[0.95rem] font-medium',
+                        isActive(c.key) ? 'bg-gold/15 text-gold' : 'text-white/85 hover:bg-white/5 hover:text-gold',
+                      ]}
+                    >{c.label}</a>
+                  </li>
+                ))}
+              </ul>
+            )}
           </li>
         ))}
       </ul>
@@ -73,16 +98,32 @@ const isActive = (key: RouteKey) => {
 
   <nav id="mobile-nav" class="mobile-nav border-t border-white/10 bg-ink xl:hidden" aria-label={t('nav.menu')} data-mobile-nav inert>
     <div class="mobile-nav__inner"><ul class="container-site space-y-1 py-4">
-      {nav.map(({ key, label }, i) => (
+      {nav.map((item, i) => (
         <li style={`--i:${i}`}>
           <a
-            href={withBase(routes[key][lang])}
-            aria-current={isActive(key) ? 'page' : undefined}
+            href={withBase(routes[item.key][lang])}
+            aria-current={isCurrent(item.key) || (!item.children && isActive(item.key)) ? 'page' : undefined}
             class:list={[
               'block rounded-md px-4 py-3 text-base font-medium',
-              isActive(key) ? 'bg-gold text-ink' : 'text-white/90 hover:bg-white/5 hover:text-gold',
+              (item.children ? isCurrent(item.key) : isActive(item.key)) ? 'bg-gold text-ink' : isActiveItem(item) ? 'text-gold hover:bg-white/5' : 'text-white/90 hover:bg-white/5 hover:text-gold',
             ]}
-          >{label}</a>
+          >{item.label}</a>
+          {item.children && (
+            <ul class="mt-1 space-y-1 border-l border-gold/30 pl-3 ml-4" aria-label={item.label}>
+              {item.children.map((c) => (
+                <li>
+                  <a
+                    href={withBase(routes[c.key][lang])}
+                    aria-current={isActive(c.key) ? 'page' : undefined}
+                    class:list={[
+                      'block rounded-md px-4 py-2.5 text-[0.95rem] font-medium',
+                      isActive(c.key) ? 'bg-gold text-ink' : 'text-white/80 hover:bg-white/5 hover:text-gold',
+                    ]}
+                  >{c.label}</a>
+                </li>
+              ))}
+            </ul>
+          )}
         </li>
       ))}
     </ul></div>
@@ -124,3 +165,13 @@ const isActive = (key: RouteKey) => {
     update();
   }
 </script>
+
+<style>
+  /* "Škola šaha" dropdown: opens on hover and when the link or a sub-item has keyboard focus */
+  .nav-drop__menu { visibility: hidden; opacity: 0; transform: translate(-50%, 6px); transition: opacity .15s ease, transform .15s ease, visibility 0s linear .15s; }
+  .nav-drop__menu::before { content: ''; position: absolute; inset: -12px 0 auto; height: 12px; }
+  .nav-drop:hover .nav-drop__menu, .nav-drop:focus-within .nav-drop__menu { visibility: visible; opacity: 1; transform: translate(-50%, 0); transition-delay: 0s; }
+  .nav-drop:hover .nav-drop__chev, .nav-drop:focus-within .nav-drop__chev { transform: rotate(180deg); }
+  .nav-drop__chev { transition: transform .15s ease; }
+  @media (prefers-reduced-motion: reduce) { .nav-drop__menu, .nav-drop__chev { transition: none; } }
+</style>

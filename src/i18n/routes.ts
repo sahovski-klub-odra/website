@@ -7,7 +7,9 @@ export const routes = {
   search: { hr: '/novosti/pretraga/' },
   members: { hr: '/clanovi/' },
   gallery: { hr: '/galerija/' },
+  school: { hr: '/skola-saha/' },
   schedule: { hr: '/raspored/' },
+  homework: { hr: '/skola-saha/zadaca/' },
   contact: { hr: '/kontakt/' },
 } as const;
 

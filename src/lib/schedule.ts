@@ -25,6 +25,8 @@ export interface Occurrence {
   location?: string;
   status: Status;
   note?: string;
+  /** label shown instead of "Otkazano" for a day without training that has a note (e.g. "Zimska pauza") */
+  offLabel?: string;
   sessionId?: string;
   /** set on the ORIGINAL slot of a moved training */
   newDate?: string;
@@ -99,7 +101,7 @@ export function expand(data: TrainingData, from: string, to: string): Occurrence
       const ex = exceptions.get(`${d}|${s.id}`);
       if (!ex) {
         const off = offDays.get(d);
-        out.push(off ? { ...base, status: 'cancelled', note: off.note ?? base.note } : base);
+        out.push(off ? { ...base, status: 'cancelled', offLabel: off.note?.trim() || undefined } : base);
         continue;
       }
 

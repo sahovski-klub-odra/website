@@ -1,0 +1,38 @@
+---
+/** "Škola šaha" – overview of the chess school: next training, weekly times and links to the schedule and homework. */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import ScheduleLive from '../../components/ScheduleLive.astro';
+import Icon from '../../components/Icon.astro';
+import { useTranslations } from '../../i18n/ui';
+import { routes, withBase } from '../../i18n/routes';
+const lang = 'hr';
+const t = useTranslations(lang);
+const cards = [
+  { href: routes.schedule[lang], title: t('nav.schedule'), text: t('school.scheduleText'), icon: 'calendar' },
+  { href: routes.homework[lang], title: t('nav.homework'), text: t('school.homeworkText'), icon: 'bookOpen' },
+] as const;
+---
+<BaseLayout rails lang={lang} title={t('school.title')} description={t('school.intro')}>
+  <PageHeader title={t('school.title')} intro={t('school.intro')} />
+  <div class="container-site grid gap-10 py-12 lg:grid-cols-[minmax(0,1fr)_380px]">
+    <ul class="grid gap-5 sm:grid-cols-2 lg:self-start">
+      {cards.map((c) => (
+        <li>
+          <a href={withBase(c.href)} class="card card-lift group flex h-full flex-col p-6">
+            <span class="grid h-12 w-12 place-items-center rounded-full bg-gold/15 text-gold-deep ring-1 ring-gold/40"><Icon name={c.icon} size={24} /></span>
+            <h2 class="mt-4 font-display text-2xl font-bold group-hover:text-gold-deep">{c.title}</h2>
+            <p class="mt-2 flex-1 text-ink/75">{c.text}</p>
+            <span class="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-gold-deep">{t('school.open')} <Icon name="arrowRight" size={16} /></span>
+          </a>
+        </li>
+      ))}
+    </ul>
+    <aside>
+      <section class="chess-texture rounded-xl bg-ink p-6 text-white shadow-card" aria-labelledby="h-next">
+        <h2 id="h-next" class="eyebrow flex items-center gap-2 text-gold"><Icon name="clock" size={16} /> {t('schedule.next')}</h2>
+        <ScheduleLive kind="next" lang={lang} class="mt-4" />
+      </section>
+    </aside>
+  </div>
+</BaseLayout>

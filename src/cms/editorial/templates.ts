@@ -9,6 +9,7 @@ export interface Template {
   icon: string;
   description: string;
   tags?: string;
+  categories?: string;
   body: () => string;
 }
 
@@ -86,6 +87,26 @@ export const TEMPLATES: Template[] = [
       '| [1.] | [Prezime, Ime] | [U12] | [5] |',
       '',
       '[Pohvale, dojmovi trenera, plan za iduća natjecanja.]',
+    ].join('\n'),
+  },
+  {
+    id: 'tpl-homework',
+    label: 'Domaća zadaća',
+    icon: 'school',
+    description: 'Zadaća za polaznike šahovske škole – prikazuje se pod Škola šaha → Zadaća.',
+    categories: 'Domaća zadaća',
+    body: () => [
+      '[Za koju skupinu i do kada: npr. mlađa skupina, do petka.]',
+      '',
+      '## Zadatak 1',
+      '',
+      '[Opis zadatka. Poziciju dodajte gumbom Umetni → Dodaj šahovski dijagram.]',
+      '',
+      '## Zadatak 2',
+      '',
+      '[Opis zadatka.]',
+      '',
+      '[Rješenja donesite na idući trening.]',
     ].join('\n'),
   },
   {

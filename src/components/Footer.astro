@@ -8,9 +8,9 @@ import { routes, withBase, type RouteKey } from '../i18n/routes';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = useTranslations(lang);
-const links: RouteKey[] = ['news', 'members', 'gallery', 'schedule', 'contact'];
+const links: RouteKey[] = ['news', 'members', 'gallery', 'school', 'schedule', 'homework', 'contact'];
 const labels: Record<string, string> = {
-  news: t('nav.news'), members: t('nav.members'), gallery: t('nav.gallery'), schedule: t('nav.schedule'), contact: t('nav.contact'),
+  news: t('nav.news'), members: t('nav.members'), gallery: t('nav.gallery'), school: t('nav.school'), schedule: t('nav.schedule'), homework: t('nav.homework'), contact: t('nav.contact'),
 };
 const socialIcons = { facebook: 'facebook', instagram: 'instagram', youtube: 'youtube', lichess: 'crown', chesscom: 'globe' } as const;
 const socialNames: Record<string, string> = { facebook: 'Facebook', instagram: 'Instagram', youtube: 'YouTube', lichess: 'Lichess', chesscom: 'Chess.com' };

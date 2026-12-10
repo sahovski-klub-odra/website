@@ -40,11 +40,13 @@ const DARK_BADGE: Record<Status, string> = {
 /** Capitalise only the first letter – Croatian month names stay lower case ("utorak, 24. studenoga" → "Utorak, 24. studenoga"). */
 const ucFirst = (x: string) => x.charAt(0).toLocaleUpperCase() + x.slice(1);
 
-const badge = (status: Status, s: ScheduleStrings, dark = false) =>
-  `<span class="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-1 text-[0.7rem] font-bold uppercase tracking-wider ring-1 ring-inset ${dark ? DARK_BADGE[status] : STATUS_STYLES[status]}">${dark ? '' : `<span class="status-dot status-dot--${status} h-1.5 w-1.5 rounded-full ${STATUS_DOT[status]}"></span>`}${esc(s.status[status])}</span>`;
+const badge = (status: Status, s: ScheduleStrings, dark = false, label?: string) =>
+  `<span class="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-1 text-[0.7rem] font-bold uppercase tracking-wider ring-1 ring-inset ${dark ? DARK_BADGE[status] : STATUS_STYLES[status]}">${dark ? '' : `<span class="status-dot status-dot--${status} h-1.5 w-1.5 rounded-full ${STATUS_DOT[status]}"></span>`}${esc(label || s.status[status])}</span>`;
 
 const groupName = (o: Occurrence, _s: ScheduleStrings) => o.group;
 const noteOf = (o: Occurrence, _s: ScheduleStrings) => o.note;
+/** "Otkazano" – or the reason of a day without training, e.g. "Zimska pauza" */
+const offText = (o: Occurrence, s: ScheduleStrings) => o.offLabel || s.status.cancelled;
 
 function changeLine(o: Occurrence, s: ScheduleStrings) {
   if (o.newDate)
@@ -63,7 +65,7 @@ export function renderNext(data: TrainingData, s: ScheduleStrings, now = zagrebN
   return `
     <div class="flex flex-wrap items-center justify-between gap-3">
       <p class="font-display text-2xl font-bold ${off ? 'text-red-400' : 'text-white'}">${esc(ucFirst(formatLongDate(next.date, s.locale)))}</p>
-      ${badge(next.status, s, true)}
+      ${badge(next.status, s, true, next.offLabel)}
     </div>
     <dl class="mt-4 grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 text-[0.95rem]">
       <dt class="text-white/55">${esc(s.time)}</dt><dd class="font-semibold ${off ? 'text-red-300 line-through decoration-red-400' : 'text-white'}">${esc(timeRange(next.startTime, next.endTime, s.locale))}</dd>
@@ -71,7 +73,7 @@ export function renderNext(data: TrainingData, s: ScheduleStrings, now = zagrebN
       ${next.coach ? `<dt class="text-white/55">${esc(s.coach)}</dt><dd class="text-white">${esc(next.coach)}</dd>` : ''}
     </dl>
     ${next.newDate ? `<p class="mt-3 text-sm font-medium text-gold">${esc(s.newTerm)}: ${esc(formatShortDate(next.newDate, s.locale))}, ${esc(timeRange(next.newStartTime ?? next.startTime, next.newEndTime, s.locale))}</p>` : ''}
-    ${off ? `<p class="sched-off-note mt-3 rounded-md bg-red-500/15 px-3 py-2 text-sm font-semibold text-red-300 ring-1 ring-inset ring-red-500/40">${esc(s.offNote)}</p>` : ''}
+    ${off ? `<p class="sched-off-note mt-3 rounded-md bg-red-500/15 px-3 py-2 text-sm font-semibold text-red-300 ring-1 ring-inset ring-red-500/40">${esc(next.offLabel || s.offNote)}</p>` : ''}
     ${note ? `<p class="mt-3 text-sm ${off ? 'text-red-200/90' : 'text-white/70'}">${esc(note)}</p>` : ''}
     ${nextHeld ? `<p class="mt-4 border-t border-white/10 pt-3 text-sm text-white/75">${esc(s.nextHeld)}: <strong class="text-white">${esc(formatShortDate(nextHeld.date, s.locale))}, ${nextHeld.startTime}</strong> · ${esc(groupName(nextHeld, s))}</p>` : ''}
   `;
@@ -108,7 +110,7 @@ export function renderUpcoming(data: TrainingData, s: ScheduleStrings, limit = 8
     const note = noteOf(o, s);
     return `<div class="${multi ? 'sched-session' : ''} flex gap-3 sm:items-center">
         <div class="min-w-0 flex-1">
-          <div class="mb-1.5 sm:hidden">${badge(o.status, s)}</div>
+          <div class="mb-1.5 sm:hidden">${badge(o.status, s, false, o.offLabel)}</div>
           <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
             <p class="font-semibold ${o.status === 'cancelled' ? 'text-red-700 line-through decoration-red-500/70' : 'text-ink'}">${esc(timeRange(o.startTime, o.endTime, s.locale))}</p>
             <p class="${o.status === 'cancelled' ? 'text-red-700/85' : 'text-ink/80'}">${esc(groupName(o, s))}</p>
@@ -117,7 +119,7 @@ export function renderUpcoming(data: TrainingData, s: ScheduleStrings, limit = 8
           ${changeLine(o, s)}
           ${note ? `<p class="mt-1 text-sm ${o.status === 'cancelled' ? 'text-red-700/80' : 'text-ink/60'}">${esc(note)}</p>` : ''}
         </div>
-        <div class="hidden shrink-0 sm:block">${badge(o.status, s)}</div>
+        <div class="hidden shrink-0 sm:block">${badge(o.status, s, false, o.offLabel)}</div>
       </div>`;
   };
 
@@ -176,7 +178,7 @@ export function renderMonth(data: TrainingData, s: ScheduleStrings, year: number
           (o) => o.status === 'cancelled'
             ? `<li class="cal-item cal-item--cancelled rounded-md border-l-[3px] border-red-600 bg-red-100/80 px-1.5 py-1 text-[0.72rem] leading-tight text-red-800">
             <span class="font-semibold line-through decoration-red-500/70">${o.startTime}</span>
-            <span class="font-bold uppercase tracking-wide text-[0.62rem]">${esc(s.status.cancelled)}</span>
+            <span class="font-bold uppercase tracking-wide text-[0.62rem]">${esc(offText(o, s))}</span>
             <span class="block truncate text-red-800/80" title="${esc(groupName(o, s))}">${esc(groupName(o, s))}</span>
           </li>`
             : `<li class="cal-item cal-item--${o.status} rounded-md border-l-[3px] ${borderFor(o.status)} bg-cream/70 px-1.5 py-1 text-[0.72rem] leading-tight">

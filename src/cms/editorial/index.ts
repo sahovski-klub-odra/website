@@ -144,6 +144,7 @@ function register(CMS: CmsApi) {
     const body = t.body();
     if (body) q.set('body', body);
     if (t.tags) q.set('tags', t.tags);
+    if (t.categories) q.set('categories', t.categories);
     const qs = q.toString().replace(/\+/g, '%20');
     return `#/collections/${BLOG}/new${qs ? `?${qs}` : ''}`;
   };
