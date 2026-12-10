@@ -5,7 +5,7 @@ description: "Pojedinačno kadetsko prvenstvo Hrvatske 2017. održano je od 16. 
 pubDate: 2017-06-24T15:02:05Z
 updatedDate: 2017-08-08T15:04:35Z
 image: "./cestitke-na-osvojenom-trecem-mjestu.jpg"
-categories: ["Klupske vijesti", "Vijesti HR"]
+categories: ["Klupske vijesti", "Vijesti HR", "Sicilijanska obrana", "Talijanska partija", "Moderna obrana"]
 tags: []
 translationKey: "wp-5396"
 wordpress:

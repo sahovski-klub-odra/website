@@ -5,7 +5,7 @@ description: "Seniori – I. ekipa, 7.kolo Prošle nedjelje, 14. rujna, ŠK Odra
 pubDate: 2025-09-20T18:44:19Z
 updatedDate: 2025-10-07T11:52:48Z
 image: "./analiza-nakon-meca.jpg"
-categories: ["Klupske vijesti"]
+categories: ["Klupske vijesti", "Sicilijanska obrana", "Damina indijska"]
 tags: ["I. ekipa seniori"]
 translationKey: "wp-8338"
 wordpress:

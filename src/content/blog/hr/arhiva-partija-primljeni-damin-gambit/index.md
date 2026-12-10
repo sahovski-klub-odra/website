@@ -4,7 +4,7 @@ slug: "arhiva-partija-primljeni-damin-gambit"
 description: "Pred 5. krug XIV pojedinačnog Europskog prvenstva sam na vrhu se izdvojio Moiseenko Alexander (UKR), jedini igrač sa 4 boda iz 4 partije. Naš najbolje plasirani igrač je Brkić Ante sa 3/4 na 16.…"
 pubDate: 2013-05-09T08:01:19Z
 updatedDate: 2018-07-26T12:44:09Z
-categories: ["Damin gambit", "Vijesti HR", "Vijesti svijet"]
+categories: ["Damin gambit", "Vijesti HR", "Vijesti svijet", "Bogo-indijska obrana"]
 tags: []
 translationKey: "wp-2044"
 wordpress:

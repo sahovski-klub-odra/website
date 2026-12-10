@@ -5,7 +5,7 @@ description: "Seniori – I. ekipa, 5.kolo Prošle nedjelje smo se vratili pobje
 pubDate: 2025-05-01T14:18:56Z
 updatedDate: 2025-05-02T09:37:26Z
 image: "./donjastubica700.jpg"
-categories: ["Klupske vijesti"]
+categories: ["Klupske vijesti", "Bečka partija"]
 tags: ["I. ekipa seniori"]
 translationKey: "wp-8202"
 wordpress:

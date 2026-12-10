@@ -4,7 +4,7 @@ slug: "sk-odra-ii-sk-sloga-novoselec-kriz-24"
 description: "Seniori – II. ekipa, 5.kolo Prošle nedjelje, 4. listopada, druga ekipa ŠK Odre u jesenskom nastavku 5.B lige Centar odigrala je meč protiv ekipe ŠK Sloga, Novoselec-Križ. Nažalost, ekipa je upisala…"
 pubDate: 2026-10-06T08:05:26Z
 image: "./20261004-100835-1.jpg"
-categories: ["Klupske vijesti"]
+categories: ["Klupske vijesti", "Sokolsky (1.b4)", "Sicilijanska obrana"]
 tags: ["II. ekipa seniori"]
 translationKey: "wp-8727"
 wordpress:

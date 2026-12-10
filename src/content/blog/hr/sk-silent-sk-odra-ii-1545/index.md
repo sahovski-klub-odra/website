@@ -4,7 +4,7 @@ slug: "sk-silent-sk-odra-ii-1545"
 description: "Seniori – II. ekipa, 4.kolo Protekle nedjelje, 26. travnja, druga ekipa ŠK Odre gostovala je kod ŠK Silent te ostvarila uvjerljivu pobjedu rezultatom 4,5:1,5. Ekipa je nastupila u sastavu: Darko…"
 pubDate: 2026-04-29T14:04:28Z
 image: "./whatsapp-image-2026-04-26-at-12-50-28.jpg"
-categories: ["Klupske vijesti"]
+categories: ["Klupske vijesti", "Francuska obrana", "Škotska partija"]
 tags: ["II. ekipa seniori"]
 translationKey: "wp-8644"
 wordpress:

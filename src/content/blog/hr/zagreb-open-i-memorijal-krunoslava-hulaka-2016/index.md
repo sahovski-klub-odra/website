@@ -5,7 +5,7 @@ description: "U Zagrebu se, u organizaciji Hrvatskoga šahovskog saveza, od 10. 
 pubDate: 2016-06-15T08:47:20Z
 updatedDate: 2016-06-29T18:38:39Z
 image: "./zg-open-2016.jpg"
-categories: ["Arhiva partija - šahovska otvaranja", "Katalonsko otvaranje", "Klupske vijesti", "Kraljeva indijska obrana", "Nimcovićeva Indijska", "Sicilijanska obrana", "Slavenska obrana", "Vijesti HR"]
+categories: ["Arhiva partija - šahovska otvaranja", "Katalonsko otvaranje", "Klupske vijesti", "Kraljeva indijska obrana", "Nimcovićeva Indijska", "Sicilijanska obrana", "Slavenska obrana", "Vijesti HR", "Englesko otvaranje", "Retijevo otvaranje"]
 tags: []
 translationKey: "wp-4750"
 wordpress:

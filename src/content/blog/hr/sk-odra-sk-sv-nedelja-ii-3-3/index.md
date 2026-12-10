@@ -5,7 +5,7 @@ description: "IV A. liga, 10. kolo Pretposljednje kolo seniorske lige u goste na
 pubDate: 2021-10-24T15:11:01Z
 updatedDate: 2021-11-03T21:27:18Z
 image: "./odra-vs-sv-nedjelja.jpg"
-categories: ["Arhiva partija - šahovska otvaranja", "Klupske vijesti", "Kraljeva indijska obrana"]
+categories: ["Arhiva partija - šahovska otvaranja", "Klupske vijesti", "Kraljeva indijska obrana", "Retijevo otvaranje"]
 tags: ["I. ekipa seniori"]
 translationKey: "wp-7183"
 wordpress:

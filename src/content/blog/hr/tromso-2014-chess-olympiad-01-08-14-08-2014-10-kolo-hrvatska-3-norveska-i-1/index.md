@@ -5,7 +5,7 @@ description: "U 10. kolu 41. šahovske olimpijade muška reprezentacija Hrvatske
 pubDate: 2014-08-12T16:11:17Z
 updatedDate: 2014-08-13T10:59:51Z
 image: "./tromso.jpg"
-categories: ["Vijesti svijet"]
+categories: ["Vijesti svijet", "Španjolska"]
 tags: []
 translationKey: "wp-3091"
 wordpress:

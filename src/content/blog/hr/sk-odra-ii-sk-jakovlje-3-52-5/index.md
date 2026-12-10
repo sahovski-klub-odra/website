@@ -5,7 +5,7 @@ description: "Seniori – II. ekipa, 5.kolo Protekle nedjelje, 11. svibnja, na d
 pubDate: 2025-05-18T14:01:11Z
 updatedDate: 2025-05-28T09:24:58Z
 image: "./mec.jpg"
-categories: ["Klupske vijesti"]
+categories: ["Klupske vijesti", "Ruska obrana"]
 tags: ["II. ekipa seniori"]
 translationKey: "wp-8216"
 wordpress:

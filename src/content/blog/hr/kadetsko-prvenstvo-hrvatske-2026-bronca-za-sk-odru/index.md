@@ -5,7 +5,7 @@ description: "U Hotelu Medena u Trogiru, od 28. ožujka do 2. travnja, naši naj
 pubDate: 2026-04-14T09:03:24Z
 updatedDate: 2026-05-03T09:43:37Z
 image: "./kad-prv-hrv-2026.jpg"
-categories: ["Klupske vijesti"]
+categories: ["Klupske vijesti", "Partija četiri skakača", "Španjolska", "Talijanska partija"]
 tags: []
 translationKey: "wp-8629"
 wordpress:

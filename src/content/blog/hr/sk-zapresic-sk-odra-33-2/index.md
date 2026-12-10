@@ -5,7 +5,7 @@ description: "Seniori – I. ekipa, 2.kolo Prošlo kolo smo odigrali čvrsti me�
 pubDate: 2026-03-31T11:47:30Z
 updatedDate: 2026-05-03T09:45:22Z
 image: "./zapresicslika700.jpg"
-categories: ["Klupske vijesti"]
+categories: ["Klupske vijesti", "Damina indijska"]
 tags: ["I. ekipa seniori"]
 translationKey: "wp-8613"
 wordpress:

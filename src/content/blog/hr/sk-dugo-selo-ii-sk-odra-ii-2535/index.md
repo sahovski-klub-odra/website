@@ -5,7 +5,7 @@ description: "Seniori – II. ekipa, 2.kolo Prošle nedjelje, 22. ožujka, druga
 pubDate: 2026-03-25T10:52:27Z
 updatedDate: 2026-05-03T09:46:16Z
 image: "./dugoselo.jpg"
-categories: ["Klupske vijesti"]
+categories: ["Klupske vijesti", "Larsenovo otvaranje (1.b3)", "Kraljev gambit"]
 tags: ["II. ekipa seniori"]
 translationKey: "wp-8605"
 wordpress:

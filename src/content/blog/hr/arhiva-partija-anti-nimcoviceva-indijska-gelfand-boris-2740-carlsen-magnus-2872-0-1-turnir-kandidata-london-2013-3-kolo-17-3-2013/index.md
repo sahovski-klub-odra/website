@@ -4,7 +4,7 @@ slug: "arhiva-partija-anti-nimcoviceva-indijska-gelfand-boris-2740-carlsen-magnu
 description: ""
 pubDate: 2013-04-04T12:50:43Z
 updatedDate: 2018-07-26T13:08:41Z
-categories: ["Nimcovićeva Indijska"]
+categories: ["Nimcovićeva Indijska", "Damin gambit"]
 tags: []
 translationKey: "wp-1765"
 wordpress:

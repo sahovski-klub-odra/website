@@ -6,7 +6,7 @@ seoTitle: "Odra – Sisak 3:3 (3.A liga, 7. kolo)"
 pubDate: 2026-09-25T12:00:00Z
 image: "./odrasisak33.jpeg"
 imageAlt: "Šahisti za stolom sa šahovskom pločom na terasi"
-categories: ["Klupske vijesti"]
+categories: ["Klupske vijesti", "Grunfeldova obrana"]
 tags: ["I. ekipa seniori"]
 author: "Ivan M"
 ---

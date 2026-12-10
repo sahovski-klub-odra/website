@@ -5,7 +5,7 @@ description: "Danas je počelo kadetsko prvenstvo Kluba za starije kadete (od pe
 pubDate: 2015-10-17T19:49:32Z
 updatedDate: 2018-07-26T11:01:01Z
 image: "./zajednicka-veliki-kadeti-17102015.jpg"
-categories: ["Klupske vijesti"]
+categories: ["Klupske vijesti", "Otvaranje damina pješaka"]
 tags: []
 translationKey: "wp-4154"
 wordpress:

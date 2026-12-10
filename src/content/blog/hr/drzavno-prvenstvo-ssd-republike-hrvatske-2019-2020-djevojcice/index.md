@@ -4,7 +4,7 @@ slug: "drzavno-prvenstvo-ssd-republike-hrvatske-2019-2020-djevojcice"
 description: "Osvajanjem srebra na ovogodišnjem Prvenstvu školskih sportskih društava Republike Hrvatske, djevojke iz OŠ Odra (Ana, Monika, Samanta, Lucija i Franka) potvrdile su da već godinama pripadaju u sam…"
 pubDate: 2020-02-11T23:06:24Z
 image: "./trogir-ph-os-2020.jpg"
-categories: ["Klupske vijesti", "Vijesti HR"]
+categories: ["Klupske vijesti", "Vijesti HR", "Talijanska partija"]
 tags: []
 translationKey: "wp-6778"
 wordpress:

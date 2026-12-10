@@ -5,7 +5,7 @@ description: "Lucija Botica osvojila srebro na Pojedinačnom kadetskom prvenstvu
 pubDate: 2020-08-29T21:50:34Z
 updatedDate: 2021-04-04T17:51:44Z
 image: "./botica-srebro-2020.jpg"
-categories: ["Klupske vijesti", "Vijesti HR"]
+categories: ["Klupske vijesti", "Vijesti HR", "Damin gambit", "Ruska obrana"]
 tags: []
 translationKey: "wp-6954"
 wordpress:

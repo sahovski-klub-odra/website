@@ -4,7 +4,7 @@ slug: "sk-odra-sk-stjepan-bosak-51"
 description: "Seniori – I. ekipa, 10.kolo Prošli vikend smo pobijedili ekipu ŠK Stjepan Bosak. Stjepko nažalost nije imao protivnika te je to značilo rano naše vodstvo. Ivan Vraneša je odigrao par nepreciznosti u…"
 pubDate: 2025-10-24T15:27:07Z
 image: "./suncananedjelja700.jpg"
-categories: ["Klupske vijesti"]
+categories: ["Klupske vijesti", "Benoni"]
 tags: ["I. ekipa seniori"]
 translationKey: "wp-8427"
 wordpress:

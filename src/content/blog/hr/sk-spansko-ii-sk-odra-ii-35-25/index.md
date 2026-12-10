@@ -4,7 +4,7 @@ slug: "sk-spansko-ii-sk-odra-ii-35-25"
 description: "Seniori – II. ekipa, 11.kolo Prošle nedjelje, 26. listopada, druga ekipa ŠK Odra gostovala je kod ŠK Špansko II. Nažalost, u posljednjem kolu sezone zabilježen je poraz, ali susret je bio napet i…"
 pubDate: 2025-11-02T13:31:56Z
 image: "./spansko.jpg"
-categories: ["Klupske vijesti"]
+categories: ["Klupske vijesti", "Damin gambit", "Ponziani"]
 tags: ["II. ekipa seniori"]
 translationKey: "wp-8445"
 wordpress:

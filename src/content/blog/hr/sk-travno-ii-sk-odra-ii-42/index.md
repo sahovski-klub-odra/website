@@ -4,7 +4,7 @@ slug: "sk-travno-ii-sk-odra-ii-42"
 description: "Seniori – II. ekipa, 1.kolo Protekle nedjelje, 15. ožujka, u prvom kolu nove sezone druga ekipa ŠK Odra gostovala je kod ekipe ŠK Travno II, gdje je upisan poraz rezultatom 4:2. Ekipa je nastupila u…"
 pubDate: 2026-03-18T20:00:05Z
 image: "./sk-travno-ii-sk-odra-ii.jpg"
-categories: ["Klupske vijesti"]
+categories: ["Klupske vijesti", "Londonski sustav"]
 tags: ["II. ekipa seniori"]
 translationKey: "wp-8571"
 wordpress:

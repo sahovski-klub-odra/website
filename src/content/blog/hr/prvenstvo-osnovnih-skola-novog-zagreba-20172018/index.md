@@ -5,7 +5,7 @@ description: "1. krug Danas je u organizaciji ŠK Travno započelo Ekipno prvens
 pubDate: 2017-10-07T19:43:02Z
 updatedDate: 2018-07-26T10:58:20Z
 image: "./mamutica-07102017.jpg"
-categories: ["Klupske vijesti", "Sicilijanska obrana"]
+categories: ["Klupske vijesti", "Sicilijanska obrana", "Škotska partija"]
 tags: []
 translationKey: "wp-5485"
 wordpress:

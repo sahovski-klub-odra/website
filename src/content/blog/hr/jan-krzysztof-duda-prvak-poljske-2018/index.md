@@ -5,7 +5,7 @@ description: "# Ime Bod. SB 1 Duda, Jan-Krzysztof 2724 6.5 28 2 Piorun, Kacper 2
 pubDate: 2018-05-24T14:38:59Z
 updatedDate: 2018-07-28T10:03:55Z
 image: "./bartel-vs-mista-1r.jpg"
-categories: ["Damin gambit", "Sicilijanska obrana", "Vijesti svijet"]
+categories: ["Damin gambit", "Sicilijanska obrana", "Vijesti svijet", "Nimcovićeva Indijska"]
 tags: []
 translationKey: "wp-5978"
 wordpress:

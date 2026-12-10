@@ -5,7 +5,7 @@ description: "Na jučer završenom Pojedinačnom kadetskom prvenstvu Hrvatske, o
 pubDate: 2019-06-23T13:42:10Z
 updatedDate: 2019-09-09T08:04:43Z
 image: "./trogir-2019.jpg"
-categories: ["Klupske vijesti"]
+categories: ["Klupske vijesti", "Lovčeva partija"]
 tags: []
 translationKey: "wp-6559"
 wordpress:

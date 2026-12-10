@@ -6,7 +6,7 @@ seoTitle: "Vrustun – Odra 2,5:3,5 (3.A liga, 8. kolo)"
 pubDate: 2026-10-06T12:00:00Z
 image: "./VrustunOdra2535.jpeg"
 imageAlt: "Pogled na Zagreb s visine, s krovovima, parkiralištem i neboderima u daljini"
-categories: ["Klupske vijesti"]
+categories: ["Klupske vijesti", "Damin gambit"]
 tags: ["I. ekipa seniori"]
 author: "Ivan M"
 ---

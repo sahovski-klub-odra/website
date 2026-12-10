@@ -4,7 +4,7 @@ slug: "sk-travno-ii-sk-odra-ii-5-1"
 description: "Seniori – II. ekipa, 7.kolo Protekle nedjelje ŠK Odra II gostovala je kod ekipe ŠK Travno II. Nažalost, iako su naši šahisti krenuli puni volje i borbenog duha, rezultat nije bio na njihovoj strani –…"
 pubDate: 2025-09-18T15:40:44Z
 image: "./f302b510-bdb9-47d5-bc46-4a66575c9b00.jpg"
-categories: ["Klupske vijesti"]
+categories: ["Klupske vijesti", "Retijevo otvaranje", "Slavenska obrana"]
 tags: ["II. ekipa seniori"]
 translationKey: "wp-8319"
 wordpress:

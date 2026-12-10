@@ -5,7 +5,7 @@ description: "Seniori – I. ekipa, 5.kolo Ove nedjelje smo zatvorili proljetni 
 pubDate: 2026-05-13T16:17:18Z
 updatedDate: 2026-09-13T16:34:19Z
 image: "./odrausvibnju700.jpg"
-categories: ["Klupske vijesti"]
+categories: ["Klupske vijesti", "Otvaranje damina pješaka"]
 tags: ["I. ekipa seniori"]
 translationKey: "wp-8695"
 wordpress:

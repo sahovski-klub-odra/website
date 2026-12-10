@@ -5,7 +5,7 @@ description: "Seniori – I. ekipa, 3.kolo Treće kolo donijelo nam je prvi ovos
 pubDate: 2026-04-15T15:42:27Z
 updatedDate: 2026-05-04T15:45:51Z
 image: "./odrakoncar700.jpg"
-categories: ["Klupske vijesti"]
+categories: ["Klupske vijesti", "Bogo-indijska obrana"]
 tags: ["I. ekipa seniori"]
 translationKey: "wp-8671"
 wordpress:

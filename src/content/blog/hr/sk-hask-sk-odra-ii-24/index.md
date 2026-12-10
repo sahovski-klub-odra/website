@@ -4,7 +4,7 @@ slug: "sk-hask-sk-odra-ii-24"
 description: "Seniori – II. ekipa, 6.kolo Protekle nedjelje, 11. listopada, druga ekipa ŠK Odre gostovala je kod ekipe ŠK HAŠK te ostvarila uvjerljivu pobjedu rezultatom 4:2. Ekipa je nastupila u sastavu: Božo,…"
 pubDate: 2026-10-13T09:19:12Z
 image: "./analiza-nakon-meca-20261011.jpg"
-categories: ["Klupske vijesti"]
+categories: ["Klupske vijesti", "Damin gambit", "Španjolska"]
 tags: ["II. ekipa seniori"]
 translationKey: "wp-8741"
 wordpress:

@@ -4,7 +4,7 @@ slug: "sk-odra-ii-sk-novi-zagreb-ii-33"
 description: "Seniori – II. ekipa, 10.kolo Protekle nedjelje, 19. listopada, druga ekipa ŠK Odra odigrala je meč protiv ŠK Novi Zagreb II. Borba je bila neizvjesna do samoga kraja i završila je rezultatom 3:3.…"
 pubDate: 2025-10-23T17:29:28Z
 image: "./clanak-1.jpg"
-categories: ["Klupske vijesti"]
+categories: ["Klupske vijesti", "Bogo-indijska obrana"]
 tags: ["II. ekipa seniori"]
 translationKey: "wp-8418"
 wordpress:

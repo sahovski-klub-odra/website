@@ -5,7 +5,7 @@ description: "Fabiano Caruana pobjednik je Zurich Chess Chelange 2013 ispred Ana
 pubDate: 2013-03-02T15:52:08Z
 updatedDate: 2018-07-26T17:05:28Z
 image: "./caruana-zurich.jpg"
-categories: ["Katalonsko otvaranje", "Vijesti svijet"]
+categories: ["Katalonsko otvaranje", "Vijesti svijet", "Bogo-indijska obrana"]
 tags: []
 translationKey: "wp-1151"
 wordpress:

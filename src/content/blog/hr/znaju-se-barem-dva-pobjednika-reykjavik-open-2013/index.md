@@ -4,7 +4,7 @@ slug: "znaju-se-barem-dva-pobjednika-reykjavik-open-2013"
 description: "U tijeku je deseto (zadnje) kolo Reykjavik Open 2013. Susreli su se vodeći na tablici – Eljanov Pavel i Wesley So, jedina dva igrača sa po 7,5 bodova nakon devet kola. U uzbudljivoj partiji koja je…"
 pubDate: 2013-02-27T13:38:45Z
 updatedDate: 2018-07-26T17:06:19Z
-categories: ["Arhiva starih članaka", "Vijesti svijet"]
+categories: ["Arhiva starih članaka", "Vijesti svijet", "Grunfeldova obrana"]
 tags: []
 translationKey: "wp-1050"
 wordpress:

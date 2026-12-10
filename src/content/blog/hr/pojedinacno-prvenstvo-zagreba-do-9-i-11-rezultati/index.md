@@ -5,7 +5,7 @@ description: "Prošlog vikenda završeno je pojedinačno prvenstvo Zagreba za ka
 pubDate: 2015-02-21T11:22:32Z
 updatedDate: 2018-07-26T12:03:39Z
 image: "./klub-20022015.jpg"
-categories: ["Klupske vijesti", "Najava"]
+categories: ["Klupske vijesti", "Najava", "Partija četiri skakača"]
 tags: []
 translationKey: "wp-3653"
 wordpress:

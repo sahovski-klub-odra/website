@@ -5,7 +5,7 @@ description: "7. kolo, seniori U Odri je ove nedjelje odigrano sedmo kolo. Ekipa
 pubDate: 2013-10-13T14:05:41Z
 updatedDate: 2013-11-10T20:40:47Z
 image: "./odravskarlovac13102013-2.jpg"
-categories: ["Klupske vijesti"]
+categories: ["Klupske vijesti", "Retijevo otvaranje"]
 tags: ["I. ekipa seniori"]
 translationKey: "wp-2592"
 wordpress:

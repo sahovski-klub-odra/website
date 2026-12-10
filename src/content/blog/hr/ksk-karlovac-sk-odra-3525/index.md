@@ -6,7 +6,7 @@ seoTitle: "Karlovac – Odra 3,5:2,5 (3.A liga, 10. kolo)"
 pubDate: 2026-10-20T12:00:00Z
 image: "./KarlovacOdra3525.jpeg"
 imageAlt: "Staza kroz park s drvoredom i uličnom svjetiljkom za sunčanog dana"
-categories: ["Klupske vijesti"]
+categories: ["Klupske vijesti", "Sicilijanska obrana"]
 tags: ["I. ekipa seniori"]
 author: "Ivan M"
 ---

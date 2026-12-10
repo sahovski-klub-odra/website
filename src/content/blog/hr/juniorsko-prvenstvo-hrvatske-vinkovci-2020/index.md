@@ -4,7 +4,7 @@ slug: "juniorsko-prvenstvo-hrvatske-vinkovci-2020"
 description: "Od 27.7. do 3.8. održalo se Juniorsko prvenstvo Hrvatske u hotelu Slavonija u Vinkovcima. Lijepe uspomene nas vežu uz ovaj grad budući da su cure ovdje osvojile drugo mjesto na Završnici prvenstava…"
 pubDate: 2020-08-06T12:52:32Z
 image: "./juniorsko-2020-vinkovci.jpg"
-categories: ["Klupske vijesti"]
+categories: ["Klupske vijesti", "Otvaranje damina pješaka"]
 tags: []
 translationKey: "wp-6917"
 wordpress:

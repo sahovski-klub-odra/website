@@ -4,7 +4,7 @@ slug: "sk-odra-ii-sk-duga-resa-0-55-5"
 description: "Seniori – II. ekipa, 6.kolo Protekle nedjelje ŠK Odra II ugostila je ekipu ŠK Duga Resa na domaćem terenu – preciznije rečeno, na nogometnom terenu. Nažalost, rezultat nije išao u našu korist jer su…"
 pubDate: 2025-05-28T09:23:12Z
 image: "./nkmalamlaka.jpg"
-categories: ["Klupske vijesti"]
+categories: ["Klupske vijesti", "Pirčeva obrana"]
 tags: ["II. ekipa seniori"]
 translationKey: "wp-8237"
 wordpress:

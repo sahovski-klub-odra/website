@@ -5,7 +5,7 @@ description: "Seniori – I. ekipa, 4.kolo Ove nedjelje smo potpuno zasluženo u
 pubDate: 2025-04-19T09:00:06Z
 updatedDate: 2025-04-23T09:01:32Z
 image: "./oblacnovrijeme700.jpg"
-categories: ["Klupske vijesti"]
+categories: ["Klupske vijesti", "Kraljeva indijska obrana"]
 tags: ["I. ekipa seniori"]
 translationKey: "wp-8172"
 wordpress:

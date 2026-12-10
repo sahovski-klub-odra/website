@@ -5,7 +5,7 @@ description: "Seniori, 9.kolo Prošlu nedjelju smo odigrali jako loš meč te uv
 pubDate: 2024-10-01T12:21:43Z
 updatedDate: 2024-10-18T12:24:29Z
 image: "./stjepanbosakodra700.jpg"
-categories: ["Klupske vijesti"]
+categories: ["Klupske vijesti", "Grunfeldova obrana"]
 tags: ["I. ekipa seniori"]
 translationKey: "wp-7862"
 wordpress:

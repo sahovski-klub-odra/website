@@ -24,6 +24,7 @@ export const NEWS_GROUPS: NewsGroup[] = [
       'sicilijanska-obrana', 'spanjolska', 'caro-kann', 'damin-gambit', 'slavenska-obrana', 'francuska-obrana',
       'grunfeldova-obrana', 'holandska-obrana', 'kraljev-gambit', 'kraljeva-indijska-obrana', 'katalonsko-otvaranje',
       'nimcoviceva-indijska', 'retijevo-otvaranje', 'damina-indijska', 'pirceva-obrana', 'ruska-obrana', 'sokolsky-1-b4',
+      'aljehinova-obrana', 'benoni', 'becka-partija', 'bogo-indijska-obrana', 'englesko-otvaranje', 'larsenovo-otvaranje-1-b3', 'londonski-sustav', 'lovceva-partija', 'moderna-obrana', 'otvaranje-damina-pjesaka', 'partija-cetiri-skakaca', 'ponziani', 'skandinavska-obrana', 'talijanska-partija', 'skotska-partija',
     ],
   },
   {

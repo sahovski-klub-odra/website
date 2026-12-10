@@ -5,7 +5,7 @@ description: "Seniori – I. ekipa, 1.kolo Prošle nedjelje je prva seniorska ek
 pubDate: 2026-03-20T12:19:35Z
 updatedDate: 2026-05-03T09:53:49Z
 image: "./1koloslika700.jpg"
-categories: ["Klupske vijesti"]
+categories: ["Klupske vijesti", "Francuska obrana", "Partija četiri skakača"]
 tags: ["I. ekipa seniori"]
 translationKey: "wp-8560"
 wordpress:

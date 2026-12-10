@@ -6,7 +6,7 @@ seoTitle: "Odra – Velika Gorica 3,5:2,5 (3.A liga, 9. kolo)"
 pubDate: 2026-10-13T12:00:00Z
 image: "./OdraVelikaGorica3525.jpeg"
 imageAlt: "Šahisti za pločama tijekom ligaškog meča u dvorani"
-categories: ["Klupske vijesti"]
+categories: ["Klupske vijesti", "Damin gambit"]
 tags: ["I. ekipa seniori"]
 author: "Ivan M"
 ---

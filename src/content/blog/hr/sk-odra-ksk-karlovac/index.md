@@ -5,7 +5,7 @@ description: "Seniori – I. ekipa, 6.kolo Ove nedjelje smo završili proljetnu 
 pubDate: 2025-05-14T10:44:47Z
 updatedDate: 2025-10-24T14:41:29Z
 image: "./karlovacodra700.jpg"
-categories: ["Klupske vijesti"]
+categories: ["Klupske vijesti", "Slavenska obrana"]
 tags: ["I. ekipa seniori"]
 translationKey: "wp-8269"
 wordpress:

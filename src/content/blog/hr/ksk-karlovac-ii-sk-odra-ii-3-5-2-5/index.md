@@ -5,7 +5,7 @@ description: "Seniori – II. ekipa, 4.kolo Ove nedjelje ŠK Odra II gostovala j
 pubDate: 2025-05-01T14:20:38Z
 updatedDate: 2025-05-28T09:25:27Z
 image: "./karlovac.png"
-categories: ["Klupske vijesti"]
+categories: ["Klupske vijesti", "Aljehinova obrana"]
 tags: ["II. ekipa seniori"]
 translationKey: "wp-8188"
 wordpress:

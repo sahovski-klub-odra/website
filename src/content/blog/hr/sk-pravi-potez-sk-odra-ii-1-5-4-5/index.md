@@ -5,7 +5,7 @@ description: "Seniori – II. ekipa, 2.kolo Nakon povijesne pobjede protiv ŠK H
 pubDate: 2025-03-23T20:45:29Z
 updatedDate: 2025-05-28T09:25:51Z
 image: "./spansko-08042018-1.jpg"
-categories: ["Klupske vijesti"]
+categories: ["Klupske vijesti", "Sicilijanska obrana"]
 tags: ["II. ekipa seniori"]
 translationKey: "wp-8014"
 wordpress:

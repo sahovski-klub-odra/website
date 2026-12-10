@@ -4,7 +4,7 @@ slug: "sk-odra-ii-sk-maksimir-2535"
 description: "Seniori – II. ekipa, 3.kolo Protekle nedjelje, 12. travnja, druga ekipa ŠK Odre odigrala je napet meč na domaćem terenu protiv jake ekipe ŠK Maksimir. Nažalost, unatoč dobroj borbi, ekipa je upisala…"
 pubDate: 2026-04-13T18:57:32Z
 image: "./odra-maksimir.jpg"
-categories: ["Klupske vijesti"]
+categories: ["Klupske vijesti", "Skandinavska obrana"]
 tags: ["II. ekipa seniori"]
 translationKey: "wp-8620"
 wordpress:

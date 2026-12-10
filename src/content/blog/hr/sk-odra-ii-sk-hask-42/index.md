@@ -5,7 +5,7 @@ description: "Seniori – II. ekipa, 1.kolo Ovo je prvi put u povijesti kluba da
 pubDate: 2025-03-17T10:05:11Z
 updatedDate: 2025-05-28T09:26:19Z
 image: "./mlaka.jpg"
-categories: ["Klupske vijesti"]
+categories: ["Klupske vijesti", "Larsenovo otvaranje (1.b3)"]
 tags: ["II. ekipa seniori"]
 translationKey: "wp-7971"
 wordpress:
