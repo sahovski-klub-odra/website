@@ -1,14 +1,16 @@
 ---
-title: "Zadaća za 15.12. – matovi u jednom potezu"
-description: "Domaća zadaća za polaznike šahovske škole: devet pozicija s matom u jednom potezu. Rješenja na papiru treba donijeti na trening 15. prosinca."
-image: "./zadaca-15-12-matovi-u-1.jpg"
-imageAlt: "Natpis Zadaća za 15.12. – matovi u jednom potezu, uz šahovskog konja na šahovskoj ploči"
+title: "Zadaća za 22.12. – matovi u jednom potezu"
+description: "Domaća zadaća za polaznike šahovske škole: devet pozicija s matom u jednom potezu. Rješenja na papiru treba donijeti na trening 22. prosinca."
+image: "./zadaca-22-12-matovi-u-1.jpg"
+imageAlt: "Natpis Zadaća za 22.12. – matovi u jednom potezu, uz šahovskog konja na šahovskoj ploči"
 pubDate: 2026-12-10T08:01:00Z
 categories: ["Domaća zadaća"]
 tags: ["Nove zadaće"]
 author: "Ivan M"
 ---
-**Važno: rješenja svih zadataka napiši na papir i donesi ih na trening u utorak, 15. prosinca.**
+**Važno: rješenja svih zadataka napiši na papir i donesi ih na trening u utorak, 22. prosinca.**
+
+<a class="pdf-download" href="/files/zadace/zadaca-22-12-matovi-u-jednom-potezu.pdf" download>Preuzmi zadaću kao PDF (za ispis)</a>
 
 **Mat u 1 potez** – u svakoj poziciji pronađi potez kojim strana na potezu odmah daje mat. Ispod svake ploče piše tko je na potezu; kad je na potezu crni, ploča je okrenuta s crne strane.
 

@@ -1,14 +1,16 @@
 ---
-title: "Zadaća za 15.12. – matovi u dva i tri poteza"
-description: "Domaća zadaća za polaznike šahovske škole: šest pozicija s matom u dva poteza i tri s matom u tri poteza. Rješenja na papiru treba donijeti na trening 15. prosinca."
-image: "./zadaca-15-12-matovi-u-2-i-3.jpg"
-imageAlt: "Natpis Zadaća za 15.12. – matovi u dva i tri poteza, uz šahovskog konja na šahovskoj ploči"
+title: "Zadaća za 22.12. – matovi u dva i tri poteza"
+description: "Domaća zadaća za polaznike šahovske škole: šest pozicija s matom u dva poteza i tri s matom u tri poteza. Rješenja na papiru treba donijeti na trening 22. prosinca."
+image: "./zadaca-22-12-matovi-u-2-i-3.jpg"
+imageAlt: "Natpis Zadaća za 22.12. – matovi u dva i tri poteza, uz šahovskog konja na šahovskoj ploči"
 pubDate: 2026-12-10T08:00:00Z
 categories: ["Domaća zadaća"]
 tags: ["Nove zadaće"]
 author: "Ivan M"
 ---
-**Važno: rješenja svih zadataka napiši na papir i donesi ih na trening u utorak, 15. prosinca.**
+**Važno: rješenja svih zadataka napiši na papir i donesi ih na trening u utorak, 22. prosinca.**
+
+<a class="pdf-download" href="/files/zadace/zadaca-22-12-matovi-u-dva-i-tri-poteza.pdf" download>Preuzmi zadaću kao PDF (za ispis)</a>
 
 **Matovi u 2 i 3 poteza** – pronađi niz poteza kojim strana na potezu daje mat, kako god protivnik odgovarao. Ispod svake ploče piše tko je na potezu; kad je na potezu crni, ploča je okrenuta s crne strane.
 

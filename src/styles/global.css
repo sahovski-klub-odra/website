@@ -321,3 +321,19 @@ dialog.lightbox [aria-pressed='true'] { color: var(--color-gold); }
 /* while a photo is zoomed, the caption and the arrows step aside */
 dialog.lightbox.is-zoomed [data-lb-caption] { opacity: 0; }
 dialog.lightbox.is-zoomed :where([data-lb-prev], [data-lb-next]) { opacity: .35; }
+
+/* Download button for printable homework PDFs (used in article markdown: <a class="pdf-download" …>) */
+.prose-odra a.pdf-download {
+  display: inline-flex; align-items: center; gap: .55rem;
+  padding: .7rem 1.15rem; border-radius: .5rem;
+  background: var(--color-gold); color: var(--color-ink);
+  font-weight: 600; text-decoration: none; line-height: 1.2;
+  transition: background-color .2s ease;
+}
+.prose-odra a.pdf-download::before {
+  content: ""; width: 1.1em; height: 1.1em; flex: none; background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3v12m0 0-5-5m5 5 5-5M4 19h16'/%3E%3C/svg%3E") center / contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3v12m0 0-5-5m5 5 5-5M4 19h16'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.prose-odra a.pdf-download:hover { background: var(--color-gold-light); color: var(--color-ink); }
+.prose-odra a.pdf-download:focus-visible { outline: 2px solid var(--color-gold-light); outline-offset: 3px; }
