@@ -12,11 +12,28 @@ const cards = [
   { href: routes.schedule[lang], title: t('nav.schedule'), text: t('school.scheduleText'), icon: 'calendar' },
   { href: routes.homework[lang], title: t('nav.homework'), text: t('school.homeworkText'), icon: 'bookOpen' },
 ] as const;
+const activities = t('school.activities').split('|');
 ---
 <BaseLayout rails lang={lang} title={t('school.title')} description={t('school.intro')}>
   <PageHeader title={t('school.title')} intro={t('school.intro')} />
   <div class="container-site grid gap-10 py-12 lg:grid-cols-[minmax(0,1fr)_380px]">
-    <ul class="grid gap-5 sm:grid-cols-2 lg:self-start">
+    <div class="grid gap-6 lg:self-start">
+    <section class="card p-6 sm:p-8" aria-labelledby="h-about">
+      <h2 id="h-about" class="font-display text-2xl font-bold sm:text-3xl">{t('school.aboutTitle')}</h2>
+      <p class="mt-3 max-w-2xl text-ink/80">{t('school.aboutText')}</p>
+      <ul class="mt-5 grid gap-x-6 gap-y-2.5 sm:grid-cols-2">
+        {activities.map((a) => (
+          <li class="flex items-center gap-2.5 font-medium">
+            <span class="h-2 w-2 flex-none rotate-45 bg-gold" aria-hidden="true"></span>{a}
+          </li>
+        ))}
+      </ul>
+      <div class="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3">
+        <a href={withBase(routes.contact[lang])} class="btn-gold">{t('school.join')} <Icon name="arrowRight" size={18} /></a>
+        <p class="text-sm text-ink/70">{t('school.joinNote')}</p>
+      </div>
+    </section>
+    <ul class="grid gap-5 sm:grid-cols-2">
       {cards.map((c) => (
         <li>
           <a href={withBase(c.href)} class="card card-lift group flex h-full flex-col p-6">
@@ -28,6 +45,7 @@ const cards = [
         </li>
       ))}
     </ul>
+    </div>
     <aside>
       <section class="chess-texture rounded-xl bg-ink p-6 text-white shadow-card" aria-labelledby="h-next">
         <h2 id="h-next" class="eyebrow flex items-center gap-2 text-gold"><Icon name="clock" size={16} /> {t('schedule.next')}</h2>
