@@ -12,6 +12,8 @@ wordpress:
   url: "http://sahovski-klub.com/sahovska-skola-2/"
   slug: "sahovska-skola-2"
 author: "Darko"
+seo:
+  noindex: true
 ---
 Danas, 20. prosinca šahovsku školu iznimno, vodit će dr. Ivan Cvetković. Termin se ne mijenja tj. škola počinje u 18:30.
 

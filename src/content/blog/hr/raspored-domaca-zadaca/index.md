@@ -12,6 +12,8 @@ wordpress:
   url: "http://sahovski-klub.com/raspored-domaca-zadaca/"
   slug: "raspored-domaca-zadaca"
 author: "Darko"
+seo:
+  noindex: true
 ---
 Šahovska škola **nastavlja se nakon uskršnjih praznika, 5. travnja 2013**., u redovitom terminu.
 

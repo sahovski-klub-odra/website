@@ -5,6 +5,7 @@ import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 import { unified } from '@astrojs/markdown-remark';
 import redirectData from './src/data/redirects.json' with { type: 'json' };
+import { readdirSync, readFileSync, existsSync } from 'node:fs';
 import redirectsEn from './src/data/redirects-en.json' with { type: 'json' };
 import { rehypeOdra } from './src/lib/rehype-odra.mjs';
 import { rehypeMatchTables } from './src/lib/rehype-match-tables.mjs';
@@ -37,6 +38,12 @@ const redirects = Object.fromEntries(
     .map(([from, to]) => [from, `${base.replace(/\/$/, '')}${to}`]),
 );
 
+/** Articles marked `seo: noindex: true` are also left out of the sitemap. */
+const NOINDEX_PATHS = readdirSync('./src/content/blog/hr', { withFileTypes: true })
+  .filter((d) => d.isDirectory() && existsSync(`./src/content/blog/hr/${d.name}/index.md`))
+  .filter((d) => /\nseo:\s*\n(?:\s+\w+:.*\n)*?\s+noindex:\s*true/.test(readFileSync(`./src/content/blog/hr/${d.name}/index.md`, 'utf8').split('\n---')[0] + '\n'))
+  .map((d) => `/novosti/${d.name}/`);
+
 export default defineConfig({
   site,
   base,
@@ -64,7 +71,8 @@ export default defineConfig({
     // full-size photos and documents linked (not embedded) from articles
     articleFiles(),
     sitemap({
-      filter: (page) => !page.includes('/admin/') && !page.includes('/404'),
+      filter: (page) =>
+        !page.includes('/admin/') && !page.includes('/404') && !NOINDEX_PATHS.some((p) => page.endsWith(p)),
     }),
   ],
 

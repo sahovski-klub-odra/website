@@ -14,6 +14,8 @@ wordpress:
   slug: "sahovska-skola"
 author: "Darko"
 imageAlt: "catchess"
+seo:
+  noindex: true
 ---
 **U petak** 13. rujna 2013. u 19 sati, za sve dobne skupine, **nastavlja se šahovska škola** u prostorijama Kluba.
 

@@ -10,6 +10,8 @@ wordpress:
   id: 3633
   url: "http://sahovski-klub.com/sahovska-skola-4/"
   slug: "sahovska-skola-4"
+seo:
+  noindex: true
 ---
 Priča se po kvartu da bi jednog petka u ne tako dalekoj budućnosti mogao biti neki test… 😉
 

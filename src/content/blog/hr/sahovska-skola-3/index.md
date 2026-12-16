@@ -13,6 +13,8 @@ wordpress:
   slug: "sahovska-skola-3"
 author: "Trenić D."
 imageAlt: "grijanje ne radi"
+seo:
+  noindex: true
 ---
 Odgađa se šahovska škola predviđena za petak 31. listopada.
 
