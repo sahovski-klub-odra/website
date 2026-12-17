@@ -165,6 +165,20 @@ collections:${blog('hr', 'Novosti')}
           - { label: "Oznake", name: tags, widget: list, required: false, hint: "Popis za izbor oznaka u članku. Pišite dosljedno, npr. „I. ekipa seniori”." }
           - { label: "Autori", name: authors, widget: list, required: false, hint: "Imena kako se autori potpisuju ispod članka, npr. Ivan M." }
 ${scheduleRepo() ? '' : trainingCollection}
+      - name: faq
+        label: "Česta pitanja (Škola šaha i Kontakt)"
+        file: src/data/faq.json
+        fields:
+          - label: "Pitanja"
+            name: items
+            widget: list
+            collapsed: true
+            required: false
+            summary: "{{fields.q}}"
+            hint: "Prikazuju se na stranicama Škola šaha i Kontakt, ovim redom. Poveznica: [tekst](/raspored/). E-mail adrese i brojevi telefona sami postaju poveznice."
+            fields:
+              - { label: "Pitanje", name: q, widget: string }
+              - { label: "Odgovor", name: a, widget: text }
       - name: funfacts
         label: "Jeste li znali? (zanimljivosti)"
         file: src/data/fun-facts.json

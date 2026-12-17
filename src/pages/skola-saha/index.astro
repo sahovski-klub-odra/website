@@ -1,4 +1,5 @@
 ---
+import Faq from '../../components/Faq.astro';
 /** "Škola šaha" – overview of the chess school: next training, weekly times and links to the schedule and homework. */
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHeader from '../../components/PageHeader.astro';
@@ -45,6 +46,7 @@ const activities = t('school.activities').split('|');
         </li>
       ))}
     </ul>
+    <Faq id="faq-skola" jsonLd class="mt-6" />
     </div>
     <aside>
       <section class="chess-texture rounded-xl bg-ink p-6 text-white shadow-card" aria-labelledby="h-next">

@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHeader from '../components/PageHeader.astro';
 import Icon from '../components/Icon.astro';
 import { site, formatAddress } from '../lib/data';
+import Faq from '../components/Faq.astro';
 import GoogleMap from '../components/GoogleMap.astro';
 import { useTranslations, type Lang } from '../i18n/ui';
 interface Props { lang: Lang }
@@ -93,4 +94,5 @@ const showForm = form.provider !== 'none' && !!form.endpoint;
       <GoogleMap height="h-[380px] sm:h-[440px] lg:h-[520px]" />
     </section>
   </div>
+  {lang === 'hr' && <div class="container-site pb-14"><Faq id="faq-kontakt" class="max-w-4xl" /></div>}
 </BaseLayout>

@@ -1,0 +1,36 @@
+---
+/** "Česta pitanja" – shared by Škola šaha and Kontakt (src/data/faq.json, editable in the CMS).
+ * Answers are plain text; [text](/link) becomes a link, e-mail addresses and phone numbers become clickable. */
+import Icon from './Icon.astro';
+import data from '../data/faq.json';
+import { withBase } from '../i18n/routes';
+interface Props { id?: string; jsonLd?: boolean; class?: string }
+const { id = 'faq', jsonLd = false, class: cls } = Astro.props;
+const items = (data.items ?? []).filter((i: { q?: string; a?: string }) => i.q?.trim() && i.a?.trim());
+const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const render = (a: string) =>
+  esc(a)
+    .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_m, txt, url) => `<a href="${url.startsWith('/') ? withBase(url) : url}">${txt}</a>`)
+    .replace(/\b([\w.+-]+@[\w-]+\.[\w.-]+\w)\b/g, '<a href="mailto:$1">$1</a>')
+    .replace(/\b(0\d{1,2} \d{3} \d{3,4})\b/g, (_m, p) => `<a href="tel:+385${p.replace(/\s/g, '').slice(1)}">${p}</a>`);
+const plain = (a: string) => a.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1');
+const ld = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: items.map((i) => ({ '@type': 'Question', name: i.q, acceptedAnswer: { '@type': 'Answer', text: plain(i.a) } })),
+};
+---
+{items.length > 0 && (
+  <section class:list={['faq', cls]} aria-labelledby={`${id}-h`}>
+    <h2 id={`${id}-h`} class="font-display text-2xl font-bold sm:text-3xl">Česta pitanja</h2>
+    <div class="faq__list mt-5">
+      {items.map((i) => (
+        <details class="faq__item">
+          <summary class="faq__q"><span>{i.q}</span><Icon name="chevronDown" size={20} /></summary>
+          <p class="faq__a" set:html={render(i.a)} />
+        </details>
+      ))}
+    </div>
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(ld).replace(/</g, '\\u003c')} />}
+  </section>
+)}

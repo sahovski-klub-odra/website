@@ -383,3 +383,20 @@ details[open] > .hw-solutions__btn { margin-bottom: .9rem; }
 .funfact__text.is-out { opacity: 0; transform: translateY(6px); }
 @media (prefers-reduced-motion: reduce) { .funfact__text { transition: none; } }
 @media (max-width: 639px) { .funfact__mark { top: .75rem; transform: none; font-size: 6.5rem; color: color-mix(in srgb, var(--color-gold) 16%, transparent); } }
+
+/* Česta pitanja (Faq.astro) */
+.faq__list { display: grid; gap: .6rem; }
+.faq__item { background: #fff; border-radius: .75rem; border: 1px solid rgb(23 25 28 / .09); box-shadow: var(--shadow-card); }
+.faq__item[open] { border-color: color-mix(in srgb, var(--color-gold) 55%, transparent); }
+.faq__q {
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem; cursor: pointer; list-style: none;
+  padding: 1rem 1.2rem; font-weight: 600; font-size: 1.05rem; line-height: 1.35;
+}
+.faq__q::-webkit-details-marker { display: none; }
+.faq__q svg { flex: none; color: var(--color-gold-deep); transition: transform .2s ease; }
+.faq__item[open] .faq__q svg { transform: rotate(180deg); }
+.faq__q:hover span { color: var(--color-gold-deep); }
+.faq__q:focus-visible { outline: 2px solid var(--color-gold); outline-offset: 2px; border-radius: .75rem; }
+.faq__a { margin: 0; padding: 0 1.2rem 1.1rem; line-height: 1.65; color: rgb(23 25 28 / .8); }
+.faq__a a { color: var(--color-gold-deep); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .faq__q svg { transition: none; } }
