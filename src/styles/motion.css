@@ -267,7 +267,7 @@
 .member-card--featured .member-ratings { border-color: rgb(255 255 255 / 0.12); }
 .member-rating { position: relative; display: flex; flex-direction: column; gap: 0.15rem; padding-bottom: 0.45rem; }
 .member-rating dt { font-size: 0.66rem; text-transform: uppercase; letter-spacing: 0.08em; color: rgb(23 25 28 / 0.5); }
-.member-rating dd { font-family: var(--font-display); font-weight: 700; font-size: 1.2rem; font-variant-numeric: tabular-nums; }
+.member-rating dd { font-family: var(--font-sans); font-weight: 700; font-size: 1.15rem; line-height: 1.2; letter-spacing: -0.01em; font-variant-numeric: lining-nums tabular-nums; font-feature-settings: "tnum" 1, "lnum" 1; }
 .member-card--featured .member-rating dt { color: rgb(255 255 255 / 0.55); }
 .member-rating.is-empty dd { color: rgb(23 25 28 / 0.3); font-weight: 400; }
 .member-card--featured .member-rating.is-empty dd { color: rgb(255 255 255 / 0.3); }
