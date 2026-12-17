@@ -93,7 +93,9 @@ const hasWpIds = Object.keys(wpRedirects.ids ?? {}).length > 0;
         </h1>
         <p class="hero-in mt-6 text-lg leading-relaxed text-white/85 sm:text-xl" style="--d:420ms">{site.tagline || t('site.tagline')}</p>
         <div class="hero-in mt-9 flex flex-wrap gap-4" style="--d:560ms">
-          <a href="#novosti" class="btn-gold">{t('hero.cta.news')} <Icon name="arrowRight" size={18} /></a>
+          {lang === 'hr'
+            ? <a href={withBase(routes.school.hr)} class="btn-gold">{t('nav.school')} <Icon name="arrowRight" size={18} /></a>
+            : <a href="#novosti" class="btn-gold">{t('hero.cta.news')} <Icon name="arrowRight" size={18} /></a>}
           <a href={withBase(routes.contact[lang])} class="btn-outline"><Icon name="mail" size={18} /> {t('nav.contact')}</a>
         </div>
       </div>
