@@ -15,7 +15,7 @@ const cards = [
 ] as const;
 const activities = t('school.activities').split('|');
 ---
-<BaseLayout rails lang={lang} title={t('school.title')} description={t('school.intro')}>
+<BaseLayout rails lang={lang} title={t('school.title')} seoTitle={t('seo.school.title')} description={t('seo.school.description')}>
   <PageHeader title={t('school.title')} intro={t('school.intro')} />
   <div class="container-site grid gap-x-10 gap-y-8 py-12 lg:grid-cols-[minmax(0,1fr)_380px] lg:items-start">
     <div class="grid gap-6 lg:self-start">

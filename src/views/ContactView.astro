@@ -15,7 +15,7 @@ const names: Record<string, string> = { facebook: 'Facebook', instagram: 'Instag
 const form = site.contactForm;
 const showForm = form.provider !== 'none' && !!form.endpoint;
 ---
-<BaseLayout rails lang={lang} title={t('contact.title')} description={t('contact.intro')}>
+<BaseLayout rails lang={lang} title={t('contact.title')} seoTitle={lang === 'hr' ? t('seo.contact.title') : undefined} description={t('contact.intro')}>
   <PageHeader title={t('contact.title')} intro={t('contact.intro')} />
   <div class="container-site grid gap-8 py-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)]">
     <div class="space-y-6">

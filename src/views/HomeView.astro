@@ -34,7 +34,7 @@ const address = formatAddress();
 
 const hasWpIds = Object.keys(wpRedirects.ids ?? {}).length > 0;
 ---
-<BaseLayout lang={lang} rails>
+<BaseLayout lang={lang} rails seoTitle={lang === 'hr' ? t('seo.home.title') : undefined} description={lang === 'hr' ? t('seo.home.description') : undefined}>
   {hasWpIds && (
     <script slot="head" is:inline define:vars={{ ids: wpRedirects.ids, base: import.meta.env.BASE_URL.replace(/\/$/, '') }}>
       // Old WordPress short links such as /?p=123 land on the homepage – forward them to the migrated article.
