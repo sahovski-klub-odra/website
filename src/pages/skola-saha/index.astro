@@ -17,7 +17,7 @@ const activities = t('school.activities').split('|');
 ---
 <BaseLayout rails lang={lang} title={t('school.title')} description={t('school.intro')}>
   <PageHeader title={t('school.title')} intro={t('school.intro')} />
-  <div class="container-site grid gap-10 py-12 lg:grid-cols-[minmax(0,1fr)_380px]">
+  <div class="container-site grid gap-x-10 gap-y-8 py-12 lg:grid-cols-[minmax(0,1fr)_380px] lg:items-start">
     <div class="grid gap-6 lg:self-start">
     <section class="card p-6 sm:p-8" aria-labelledby="h-about">
       <h2 id="h-about" class="font-display text-2xl font-bold sm:text-3xl">{t('school.aboutTitle')}</h2>
@@ -46,13 +46,14 @@ const activities = t('school.activities').split('|');
         </li>
       ))}
     </ul>
-    <Faq id="faq-skola" jsonLd class="mt-6" />
     </div>
-    <aside>
+    <aside class="lg:col-start-2 lg:row-span-2 lg:row-start-1">
       <section class="chess-texture rounded-xl bg-ink p-6 text-white shadow-card" aria-labelledby="h-next">
         <h2 id="h-next" class="eyebrow flex items-center gap-2 text-gold"><Icon name="clock" size={16} /> {t('schedule.next')}</h2>
         <ScheduleLive kind="next" lang={lang} class="mt-4" />
       </section>
     </aside>
+    <!-- after the aside in the HTML, so on phones "Sljedeći trening" comes first; on desktop it sits in the left column -->
+    <Faq id="faq-skola" jsonLd class="lg:col-start-1" />
   </div>
 </BaseLayout>
