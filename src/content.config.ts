@@ -51,6 +51,13 @@ const blog = defineCollection({
       draft: z.boolean().default(false),
       /** optional title for search engines / browser tab (set in the CMS) */
       seoTitle: optString(),
+      /** Homework only: solutions, rendered (from the daily rebuild on) only once `unlockAt` has passed. */
+      solutions: z
+        .object({
+          unlockAt: z.coerce.date(),
+          items: z.array(z.string()).default([]),
+        })
+        .optional(),
       seo: z
         .object({
           title: optString(),

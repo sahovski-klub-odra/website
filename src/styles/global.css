@@ -337,3 +337,24 @@ dialog.lightbox.is-zoomed :where([data-lb-prev], [data-lb-next]) { opacity: .35;
 }
 .prose-odra a.pdf-download:hover { background: var(--color-gold-light); color: var(--color-ink); }
 .prose-odra a.pdf-download:focus-visible { outline: 2px solid var(--color-gold-light); outline-offset: 3px; }
+
+/* Homework solutions (ArticleView): locked until after the training, then a <details> toggle */
+.hw-solutions__box, .hw-solutions__locked {
+  border: 1px solid color-mix(in srgb, var(--color-gold) 45%, transparent);
+  border-radius: .75rem; background: #fff; padding: 1.1rem 1.25rem;
+}
+.hw-solutions__btn {
+  display: inline-flex; align-items: center; gap: .5rem; cursor: pointer; list-style: none;
+  padding: .65rem 1.1rem; border-radius: .5rem; font-weight: 600;
+  background: var(--color-gold); color: var(--color-ink); transition: background-color .2s ease;
+}
+.hw-solutions__btn::-webkit-details-marker { display: none; }
+.hw-solutions__btn:hover { background: var(--color-gold-light); }
+.hw-solutions__btn:focus-visible { outline: 2px solid var(--color-gold-deep, var(--color-gold)); outline-offset: 3px; }
+details[open] > .hw-solutions__btn { margin-bottom: .9rem; }
+.hw-solutions__btn--locked { cursor: default; background: color-mix(in srgb, var(--color-ink) 8%, transparent); color: color-mix(in srgb, var(--color-ink) 70%, transparent); }
+.hw-solutions__btn--locked:hover { background: color-mix(in srgb, var(--color-ink) 8%, transparent); }
+.hw-solutions__locked p { margin: .75rem 0 0; color: color-mix(in srgb, var(--color-ink) 75%, transparent); }
+.hw-solutions__list { margin: 0; padding: 0; list-style: none; display: grid; gap: .45rem; font-variant-numeric: tabular-nums; }
+.hw-solutions__list strong { font-weight: 600; }
+.hw-solutions__note { margin: .9rem 0 0; font-size: .9rem; color: color-mix(in srgb, var(--color-ink) 65%, transparent); }

@@ -7,6 +7,18 @@ pubDate: 2026-12-10T08:01:00Z
 categories: ["Domaća zadaća"]
 tags: ["Nove zadaće"]
 author: "Ivan M"
+solutions:
+  unlockAt: 2026-12-22T21:00:00+01:00
+  items:
+    - "Zadatak 1: 1… Dd1#"
+    - "Zadatak 2: 1. Df7#"
+    - "Zadatak 3: 1… Dg1#"
+    - "Zadatak 4: 1. Txh8#"
+    - "Zadatak 5: 1. Da4#"
+    - "Zadatak 6: 1. Txe8#"
+    - "Zadatak 7: 1. Dxh7#"
+    - "Zadatak 8: 1. Sb4#"
+    - "Zadatak 9: 1. Dxf7#"
 ---
 **Važno: rješenja svih zadataka napiši na papir i donesi ih na trening u utorak, 22. prosinca.**
 

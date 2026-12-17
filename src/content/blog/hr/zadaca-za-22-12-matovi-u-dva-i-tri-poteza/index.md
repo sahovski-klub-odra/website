@@ -7,6 +7,18 @@ pubDate: 2026-12-10T08:00:00Z
 categories: ["Domaća zadaća"]
 tags: ["Nove zadaće"]
 author: "Ivan M"
+solutions:
+  unlockAt: 2026-12-22T21:00:00+01:00
+  items:
+    - "Mat u 2 – zadatak 1: 1… Db1+ 2. De1 Dxe1#"
+    - "Mat u 2 – zadatak 2: 1. Sf6+ Kh8 2. Dxh7#"
+    - "Mat u 2 – zadatak 3: 1… Se2+ 2. Kb1 Dxb2#"
+    - "Mat u 2 – zadatak 4: 1… f5+ 2. Ke5 Te3#"
+    - "Mat u 2 – zadatak 5: 1. Df7+ Lg7 2. Dxg7#"
+    - "Mat u 2 – zadatak 6: 1. Sxf6+ Kh8 2. Dh7#"
+    - "Mat u 3 – zadatak 1: 1. Txg7+ Txg7 2. Dxh6+ Kg8 3. Dh8#"
+    - "Mat u 3 – zadatak 2: 1. Sf6+ gxf6 2. Dg4+ Kh8 3. Lxf6#"
+    - "Mat u 3 – zadatak 3: 1. Kh2 Tg4 2. g3+ Txg3 3. fxg3#"
 ---
 **Važno: rješenja svih zadataka napiši na papir i donesi ih na trening u utorak, 22. prosinca.**
 

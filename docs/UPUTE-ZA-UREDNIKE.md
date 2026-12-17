@@ -106,6 +106,19 @@ Treneri otvaraju **`/admin/trener/`** i vide samo raspored. Administratori ga na
 
 ---
 
+### Domaća zadaća s rješenjima
+
+Zadaća je članak s kategorijom **Domaća zadaća** i oznakom **Nove zadaće** (predložak „Domaća zadaća” u izborniku Novi članak). Pozicije se umeću gumbom **Dijagram**.
+
+U odjeljku ② polje **Rješenja zadaće** ima dva dijela:
+
+1. **Prikaži rješenja od** – npr. dan treninga u 21:00.
+2. **Rješenja** – jedan redak po zadatku, redom kao dijagrami, npr. `Zadatak 1: 1. Dh7#`.
+
+Do tog vremena ispod zadaće stoji samo zaključan gumb „Rješenja”. Rješenja se uopće ne nalaze na stranici, pa se ne mogu pronaći ni u izvornom kodu. Stranica se osvježava svako jutro oko 4 h, pa se rješenja pojave idućeg jutra nakon zadanog vremena. Ako trebaju ranije, dovoljno je spremiti bilo koji članak.
+
+Članak koji nema naslovnu fotografiju na karticama i pri dijeljenju dobiva opću naslovnu sliku kluba.
+
 ## Način 2: izravno na GitHubu (rezervni način)
 
 ### Otkazivanje ili promjena jednog treninga

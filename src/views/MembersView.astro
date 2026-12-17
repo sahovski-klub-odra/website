@@ -21,15 +21,36 @@ const byName = (a: string, b: string) => {
   return collator.compare(x.surname, y.surname) || collator.compare(x.first, y.first);
 };
 const players = [...members].sort((a, b) => byName(a.name, b.name));
+// short summary in sentences for search engines and new visitors – counted from members.json, so it never goes stale
+const plural = (n: number, one: string, few: string, many: string) => {
+  const t10 = n % 10, t100 = n % 100;
+  return t10 === 1 && t100 !== 11 ? one : t10 >= 2 && t10 <= 4 && (t100 < 12 || t100 > 14) ? few : many;
+};
+const isCat = (m: { category?: string }, c: string) => (m.category ?? '').toLowerCase() === c.toLowerCase();
+const nMK = members.filter((m) => isCat(m, 'MK')).length;
+const nCat = members.filter((m) => ['I', 'II', 'III', 'IV', 'V'].some((c) => isCat(m, c))).length;
+const nNoCat = members.filter((m) => !m.category || isCat(m, 'vk')).length;
+const nRated = members.filter((m) => m.rating).length;
+const summary = lang === 'hr' && members.length > 0
+  ? `Šahovski klub Odra iz Male Mlake u Novom Zagrebu ima ${members.length} ${plural(members.length, 'registriranog člana', 'registrirana člana', 'registriranih članova')}: `
+    + `${nMK} ${plural(nMK, 'majstorskog kandidata', 'majstorska kandidata', 'majstorskih kandidata')}, `
+    + `${nCat} ${plural(nCat, 'igrača', 'igrača', 'igrača')} od I. do V. kategorije i ${nNoCat} ${plural(nNoCat, 'igrača', 'igrača', 'igrača')} još bez kategorije. `
+    + `${nRated} ${plural(nRated, 'igrač ima', 'igrača imaju', 'igrača ima')} FIDE rejting za standardni šah, a uz svako ime su i ubrzani i brzopotezni rejting te poveznica na FIDE profil. `
+    + `Članovi kluba nastupaju u ekipnim ligama, na kadetskim i juniorskim prvenstvima te na turnirima u Hrvatskoj.`
+  : '';
+const metaDescription = lang === 'hr' && members.length > 0
+  ? `Popis ${members.length} članova ŠK Odra iz Novog Zagreba: ${nMK} majstorskih kandidata, kategorije igrača i FIDE rejtinzi (standard, ubrzani, brzopotezni).`
+  : t('members.intro');
 const updated = membersUpdated
   ? new Intl.DateTimeFormat(locales[lang], { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(`${membersUpdated}T12:00:00`))
   : null;
 ---
-<BaseLayout rails lang={lang} title={t('members.title')} description={t('members.intro')}>
+<BaseLayout rails lang={lang} title={t('members.title')} description={metaDescription}>
   <PageHeader title={t('members.title')} intro={t('members.intro')} />
   <div class="container-site py-12">
     {members.length > 0 ? (
       <>
+        {summary && <p class="mb-4 max-w-3xl text-lg leading-relaxed text-ink/80">{summary}</p>}
         <p class="mb-10 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-ink/60">
           <span class="font-semibold text-ink">{members.length} {t('members.count')}</span>
           {updated && <span>{t('members.updated')}: {updated}</span>}

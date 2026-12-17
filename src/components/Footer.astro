@@ -90,7 +90,7 @@ const usefulLinks = [
 
     <div class="lg:col-span-2">
       <h2 class="eyebrow text-gold">{t('footer.contact')}</h2>
-      <address class="mt-4 space-y-2.5 text-[0.95rem] not-italic">
+      <address data-nosnippet class="mt-4 space-y-2.5 text-[0.95rem] not-italic">
         <p class="font-semibold text-white">{site.shortName}</p>
         {address.map((l) => <p>{l}</p>)}
         {site.email && <p><a class="break-all hover:text-gold" href={`mailto:${site.email}`}>{site.email}</a></p>}

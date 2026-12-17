@@ -61,6 +61,10 @@ ${section(1, '① Osnovno', 'Naslov, fotografija, kategorija i oznake – sve os
       - { label: "Autor članka", name: author, widget: relation, collection: data, file: taxonomy, value_field: "authors.*", search_fields: ["authors.*"], display_fields: ["authors.*"], required: false, dropdown_threshold: 0, hint: "Tko je napisao tekst (ne mora biti osoba koja ga unosi). Prikazuje se ispod članka kao „Članak napisao”." }
 ${section(2, '② Sadržaj', 'Tekst članka. U alatnoj traci (Umetni): Tablica ligaškog meča, Tablica, Šahovska partija, Dijagram. Desno je pregled članka. Predlošci za nove članke: ikona „Novi članak” gore lijevo.')}
       - { label: "Tekst", name: body, widget: markdown, hint: "Fotografije: gumb za sliku (više fotografija jednu ispod druge = galerija; naslov slike = potpis). YouTube: poveznica u zasebnom retku. Tablice i partije: gumbi u alatnoj traci – bez pisanja koda." }
+      - { label: "Rješenja zadaće (samo za Domaću zadaću)", name: solutions, widget: object, required: false, collapsed: true, hint: "Rješenja se ne vide do zadanog vremena. Stranica se osvježava svako jutro oko 4 h, pa se rješenja pojave idućeg jutra nakon tog vremena (ili odmah pri sljedećem spremanju bilo kojeg članka).", fields: [
+          { label: "Prikaži rješenja od", name: unlockAt, widget: datetime, format: "YYYY-MM-DDTHH:mm:ssZ", hint: "Npr. dan treninga u 21:00." },
+          { label: "Rješenja (redom kao zadaci)", name: items, widget: list, field: { label: "Rješenje", name: item, widget: string }, hint: "Jedan redak po zadatku, npr. Zadatak 1: 1. Dh7#" }
+        ] }
       - { label: "Potpis ispod naslovne fotografije (neobavezno)", name: imageCaption, widget: string, required: false }
       - { label: "Album u galeriji (neobavezno)", name: album, widget: relation, collection: albums, value_field: "{{slug}}", search_fields: [title], display_fields: [title], required: false, hint: "Fotografije iz članka prikazuju se i u odabranom albumu galerije (datoteke se ne kopiraju)." }
 ${section(3, '③ Objava i SEO')}

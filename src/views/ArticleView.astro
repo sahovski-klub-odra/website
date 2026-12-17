@@ -7,6 +7,7 @@ import Icon from '../components/Icon.astro';
 import Lightbox from '../components/Lightbox.astro';
 import SideRails from '../components/SideRails.astro';
 import { site } from '../lib/data';
+import defaultCover from '../assets/naslovna-opca.jpg';
 import {
   type Post, postLang, postUrl, describe, formatDate, readingTime, relatedPosts, slugify,
   isHomework, HOMEWORK_CATEGORY,
@@ -29,6 +30,13 @@ const catHref = (c: string) => (homework && slugify(c) === HOMEWORK_CATEGORY ? h
 const tagHref = (tag: string) => (homework ? (slugify(tag) === 'stare-zadace' ? `${hwUrl}stare/` : hwUrl) : tagPath(lang, slugify(tag)));
 
 const related = await relatedPosts(post, 3);
+// homework solutions: rendered into the HTML only once unlockAt has passed (the site is rebuilt every morning),
+// so they cannot be found in the page source before the training
+const solutions = homework && d.solutions?.items.length ? d.solutions : undefined;
+const solutionsOpen = !!solutions && Date.now() >= solutions.unlockAt.getTime();
+const solutionsDate = solutions
+  ? new Intl.DateTimeFormat('hr', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'Europe/Zagreb' }).format(solutions.unlockAt)
+  : '';
 const description = d.seo?.description ?? describe(post, 160);
 const canonical = new URL(withBase(postUrl(post)), Astro.site).href;
 // structured data: the same 1200 px JPEG as the social-media preview (BaseLayout), not the original upload –
@@ -40,7 +48,7 @@ const featuredFull = d.image ? (await getImage({ src: d.image, width: Math.min(2
 const featuredBackdrop = d.image && d.image.width / d.image.height < 1.75
   ? (await getImage({ src: d.image, width: 48, format: 'webp', quality: 60 })).src
   : undefined;
-const ldImage = d.image ? new URL((await getImage({ src: d.image, width: 1200, format: 'jpg', quality: 80 })).src, Astro.site).href : undefined;
+const ldImage = new URL((await getImage({ src: d.image ?? defaultCover, width: 1200, format: 'jpg', quality: 80 })).src, Astro.site).href;
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -65,8 +73,8 @@ const shareTitle = encodeURIComponent(d.title);
   lang={lang}
   title={d.seo?.title ?? d.seoTitle ?? d.title}
   description={description}
-  image={d.image}
-  imageAlt={d.imageAlt}
+  image={d.image ?? defaultCover}
+  imageAlt={d.image ? d.imageAlt : 'Šahovski klub Odra'}
   type="article"
   noindex={d.seo?.noindex}
   jsonLd={jsonLd}
@@ -132,6 +140,28 @@ const shareTitle = encodeURIComponent(d.title);
       <div class="prose prose-lg prose-odra max-w-none" data-lightbox-scope>
         <Content />
       </div>
+
+      {solutions && (
+        <section class="hw-solutions reveal mt-10" aria-labelledby="h-solutions">
+          {solutionsOpen ? (
+            <details class="hw-solutions__box">
+              <summary class="hw-solutions__btn" id="h-solutions"><Icon name="bookOpen" size={18} /> {t('homework.showSolutions')}</summary>
+              <ol class="hw-solutions__list">
+                {solutions.items.map((item) => {
+                  const i = item.indexOf(':');
+                  return <li>{i > 0 ? <><strong>{item.slice(0, i)}:</strong>{item.slice(i + 1)}</> : item}</li>;
+                })}
+              </ol>
+              {solutions.items.some((x) => /\s2\.\s/.test(x)) && <p class="hw-solutions__note">{t('homework.solutionsNote')}</p>}
+            </details>
+          ) : (
+            <div class="hw-solutions__locked">
+              <span class="hw-solutions__btn hw-solutions__btn--locked" id="h-solutions" aria-disabled="true"><Icon name="clock" size={18} /> {t('homework.solutions')}</span>
+              <p>{t('homework.solutionsLocked')} <strong>{solutionsDate}</strong>.</p>
+            </div>
+          )}
+        </section>
+      )}
 
       {d.author && (
         <aside class="article-author reveal mt-10 flex items-center gap-4 rounded-xl bg-ink px-5 py-4 text-white shadow-card" aria-label={t('news.author')}>
