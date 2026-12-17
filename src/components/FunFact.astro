@@ -1,0 +1,67 @@
+---
+/** "Jeste li znali?" – a random chess fact on every visit (src/data/fun-facts.json, editable in the CMS).
+ * Without JavaScript the fact of the day (chosen at build time) is shown. */
+import Icon from './Icon.astro';
+import data from '../data/fun-facts.json';
+const facts: string[] = (data.facts ?? []).map((f: string) => f.trim()).filter(Boolean);
+const day = Math.floor(Date.now() / 86_400_000);
+const initial = facts.length ? day % facts.length : 0;
+---
+{facts.length > 0 && (
+  <section class="pt-14 sm:pt-16" aria-labelledby="funfact-h">
+    <div class="container-site">
+      <div class="funfact card reveal relative overflow-hidden p-7 sm:p-10" data-funfact data-initial={initial}>
+        <span class="funfact__mark" aria-hidden="true">?</span>
+        <div class="relative max-w-3xl">
+          <p id="funfact-h" class="eyebrow text-gold-deep">Jeste li znali?</p>
+          <p class="funfact__text mt-4 font-display text-2xl font-semibold leading-snug sm:text-[1.9rem]" aria-live="polite" data-funfact-text>{facts[initial]}</p>
+          <div class="mt-7 flex flex-wrap items-center gap-4">
+            <button type="button" class="btn-dark" data-funfact-next hidden>Nova zanimljivost <Icon name="arrowRight" size={18} /></button>
+            <span class="text-sm text-ink/55" data-funfact-count hidden></span>
+          </div>
+        </div>
+        <script type="application/json" data-funfact-list set:html={JSON.stringify(facts).replace(/</g, '\\u003c')} />
+      </div>
+    </div>
+  </section>
+)}
+
+<script>
+  function init() {
+    for (const root of document.querySelectorAll<HTMLElement>('[data-funfact]')) {
+      if (root.dataset.ready) continue;
+      root.dataset.ready = '1';
+      let facts: string[] = [];
+      try { facts = JSON.parse(root.querySelector('[data-funfact-list]')?.textContent || '[]'); } catch { return; }
+      if (facts.length < 2) return;
+      const text = root.querySelector<HTMLElement>('[data-funfact-text]')!;
+      const btn = root.querySelector<HTMLButtonElement>('[data-funfact-next]')!;
+      const count = root.querySelector<HTMLElement>('[data-funfact-count]')!;
+      const KEY = 'odra-funfact-last';
+      let last = -1;
+      try { last = Number(localStorage.getItem(KEY) ?? -1); } catch {}
+      const pick = (avoid: number) => {
+        let i = Math.floor(Math.random() * facts.length);
+        if (i === avoid) i = (i + 1 + Math.floor(Math.random() * (facts.length - 1))) % facts.length;
+        return i;
+      };
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let current = -1;
+      const show = (i: number, animate: boolean) => {
+        current = i;
+        try { localStorage.setItem(KEY, String(i)); } catch {}
+        const apply = () => {
+          text.textContent = facts[i];
+          count.textContent = `${i + 1} / ${facts.length}`;
+          text.classList.remove('is-out');
+        };
+        if (animate && !reduce) { text.classList.add('is-out'); setTimeout(apply, 180); } else apply();
+      };
+      show(pick(last), false);
+      btn.hidden = false; count.hidden = false;
+      btn.addEventListener('click', () => show(pick(current), true));
+    }
+  }
+  init();
+  document.addEventListener('astro:page-load', init);
+</script>

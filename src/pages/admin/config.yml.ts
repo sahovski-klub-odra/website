@@ -165,6 +165,11 @@ collections:${blog('hr', 'Novosti')}
           - { label: "Oznake", name: tags, widget: list, required: false, hint: "Popis za izbor oznaka u članku. Pišite dosljedno, npr. „I. ekipa seniori”." }
           - { label: "Autori", name: authors, widget: list, required: false, hint: "Imena kako se autori potpisuju ispod članka, npr. Ivan M." }
 ${scheduleRepo() ? '' : trainingCollection}
+      - name: funfacts
+        label: "Jeste li znali? (zanimljivosti)"
+        file: src/data/fun-facts.json
+        fields:
+          - { label: "Zanimljivosti", name: facts, widget: list, required: false, hint: "Jedna zanimljivost po stavci. Na početnoj stranici svaki put se prikaže nasumična. Pišite samo provjerene činjenice." }
       - name: members
         label: "Članovi kluba"
         file: src/data/members.json
