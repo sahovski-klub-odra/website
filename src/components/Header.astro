@@ -34,7 +34,7 @@ const isActiveItem = (item: NavItem): boolean => isActive(item.key) || !!item.ch
 /** a child is current only on its own page (/skola-saha/zadaca/ must not light up both) */
 const isCurrent = (key: RouteKey) => path === routes[key][lang] || path === routes[key][lang].replace(/\/$/, '');
 ---
-<header class="site-header sticky top-0 z-50 border-b border-white/5 bg-ink/95 text-white backdrop-blur supports-[backdrop-filter]:bg-ink/85" data-header>
+<header data-nosnippet class="site-header sticky top-0 z-50 border-b border-white/5 bg-ink/95 text-white backdrop-blur supports-[backdrop-filter]:bg-ink/85" data-header>
   <div class="container-site flex h-[72px] items-center gap-2 sm:gap-4 lg:h-20">
     <a href={withBase(routes.home[lang])} class="site-logo group flex shrink-0 items-center gap-2.5 sm:gap-3" aria-label={site.name}>
       <KnightMark class="h-9 w-9 min-[360px]:h-11 min-[360px]:w-11 text-cream transition-colors group-hover:text-gold lg:h-12 lg:w-12" />

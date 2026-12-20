@@ -36,7 +36,7 @@ const usefulLinks = [
   },
 ] as const;
 ---
-<footer class="chess-texture bg-ink text-white/75">
+<footer data-nosnippet class="chess-texture bg-ink text-white/75">
   <div class="container-site grid gap-10 py-14 md:grid-cols-2 lg:grid-cols-12 lg:gap-8">
     <div class="md:col-span-2 lg:col-span-3">
       <a href={withBase(routes.home[lang])} class="inline-flex items-center gap-3 text-white">
@@ -90,7 +90,7 @@ const usefulLinks = [
 
     <div class="lg:col-span-2">
       <h2 class="eyebrow text-gold">{t('footer.contact')}</h2>
-      <address data-nosnippet class="mt-4 space-y-2.5 text-[0.95rem] not-italic">
+      <address class="mt-4 space-y-2.5 text-[0.95rem] not-italic">
         <p class="font-semibold text-white">{site.shortName}</p>
         {address.map((l) => <p>{l}</p>)}
         {site.email && <p><a class="break-all hover:text-gold" href={`mailto:${site.email}`}>{site.email}</a></p>}

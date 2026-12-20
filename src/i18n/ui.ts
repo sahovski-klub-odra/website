@@ -129,7 +129,7 @@ export const ui = {
     'homework.solutionsNote': 'Navedena je glavna varijanta; i nakon drugih obrana slijedi mat.',
     'homework.old': 'Stare zadaće',
     'schedule.title': 'Raspored treninga',
-    'schedule.intro': 'Redoviti tjedni treninzi i aktualne promjene termina.',
+    'schedule.intro': 'Treninzi šaha za djecu utorkom i petkom u Društvenom domu Mala Mlaka – redoviti termini, otkazani treninzi i praznici.',
     'schedule.next': 'Sljedeći trening',
     'schedule.upcoming': 'Nadolazeći treninzi',
     'schedule.weekly': 'Tjedni raspored',

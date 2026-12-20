@@ -85,7 +85,7 @@ const shareTitle = encodeURIComponent(d.title);
   <article>
     <header class:list={['chess-texture bg-ink text-white', d.image && 'article-hero--photo']}>
       <div class="container-site max-w-4xl py-10 sm:py-14">
-        <nav aria-label="Breadcrumb" class="text-sm text-white/60">
+        <nav data-nosnippet aria-label="Breadcrumb" class="text-sm text-white/60">
           <ol class="flex flex-wrap items-center gap-1.5">
             <li><a href={withBase(routes.home[lang])} class="hover:text-gold">{t('nav.home')}</a></li>
             <li aria-hidden="true">/</li>
