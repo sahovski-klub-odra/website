@@ -44,6 +44,19 @@ const NOINDEX_PATHS = readdirSync('./src/content/blog/hr', { withFileTypes: true
   .filter((d) => /\nseo:\s*\n(?:\s+\w+:.*\n)*?\s+noindex:\s*true/.test(readFileSync(`./src/content/blog/hr/${d.name}/index.md`, 'utf8').split('\n---')[0] + '\n'))
   .map((d) => `/novosti/${d.name}/`);
 
+/** lastmod for article URLs in the sitemap: updatedDate, otherwise pubDate (read from the frontmatter). */
+const ARTICLE_LASTMOD = new Map(
+  readdirSync('./src/content/blog/hr', { withFileTypes: true })
+    .filter((d) => d.isDirectory() && existsSync(`./src/content/blog/hr/${d.name}/index.md`))
+    .map((d) => {
+      const fm = readFileSync(`./src/content/blog/hr/${d.name}/index.md`, 'utf8').split('\n---')[0];
+      const m = fm.match(/^updatedDate:\s*["']?([^"'\n]+)/m) || fm.match(/^pubDate:\s*["']?([^"'\n]+)/m);
+      const date = m ? new Date(m[1].trim()) : null;
+      return [`/novosti/${d.name}/`, date && !isNaN(date.getTime()) ? date.toISOString() : null];
+    })
+    .filter(([, v]) => v),
+);
+
 export default defineConfig({
   site,
   base,
@@ -72,7 +85,12 @@ export default defineConfig({
     articleFiles(),
     sitemap({
       filter: (page) =>
-        !page.includes('/admin/') && !page.includes('/404') && !NOINDEX_PATHS.some((p) => page.endsWith(p)),
+        !page.includes('/admin/') && !page.includes('/404') && !page.includes('/pretraga/') &&
+        !NOINDEX_PATHS.some((p) => page.endsWith(p)),
+      serialize(item) {
+        const lastmod = ARTICLE_LASTMOD.get(new URL(item.url).pathname);
+        return lastmod ? { ...item, lastmod } : item;
+      },
     }),
   ],
 
