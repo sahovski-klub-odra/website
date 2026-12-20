@@ -45,17 +45,16 @@ const NOINDEX_PATHS = readdirSync('./src/content/blog/hr', { withFileTypes: true
   .map((d) => `/novosti/${d.name}/`);
 
 /** lastmod for article URLs in the sitemap: updatedDate, otherwise pubDate (read from the frontmatter). */
-const ARTICLE_LASTMOD = new Map(
-  readdirSync('./src/content/blog/hr', { withFileTypes: true })
-    .filter((d) => d.isDirectory() && existsSync(`./src/content/blog/hr/${d.name}/index.md`))
-    .map((d) => {
-      const fm = readFileSync(`./src/content/blog/hr/${d.name}/index.md`, 'utf8').split('\n---')[0];
-      const m = fm.match(/^updatedDate:\s*["']?([^"'\n]+)/m) || fm.match(/^pubDate:\s*["']?([^"'\n]+)/m);
-      const date = m ? new Date(m[1].trim()) : null;
-      return [`/novosti/${d.name}/`, date && !isNaN(date.getTime()) ? date.toISOString() : null];
-    })
-    .filter(([, v]) => v),
-);
+/** @type {Map<string, string>} */
+const ARTICLE_LASTMOD = new Map();
+for (const d of readdirSync('./src/content/blog/hr', { withFileTypes: true })) {
+  const file = `./src/content/blog/hr/${d.name}/index.md`;
+  if (!d.isDirectory() || !existsSync(file)) continue;
+  const fm = readFileSync(file, 'utf8').split('\n---')[0];
+  const m = fm.match(/^updatedDate:\s*["']?([^"'\n]+)/m) || fm.match(/^pubDate:\s*["']?([^"'\n]+)/m);
+  const date = m ? new Date(m[1].trim()) : null;
+  if (date && !isNaN(date.getTime())) ARTICLE_LASTMOD.set(`/novosti/${d.name}/`, date.toISOString());
+}
 
 export default defineConfig({
   site,
