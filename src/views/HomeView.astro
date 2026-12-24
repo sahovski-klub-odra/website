@@ -1,5 +1,6 @@
 ---
 import FunFact from '../components/FunFact.astro';
+import Snow from '../components/Snow.astro';
 import { Image, Picture } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Ambient from '../components/Ambient.astro';
@@ -102,6 +103,7 @@ const hasWpIds = Object.keys(wpRedirects.ids ?? {}).length > 0;
       </div>
     </div>
     <span class="hero-seam" aria-hidden="true"></span>
+    <Snow />
   </section>
 
   <!-- ============ NEWS (main column) + SIDEBAR ============ -->

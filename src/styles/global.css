@@ -402,11 +402,11 @@ details[open] > .hw-solutions__btn { margin-bottom: .9rem; }
 @media (prefers-reduced-motion: reduce) { .faq__q svg { transition: none; } }
 
 /* Božićni mode (Snow.astro) */
-.snow-canvas { position: fixed; inset: 0; z-index: 45; pointer-events: none; }
+.snow-canvas { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
 .snow-toggle {
-  position: fixed; left: 1rem; bottom: 1rem; z-index: 46;
-  width: 2.6rem; height: 2.6rem; border-radius: 999px; display: grid; place-items: center;
-  background: var(--color-ink); color: var(--color-gold); cursor: pointer;
+  position: absolute; right: 1rem; bottom: 1rem; z-index: 2;
+  width: 2.3rem; height: 2.3rem; border-radius: 999px; display: grid; place-items: center;
+  background: rgb(23 25 28 / .6); color: var(--color-gold); cursor: pointer; backdrop-filter: blur(4px);
   border: 1px solid color-mix(in srgb, var(--color-gold) 45%, transparent);
   box-shadow: 0 6px 18px rgb(0 0 0 / .25); transition: transform .2s ease, opacity .2s ease;
 }
