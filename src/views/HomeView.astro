@@ -12,6 +12,7 @@ import hero from '../assets/hero.jpg';
 import { postsForListing, postUrl, describe, formatDate } from '../lib/blog';
 import { homepagePhotos } from '../lib/gallery';
 import { site, formatAddress, wpRedirects } from '../lib/data';
+import training from '../data/training.json';
 import DailyPuzzle from '../components/DailyPuzzle.astro';
 import ChessPiece from '../components/ChessPiece.astro';
 import PhotoCarousel from '../components/PhotoCarousel.astro';
@@ -23,8 +24,22 @@ interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = useTranslations(lang);
 
-const posts = (await postsForListing(lang)).slice(0, 11);
+// 10 news items always; up to 8 more are revealed on wide screens only as far as needed to fill the column next to the sidebar
+const BASE_NEWS = 10;
+const posts = (await postsForListing(lang)).slice(0, 1 + BASE_NEWS + 8);
 const [lead, ...rest] = posts;
+// training summary for the contact card (from the schedule data, so it follows CMS changes)
+const DAY_HR: Record<string, string> = { monday: 'ponedjeljak', tuesday: 'utorak', wednesday: 'srijeda', thursday: 'četvrtak', friday: 'petak', saturday: 'subota', sunday: 'nedjelja' };
+const DAY_ORDER = Object.keys(DAY_HR);
+const sessions = ((training as { sessions?: { day: string; startTime: string; group: string; status?: string }[] }).sessions ?? []).filter((x) => x.status !== 'cancelled');
+const days = [...new Set(sessions.map((x) => x.day))].sort((a, b) => DAY_ORDER.indexOf(a) - DAY_ORDER.indexOf(b)).map((d) => DAY_HR[d] ?? d);
+const trainingDays = days.length ? (days.length > 1 ? `${days.slice(0, -1).join(', ')} i ${days.at(-1)}` : days[0]) : '';
+const GRADES: [RegExp, string][] = [[/mlađ/i, ' (1.–4. razred)'], [/starij/i, ' (5.–8. razred)']];
+const trainingGroups = [...new Map(sessions.map((x) => {
+  const base = x.group.replace(/^Šahovska škola\s*[–-]\s*/i, '');
+  const name = base.charAt(0).toUpperCase() + base.slice(1) + (GRADES.find(([re]) => re.test(base))?.[1] ?? '');
+  return [name, { name, time: x.startTime }];
+})).values()];
 const practice = [
   { title: 'Igraj šah online', desc: 'Partija s prijateljem ili računalom', href: 'https://lichess.org/', piece: 'knight' },
   { title: 'Nauči igrati šah', desc: 'Pravila i osnove, korak po korak', href: 'https://lichess.org/learn', piece: 'pawn' },
@@ -142,9 +157,9 @@ const hasWpIds = Object.keys(wpRedirects.ids ?? {}).length > 0;
               </div>
             </article>
 
-            <ul class="news-list mt-6 grid gap-4 md:grid-cols-2">
+            <ul class="news-list mt-6 grid gap-4 md:grid-cols-2" data-news-list>
               {rest.map((post, i) => (
-                <li class="reveal" style={`--reveal-delay:${Math.min(i, 6) * 60}ms`}>
+                <li class:list={['reveal', i >= BASE_NEWS && 'news-extra']} style={`--reveal-delay:${Math.min(i, 6) * 60}ms`} hidden={i >= BASE_NEWS}>
                   <article class="news-item card card-lift card-light group relative flex h-full gap-4 overflow-hidden p-3">
                     <div class="card-media relative aspect-[4/3] w-28 shrink-0 overflow-hidden rounded-lg bg-ink-2 sm:w-32">
                       {post.data.image ? (
@@ -246,8 +261,8 @@ const hasWpIds = Object.keys(wpRedirects.ids ?? {}).length > 0;
 
   <!-- ============ CONTACT + MAP ============ -->
   <section class="py-14 sm:py-16" aria-labelledby="contact-h">
-    <div class="container-site grid items-start gap-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.4fr)]">
-      <div class="card relative overflow-hidden p-7 sm:p-8">
+    <div class="container-site grid gap-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.4fr)]">
+      <div class="card relative flex flex-col overflow-hidden p-7 sm:p-8">
         <h2 id="contact-h" class="font-display text-3xl font-bold">{t('home.contact.title')}</h2>
         <p class="mt-3 text-lg text-ink/70">{t('home.contact.text')}</p>
         <div class="mt-6 flex gap-3">
@@ -257,11 +272,61 @@ const hasWpIds = Object.keys(wpRedirects.ids ?? {}).length > 0;
             {address.map((l) => <>{l}<br /></>)}
           </address>
         </div>
-        <a href={withBase(routes.contact[lang])} class="btn-dark mt-7"><Icon name="mail" size={18} /> {t('home.contact.cta')}</a>
+        {lang === 'hr' && trainingDays && (
+          <div class="mt-5 flex gap-3">
+            <span class="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-ink text-gold"><Icon name="clock" size={20} /></span>
+            <div class="leading-relaxed text-ink/80">
+              <strong class="font-semibold text-ink">Treninzi: {trainingDays}</strong>
+              <ul class="mt-0.5">
+                {trainingGroups.map((g) => <li>{g.name} – {g.time}</li>)}
+              </ul>
+              <a href={withBase(routes.schedule[lang])} class="link-gold text-sm font-semibold">Raspored i promjene termina</a>
+            </div>
+          </div>
+        )}
+        {site.contacts?.length ? (
+          <div class="mt-5 flex gap-3">
+            <span class="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-ink text-gold"><Icon name="phone" size={20} /></span>
+            <ul class="leading-relaxed text-ink/80">
+              {site.contacts.map((c) => (
+                <li><span class="font-semibold text-ink">{c.name}</span>{c.phone && <>: <a class="link-gold" href={`tel:+385${c.phone.replace(/\s+/g, '').replace(/^0/, '')}`}>{c.phone}</a></>}</li>
+              ))}
+            </ul>
+          </div>
+        ) : null}
+        <div class="mt-auto pt-7"><a href={withBase(routes.contact[lang])} class="btn-dark"><Icon name="mail" size={18} /> {t('home.contact.cta')}</a></div>
       </div>
-      <div class="overflow-hidden rounded-xl bg-ink p-2 shadow-card ring-1 ring-gold/25">
-        <GoogleMap />
+      <div class="flex flex-col overflow-hidden rounded-xl bg-ink p-2 shadow-card ring-1 ring-gold/25">
+        <GoogleMap class="flex flex-1 flex-col" height="h-[340px] sm:h-[400px] lg:h-auto lg:min-h-[400px] lg:flex-1" />
       </div>
     </div>
   </section>
+<script>
+  // fill the empty space next to the sidebar on wide screens by revealing a few more news items (whole rows only)
+  function fillNews() {
+    const list = document.querySelector<HTMLElement>('[data-news-list]');
+    const aside = document.querySelector<HTMLElement>('.home-sidebar');
+    if (!list || !aside) return;
+    const extras = [...list.querySelectorAll<HTMLElement>('.news-extra')];
+    extras.forEach((li) => (li.hidden = true));
+    if (!matchMedia('(min-width: 1024px)').matches) return;
+    const col = list.parentElement!;
+    const row = (list.firstElementChild as HTMLElement | null)?.offsetHeight ?? 0;
+    if (!row) return;
+    const perRow = getComputedStyle(list).gridTemplateColumns.split(' ').length;
+    for (let i = 0; i + perRow <= extras.length; i += perRow) {
+      const gap = aside.getBoundingClientRect().bottom - col.getBoundingClientRect().bottom;
+      if (gap < row * 0.75) break;
+      for (let k = 0; k < perRow; k++) { extras[i + k].hidden = false; extras[i + k].classList.add('is-in'); }
+    }
+  }
+  fillNews();
+  window.addEventListener('load', fillNews);
+  // the sidebar grows when the daily puzzle board arrives, so re-check then
+  const sideEl = document.querySelector('.home-sidebar');
+  let lastH = 0;
+  if (sideEl) new ResizeObserver(() => { const h = Math.round(sideEl.getBoundingClientRect().height); if (h !== lastH) { lastH = h; fillNews(); } }).observe(sideEl);
+  let t: number | undefined;
+  window.addEventListener('resize', () => { clearTimeout(t); t = window.setTimeout(fillNews, 150); });
+</script>
 </BaseLayout>
