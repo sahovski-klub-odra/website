@@ -24,29 +24,29 @@ const showForm = form.provider !== 'none' && !!form.endpoint;
         <dl class="mt-5 space-y-5">
           <div class="flex gap-4">
             <dt class="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-ink text-gold"><Icon name="pin" /><span class="sr-only">{t('contact.address')}</span></dt>
-            <dd class="pt-0.5"><p class="text-sm font-semibold uppercase tracking-wider text-ink/50" aria-hidden="true">{t('contact.address')}</p><address class="not-italic">{site.venue && <>{site.venue}<br /></>}{address.map((l) => <>{l}<br /></>)}</address></dd>
+            <dd class="pt-0.5"><p class="text-sm font-semibold uppercase tracking-wider text-ink/65" aria-hidden="true">{t('contact.address')}</p><address class="not-italic">{site.venue && <>{site.venue}<br /></>}{address.map((l) => <>{l}<br /></>)}</address></dd>
           </div>
           {site.email && (
             <div class="flex gap-4">
               <dt class="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-ink text-gold"><Icon name="mail" /><span class="sr-only">{t('contact.email')}</span></dt>
-              <dd class="pt-0.5"><p class="text-sm font-semibold uppercase tracking-wider text-ink/50" aria-hidden="true">{t('contact.email')}</p><a class="link-gold" href={`mailto:${site.email}`}>{site.email}</a></dd>
+              <dd class="pt-0.5"><p class="text-sm font-semibold uppercase tracking-wider text-ink/65" aria-hidden="true">{t('contact.email')}</p><a class="link-gold" href={`mailto:${site.email}`}>{site.email}</a></dd>
             </div>
           )}
           {site.phone && (
             <div class="flex gap-4">
               <dt class="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-ink text-gold"><Icon name="phone" /><span class="sr-only">{t('contact.phone')}</span></dt>
-              <dd class="pt-0.5"><p class="text-sm font-semibold uppercase tracking-wider text-ink/50" aria-hidden="true">{t('contact.phone')}</p><a class="link-gold" href={`tel:${site.phone.replace(/\s+/g, '')}`}>{site.phone}</a></dd>
+              <dd class="pt-0.5"><p class="text-sm font-semibold uppercase tracking-wider text-ink/65" aria-hidden="true">{t('contact.phone')}</p><a class="link-gold" href={`tel:${site.phone.replace(/\s+/g, '')}`}>{site.phone}</a></dd>
             </div>
           )}
         </dl>
         {!site.email && !site.phone && !site.contacts.length && <p class="mt-5 text-sm text-ink/60">{t('contact.notSet')}</p>}
         {site.contacts.length > 0 && (
           <div class="mt-6 border-t border-ink/10 pt-5">
-            <h3 class="text-sm font-semibold uppercase tracking-wider text-ink/50">{t('contact.people')}</h3>
+            <h3 class="text-sm font-semibold uppercase tracking-wider text-ink/65">{t('contact.people')}</h3>
             <ul class="mt-3 space-y-3">
               {site.contacts.map((c, i) => (
                 <li class="contact-person reveal rounded-lg bg-cream/60 p-3.5 ring-1 ring-ink/5" style={`--reveal-delay:${i * 70}ms`}>
-                  <p class="font-semibold">{c.name}{c.role && <span class="ml-2 text-sm font-normal text-ink/55">{c.role}</span>}</p>
+                  <p class="font-semibold">{c.name}{c.role && <span class="ml-2 text-sm font-normal text-ink/70">{c.role}</span>}</p>
                   <p class="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-[0.93rem]">
                     {c.phone && <a class="link-gold inline-flex items-center gap-1.5" href={`tel:+385${c.phone.replace(/\D/g, '').replace(/^0/, '')}`}><Icon name="phone" size={15} />{c.phone}</a>}
                     {c.email && <a class="link-gold inline-flex items-center gap-1.5 break-all" href={`mailto:${c.email}`}><Icon name="mail" size={15} />{c.email}</a>}
@@ -56,10 +56,10 @@ const showForm = form.provider !== 'none' && !!form.endpoint;
             </ul>
           </div>
         )}
-        {site.oib && <p class="mt-5 text-sm text-ink/55">{t('contact.oib')}: {site.oib}</p>}
+        {site.oib && <p class="mt-5 text-sm text-ink/70">{t('contact.oib')}: {site.oib}</p>}
         {socials.length > 0 && (
           <div class="mt-6 border-t border-ink/10 pt-5">
-            <h3 class="text-sm font-semibold uppercase tracking-wider text-ink/50">{t('contact.social')}</h3>
+            <h3 class="text-sm font-semibold uppercase tracking-wider text-ink/65">{t('contact.social')}</h3>
             <ul class="mt-3 flex flex-wrap gap-2">
               {socials.map(([k, u]) => <li><a href={u} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 rounded-full bg-cream px-4 py-1.5 text-sm font-medium ring-1 ring-ink/10 hover:ring-gold">{names[k] ?? k} <Icon name="external" size={13} /></a></li>)}
             </ul>

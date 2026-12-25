@@ -21,7 +21,7 @@ Danas su započela pojedinačna kadetska prvenstva Zagreba u kategorijama [U9](h
 
 24\. veljače 2019.
 
-#                    **Višeslav osvojio srebro!  
+##                    **Višeslav osvojio srebro!  
 ![](./visko-srebrni-2019.jpg)**
 
 Na danas završenom Pojedinačnom kadetskom prvenstvu Zagreba, **Višeslav Botica Visko** osvojio je **drugo mjesto u konkurenciji dječaka [do 9 godina](http://chess-results.com/tnr409876.aspx?lan=13&art=1&fed=CRO)**! Izgubio je samo jednu partiju, od zasluženog pobjednika turnira Petra Jozića iz ŠK Novi Zagreb. Tempo je bio sporiji (30+30) od njemu uobičajenog rapida i uprkos njegovoj snazi, malo smo strahovali, ali rezultat ipak nije izostao. Najviše respekta pokazao je prema klupskom kolegi Slavku Biondiću. Puno radi i vježba, ali mora još puno naučiti, prvenstveno usporiti igru tj. pravilnije trošiti vrijeme i smirenije podnositi poraze. Čestitamo Visku i želimo mu da se na Prvenstvu Hrvatske popne samo za jednu stepenicu više!  I naravno, da do Prvenstva Hrvatske nauči pisati. 🙂

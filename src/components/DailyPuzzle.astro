@@ -12,7 +12,7 @@ const assets = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/vendor/cm-chessbo
 <div class:list={['daily-puzzle', compact && 'daily-puzzle--compact']} data-daily-puzzle data-assets={assets}>
   <div class="dp-play">
     <div class="dp-board-wrap">
-      <div class="dp-board" data-dp="board" aria-label="Šahovska ploča – zadatak dana"></div>
+      <div class="dp-board" data-dp="board" role="img" aria-label="Šahovska ploča – zadatak dana"></div>
       <div class="dp-skeleton" aria-hidden="true"></div>
     </div>
     <div class="dp-info">

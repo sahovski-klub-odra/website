@@ -10,7 +10,7 @@ import { site } from '../lib/data';
 import defaultCover from '../assets/naslovna-opca.jpg';
 import {
   type Post, postLang, postUrl, describe, formatDate, readingTime, relatedPosts, slugify,
-  isHomework, HOMEWORK_CATEGORY,
+  isHomework, HOMEWORK_CATEGORY, postsByLang, postsForListing,
 } from '../lib/blog';
 import { useTranslations } from '../i18n/ui';
 import { routes, withBase, categoryPath, tagPath } from '../i18n/routes';
@@ -26,10 +26,17 @@ const d = post.data;
 // homework lives under Škola šaha → Zadaća: breadcrumb, category/tag links and "back" point there
 const homework = isHomework(post);
 const hwUrl = routes.homework[lang];
-const catHref = (c: string) => (homework && slugify(c) === HOMEWORK_CATEGORY ? hwUrl : categoryPath(lang, slugify(c)));
+// homework is left out of the news listings, so a category used only by homework has no page: send it to the homework archive
+const listedCats = homework ? new Set((await postsForListing(lang)).flatMap((p) => p.data.categories.map(slugify))) : null;
+const catHref = (c: string) => (homework && (slugify(c) === HOMEWORK_CATEGORY || !listedCats!.has(slugify(c))) ? hwUrl : categoryPath(lang, slugify(c)));
 const tagHref = (tag: string) => (homework ? (slugify(tag) === 'stare-zadace' ? `${hwUrl}stare/` : hwUrl) : tagPath(lang, slugify(tag)));
 
 const related = await relatedPosts(post, 3);
+// two articles with the same title (e.g. the same fixture in different seasons) get the year in <title>
+const sameTitle = !d.seo?.title && !d.seoTitle && (await postsByLang(lang)).some((p) => p.id !== post.id && p.data.title === d.title);
+const pageTitle = d.seo?.title ?? d.seoTitle ?? (sameTitle ? `${d.title} (${d.pubDate.getFullYear()}.)` : d.title);
+// featured photo without its own description: name the article instead of leaving the alt text empty
+const featuredAlt = d.imageAlt?.trim() || `Naslovna fotografija: ${d.title}`;
 // homework solutions: rendered into the HTML only once unlockAt has passed (the site is rebuilt every morning),
 // so they cannot be found in the page source before the training
 const solutions = homework && d.solutions?.items.length ? d.solutions : undefined;
@@ -71,10 +78,10 @@ const shareTitle = encodeURIComponent(d.title);
 ---
 <BaseLayout
   lang={lang}
-  title={d.seo?.title ?? d.seoTitle ?? d.title}
+  title={pageTitle}
   description={description}
   image={d.image ?? defaultCover}
-  imageAlt={d.image ? d.imageAlt : 'Šahovski klub Odra'}
+  imageAlt={d.image ? featuredAlt : 'Šahovski klub Odra'}
   type="article"
   noindex={d.seo?.noindex}
   jsonLd={jsonLd}
@@ -125,7 +132,7 @@ const shareTitle = encodeURIComponent(d.title);
         <figure class="featured-photo">
           <a href={featuredFull} data-lightbox="featured" data-caption={d.imageCaption ?? d.imageAlt ?? ''} class="featured-photo__link group" aria-label={`Povećaj fotografiju${d.imageAlt ? `: ${d.imageAlt}` : ''}`}>
             {featuredBackdrop && <img src={featuredBackdrop} alt="" aria-hidden="true" class="featured-photo__backdrop" width="48" height={Math.round(48 * d.image.height / d.image.width)} decoding="async" />}
-            <Image src={d.image} alt={d.imageAlt ?? ''} widths={[640, 960, 1280, 1600]} sizes="(min-width: 1024px) 1024px, 100vw" loading="eager" fetchpriority="high" class="featured-photo__img" />
+            <Image src={d.image} alt={featuredAlt} widths={[640, 960, 1280, 1600]} sizes="(min-width: 1024px) 1024px, 100vw" loading="eager" fetchpriority="high" class="featured-photo__img" />
             <span class="featured-photo__zoom" aria-hidden="true"><Icon name="search" size={18} /></span>
           </a>
           {d.imageCaption && <figcaption class="featured-photo__caption">{d.imageCaption}</figcaption>}

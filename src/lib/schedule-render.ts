@@ -33,7 +33,7 @@ const esc = (s = '') =>
 
 const DARK_BADGE: Record<Status, string> = {
   scheduled: 'bg-chess-green text-ink ring-chess-green',
-  cancelled: 'bg-red-500 text-white ring-red-500',
+  cancelled: 'bg-red-700 text-white ring-red-700',
   rescheduled: 'bg-amber-400 text-ink ring-amber-400',
   pending: 'bg-sky-400 text-ink ring-sky-400',
 };
@@ -134,7 +134,7 @@ export function renderUpcoming(data: TrainingData, s: ScheduleStrings, limit = 8
         <div class="w-14 shrink-0 self-start rounded-lg ${status === 'cancelled' ? 'bg-red-700' : 'bg-ink'} py-2 text-center text-white sm:self-center">
           <div class="text-[0.65rem] font-semibold uppercase tracking-wider ${status === 'cancelled' ? 'text-red-100' : 'text-gold'}">${esc(new Intl.DateTimeFormat(s.locale, { weekday: 'short', timeZone: 'UTC' }).format(d))}</div>
           <div class="font-display text-2xl font-bold leading-none">${d.getUTCDate()}</div>
-          <div class="text-[0.65rem] uppercase text-white/60">${esc(new Intl.DateTimeFormat(s.locale, { month: 'short', timeZone: 'UTC' }).format(d))}</div>
+          <div class="text-[0.65rem] uppercase text-white/85">${esc(new Intl.DateTimeFormat(s.locale, { month: 'short', timeZone: 'UTC' }).format(d))}</div>
         </div>
         <div class="min-w-0 flex-1">
           ${multi ? `<p class="mb-2 flex flex-wrap items-center gap-2 text-sm font-semibold text-ink">${esc(ucFirst(new Intl.DateTimeFormat(s.locale, { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' }).format(d)))}<span class="rounded-full bg-gold/15 px-2 py-0.5 text-[0.7rem] font-bold uppercase tracking-wider text-gold-deep ring-1 ring-inset ring-gold/40">${esc(sessionsLabel(day.length))}</span></p>` : ''}
@@ -168,7 +168,7 @@ export function renderMonth(data: TrainingData, s: ScheduleStrings, year: number
     const isToday = d === now.date;
     const isPast = d < now.date;
     const dayOff = items.length > 0 && items.every((o) => o.status === 'cancelled');
-    cells += `<div class="min-h-24 ${dayOff ? 'cal-day--off bg-red-50' : 'bg-white'} p-2 ${items.length ? '' : 'max-sm:hidden'} ${isPast ? 'opacity-60' : ''}">
+    cells += `<div class="min-h-24 ${dayOff ? 'cal-day--off bg-red-50' : 'bg-white'} p-2 ${items.length ? '' : 'max-sm:hidden'} ${isPast ? 'opacity-80' : ''}">
       <div class="mb-1 flex items-center justify-between">
         <span class="sm:hidden text-xs font-medium capitalize text-ink/60">${esc(new Intl.DateTimeFormat(s.locale, { weekday: 'long', timeZone: 'UTC' }).format(parseDate(d)))}</span>
         <span class="grid h-7 w-7 place-items-center rounded-full text-sm font-semibold ${isToday ? 'bg-gold text-ink' : dayOff ? 'text-red-700' : 'text-ink/80'}">${day}</span>
