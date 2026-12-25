@@ -118,10 +118,15 @@ const hasWpIds = Object.keys(wpRedirects.ids ?? {}).length > 0;
         </div>
         {lead ? (
           <>
-            <article class="news-lead card card-lift card-light reveal group relative grid overflow-hidden md:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
+            <article class="news-lead card card-lift card-light reveal group relative grid overflow-hidden md:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]">
               <div class="card-media relative aspect-[16/10] overflow-hidden bg-ink-2 md:aspect-auto md:min-h-[300px]">
                 {lead.data.image ? (
-                  <Image src={lead.data.image} alt={lead.data.imageAlt ?? ''} widths={[480, 720, 960]} sizes="(min-width: 1280px) 460px, (min-width: 768px) 50vw, 100vw" loading="eager" fetchpriority="high" class="card-zoom absolute inset-0 h-full w-full object-cover" />
+                  <>
+                    {/* the whole image is always visible (object-contain); a blurred copy fills the rest of the box,
+                        so cover graphics with text are never cut off whatever the card's proportions */}
+                    <Image src={lead.data.image} alt="" aria-hidden="true" widths={[64]} sizes="64px" loading="eager" class="media-backdrop" />
+                    <Image src={lead.data.image} alt={lead.data.imageAlt ?? ''} widths={[480, 720, 960]} sizes="(min-width: 1280px) 460px, (min-width: 768px) 50vw, 100vw" loading="eager" fetchpriority="high" class="card-zoom absolute inset-0 h-full w-full object-contain" />
+                  </>
                 ) : (
                   <div class="chess-texture absolute inset-0 grid place-items-center"><KnightMark class="h-24 w-24 text-gold/70" /></div>
                 )}
@@ -143,7 +148,10 @@ const hasWpIds = Object.keys(wpRedirects.ids ?? {}).length > 0;
                   <article class="news-item card card-lift card-light group relative flex h-full gap-4 overflow-hidden p-3">
                     <div class="card-media relative aspect-[4/3] w-28 shrink-0 overflow-hidden rounded-lg bg-ink-2 sm:w-32">
                       {post.data.image ? (
-                        <Image src={post.data.image} alt={post.data.imageAlt ?? ''} widths={[160, 260]} sizes="130px" class="card-zoom img-fade h-full w-full object-cover" />
+                        <>
+                          <Image src={post.data.image} alt="" aria-hidden="true" widths={[48]} sizes="48px" class="media-backdrop" />
+                          <Image src={post.data.image} alt={post.data.imageAlt ?? ''} widths={[160, 260]} sizes="130px" class="card-zoom img-fade relative h-full w-full object-contain" />
+                        </>
                       ) : (
                         <div class="chess-texture grid h-full place-items-center"><KnightMark class="h-10 w-10 text-gold/70" /></div>
                       )}

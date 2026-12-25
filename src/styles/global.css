@@ -414,3 +414,10 @@ details[open] > .hw-solutions__btn { margin-bottom: .9rem; }
 .snow-toggle[aria-pressed="false"] { opacity: .55; color: rgb(255 255 255 / .7); }
 .snow-toggle:focus-visible { outline: 2px solid var(--color-gold); outline-offset: 3px; }
 @media print { .snow-canvas, .snow-toggle { display: none !important; } }
+
+/* Blurred fill behind an object-contain image (home news cards) */
+.media-backdrop {
+  position: absolute; inset: -12%; width: 124%; height: 124%; max-width: none;
+  object-fit: cover; filter: blur(18px) saturate(1.1) brightness(.85); transform: scale(1.05);
+  pointer-events: none;
+}

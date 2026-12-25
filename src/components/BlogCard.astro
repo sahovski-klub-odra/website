@@ -12,7 +12,7 @@ const { title, image, imageAlt, categories, pubDate } = post.data;
 const href = withBase(postUrl(post));
 ---
 <article class="card card-lift card-light reveal group relative flex h-full flex-col overflow-hidden" style={`--reveal-delay:${Math.min(index, 8) * 70}ms`}>
-  <div class="card-media relative aspect-[16/10] overflow-hidden bg-ink-2">
+  <div class="card-media relative aspect-video overflow-hidden bg-ink-2">
     <Image
       src={image ?? defaultCover}
       alt={image ? (imageAlt ?? '') : ''}
