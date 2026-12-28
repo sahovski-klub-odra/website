@@ -30,16 +30,19 @@ const isCat = (m: { category?: string }, c: string) => (m.category ?? '').toLowe
 const nMK = members.filter((m) => isCat(m, 'MK')).length;
 const nCat = members.filter((m) => ['I', 'II', 'III', 'IV', 'V'].some((c) => isCat(m, c))).length;
 const nRated = members.filter((m) => m.rating).length;
-const showSummary = lang === 'hr' && members.length > 0;
+const showSummary = members.length > 0;
+const en = lang === 'en';
 const stats = [
-  { n: members.length, label: plural(members.length, 'registrirani član', 'registrirana člana', 'registriranih članova') },
-  { n: nMK, label: plural(nMK, 'majstorski kandidat', 'majstorska kandidata', 'majstorskih kandidata') },
-  { n: nCat, label: plural(nCat, 'igrač', 'igrača', 'igrača') + ' I.–V. kategorije' },
-  { n: nRated, label: 's FIDE rejtingom (standard)' },
+  { n: members.length, label: en ? (members.length === 1 ? 'registered member' : 'registered members') : plural(members.length, 'registrirani član', 'registrirana člana', 'registriranih članova') },
+  { n: nMK, label: en ? (nMK === 1 ? 'candidate master' : 'candidate masters') : plural(nMK, 'majstorski kandidat', 'majstorska kandidata', 'majstorskih kandidata') },
+  { n: nCat, label: en ? `${nCat === 1 ? 'player' : 'players'} in categories I–V` : plural(nCat, 'igrač', 'igrača', 'igrača') + ' I.–V. kategorije' },
+  { n: nRated, label: en ? 'with a FIDE rating (standard)' : 's FIDE rejtingom (standard)' },
 ];
-const metaDescription = lang === 'hr' && members.length > 0
-  ? `Popis ${members.length} članova ŠK Odra iz Novog Zagreba: ${nMK} majstorskih kandidata, kategorije igrača i FIDE rejtinzi (standard, ubrzani, brzopotezni).`
-  : t('members.intro');
+const metaDescription = members.length === 0
+  ? t('members.intro')
+  : en
+    ? `The ${members.length} members of Chess Club Odra from Novi Zagreb, Croatia: ${nMK} candidate masters, player categories and FIDE ratings (standard, rapid, blitz).`
+    : `Popis ${members.length} članova ŠK Odra iz Novog Zagreba: ${nMK} majstorskih kandidata, kategorije igrača i FIDE rejtinzi (standard, ubrzani, brzopotezni).`;
 const updated = membersUpdated
   ? new Intl.DateTimeFormat(locales[lang], { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(`${membersUpdated}T12:00:00`))
   : null;
@@ -50,11 +53,11 @@ const updated = membersUpdated
     {members.length > 0 ? (
       <>
         {showSummary ? (
-          <section class="members-intro card reveal mb-12 grid gap-8 p-6 sm:p-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:items-center" aria-label="O članovima kluba">
+          <section class="members-intro card reveal mb-12 grid gap-8 p-6 sm:p-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:items-center" aria-label={t('members.aboutLabel')}>
             <div>
               <p class="eyebrow text-gold-deep">ŠK Odra · Mala Mlaka, Novi Zagreb</p>
-              <p class="mt-3 font-display text-2xl font-bold leading-snug sm:text-[1.75rem]">Igrači svih uzrasta – od majstorskih kandidata do onih koji tek osvajaju prvu kategoriju.</p>
-              <p class="mt-4 leading-relaxed text-ink/75">Članovi nastupaju u ekipnim ligama, na kadetskim i juniorskim prvenstvima te na turnirima u Hrvatskoj. Uz svako ime su kategorija, FIDE rejtinzi (standard, ubrzani i brzopotezni) i poveznica na FIDE profil.</p>
+              <p class="mt-3 font-display text-2xl font-bold leading-snug sm:text-[1.75rem]">{t('members.lead')}</p>
+              <p class="mt-4 leading-relaxed text-ink/75">{t('members.leadText')}</p>
               {updated && <p class="mt-5 inline-flex items-center gap-2 text-sm text-ink/60"><Icon name="calendar" size={16} /> {t('members.updated')}: {updated}</p>}
             </div>
             <dl class="grid grid-cols-2 gap-3 sm:gap-4">

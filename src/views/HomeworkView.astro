@@ -8,11 +8,10 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHeader from '../components/PageHeader.astro';
 import BlogCard from '../components/BlogCard.astro';
 import { postsByLang, isHomework, slugify } from '../lib/blog';
-import { useTranslations } from '../i18n/ui';
-import { routes, withBase } from '../i18n/routes';
-interface Props { which: 'new' | 'old' }
-const { which } = Astro.props;
-const lang = 'hr';
+import { useTranslations, type Lang } from '../i18n/ui';
+import { routes, withBase, oldHomeworkPath } from '../i18n/routes';
+interface Props { which: 'new' | 'old'; lang?: Lang }
+const { which, lang = 'hr' } = Astro.props;
 const t = useTranslations(lang);
 const OLD = 'stare-zadace';
 const all = (await postsByLang(lang)).filter(isHomework);
@@ -20,7 +19,7 @@ const isOld = (p: (typeof all)[number]) => p.data.tags.some((x) => slugify(x) ==
 const posts = all.filter((p) => (which === 'old' ? isOld(p) : !isOld(p)));
 const tabs = [
   { key: 'new', label: t('homework.new'), href: routes.homework[lang], count: all.filter((p) => !isOld(p)).length },
-  { key: 'old', label: t('homework.old'), href: `${routes.homework[lang]}stare/`, count: all.filter(isOld).length },
+  { key: 'old', label: t('homework.old'), href: oldHomeworkPath(lang), count: all.filter(isOld).length },
 ] as const;
 const title = which === 'old' ? `${t('homework.old')} – ${t('homework.title')}` : t('homework.title');
 ---

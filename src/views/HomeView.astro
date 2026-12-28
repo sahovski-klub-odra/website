@@ -17,7 +17,7 @@ import DailyPuzzle from '../components/DailyPuzzle.astro';
 import ChessPiece from '../components/ChessPiece.astro';
 import PhotoCarousel from '../components/PhotoCarousel.astro';
 import GoogleMap from '../components/GoogleMap.astro';
-import { useTranslations, type Lang } from '../i18n/ui';
+import { useTranslations, dayNames, type Lang } from '../i18n/ui';
 import { routes, withBase } from '../i18n/routes';
 
 interface Props { lang: Lang }
@@ -29,28 +29,31 @@ const BASE_NEWS = 10;
 const posts = (await postsForListing(lang)).slice(0, 1 + BASE_NEWS + 8);
 const [lead, ...rest] = posts;
 // training summary for the contact card (from the schedule data, so it follows CMS changes)
-const DAY_HR: Record<string, string> = { monday: 'ponedjeljak', tuesday: 'utorak', wednesday: 'srijeda', thursday: 'četvrtak', friday: 'petak', saturday: 'subota', sunday: 'nedjelja' };
+const DAY_IDX: Record<string, number> = { sunday: 0, monday: 1, tuesday: 2, wednesday: 3, thursday: 4, friday: 5, saturday: 6 };
+const DAY_HR: Record<string, string> = Object.fromEntries(Object.entries(DAY_IDX).map(([k, i]) => [k, dayNames[lang][i]]));
 const DAY_ORDER = Object.keys(DAY_HR);
 const sessions = ((training as { sessions?: { day: string; startTime: string; group: string; status?: string }[] }).sessions ?? []).filter((x) => x.status !== 'cancelled');
 const days = [...new Set(sessions.map((x) => x.day))].sort((a, b) => DAY_ORDER.indexOf(a) - DAY_ORDER.indexOf(b)).map((d) => DAY_HR[d] ?? d);
-const trainingDays = days.length ? (days.length > 1 ? `${days.slice(0, -1).join(', ')} i ${days.at(-1)}` : days[0]) : '';
-const GRADES: [RegExp, string][] = [[/mlađ/i, ' (1.–4. razred)'], [/starij/i, ' (5.–8. razred)']];
+const trainingDays = days.length ? (days.length > 1 ? `${days.slice(0, -1).join(', ')} ${t('and')} ${days.at(-1)}` : days[0]) : '';
+const GRADES: [RegExp, string][] = [[/mlađ/i, t('grades.younger')], [/starij/i, t('grades.older')]];
+const GROUP_EN: [RegExp, string][] = [[/mlađ/i, 'Younger group'], [/starij/i, 'Older group']];
 const trainingGroups = [...new Map(sessions.map((x) => {
   const base = x.group.replace(/^Šahovska škola\s*[–-]\s*/i, '');
-  const name = base.charAt(0).toUpperCase() + base.slice(1) + (GRADES.find(([re]) => re.test(base))?.[1] ?? '');
+  const label = lang === 'en' ? (GROUP_EN.find(([re]) => re.test(base))?.[1] ?? base) : base.charAt(0).toUpperCase() + base.slice(1);
+  const name = label + (GRADES.find(([re]) => re.test(base))?.[1] ?? '');
   return [name, { name, time: x.startTime }];
 })).values()];
 const practice = [
-  { title: 'Igraj šah online', desc: 'Partija s prijateljem ili računalom', href: 'https://lichess.org/', piece: 'knight' },
-  { title: 'Nauči igrati šah', desc: 'Pravila i osnove, korak po korak', href: 'https://lichess.org/learn', piece: 'pawn' },
-  { title: 'Rješavaj šahovske zadatke', desc: 'Taktika za svaki dan', href: 'https://lichess.org/training', piece: 'rook' },
+  { title: t('home.play'), desc: t('home.playDesc'), href: 'https://lichess.org/', piece: 'knight' },
+  { title: t('home.learn'), desc: t('home.learnDesc'), href: 'https://lichess.org/learn', piece: 'pawn' },
+  { title: t('home.puzzles'), desc: t('home.puzzlesDesc'), href: 'https://lichess.org/training', piece: 'rook' },
 ] as const;
 const slides = await homepagePhotos(10);
 const address = formatAddress();
 
 const hasWpIds = Object.keys(wpRedirects.ids ?? {}).length > 0;
 ---
-<BaseLayout lang={lang} rails seoTitle={lang === 'hr' ? t('seo.home.title') : undefined} description={lang === 'hr' ? t('seo.home.description') : undefined}>
+<BaseLayout lang={lang} rails seoTitle={t('seo.home.title')} description={t('seo.home.description')}>
   {hasWpIds && (
     <script slot="head" is:inline define:vars={{ ids: wpRedirects.ids, base: import.meta.env.BASE_URL.replace(/\/$/, '') }}>
       // Old WordPress short links such as /?p=123 land on the homepage – forward them to the migrated article.
@@ -106,19 +109,17 @@ const hasWpIds = Object.keys(wpRedirects.ids ?? {}).length > 0;
       <div class="max-w-xl">
         <p class="hero-in hero-eyebrow eyebrow text-white/85" style="--d:80ms">{t('hero.eyebrow')}</p>
         <h1 class="hero-in hero-title mt-4 font-display text-5xl font-bold leading-[1.05] tracking-tight sm:text-6xl lg:text-7xl">
-          Šahovski klub <span class="text-gold">Odra</span>
+          {t('home.heroTitle1')} <span class="text-gold">Odra</span>
         </h1>
         <p class="hero-in mt-6 text-lg leading-relaxed text-white/85 sm:text-xl" style="--d:420ms">{site.tagline || t('site.tagline')}</p>
         <div class="hero-in mt-9 flex flex-wrap gap-4" style="--d:560ms">
-          {lang === 'hr'
-            ? <a href={withBase(routes.school.hr)} class="btn-gold">{t('nav.school')} <Icon name="arrowRight" size={18} /></a>
-            : <a href="#novosti" class="btn-gold">{t('hero.cta.news')} <Icon name="arrowRight" size={18} /></a>}
+          <a href={withBase(routes.school[lang])} class="btn-gold">{t('nav.school')} <Icon name="arrowRight" size={18} /></a>
           <a href={withBase(routes.contact[lang])} class="btn-outline"><Icon name="mail" size={18} /> {t('nav.contact')}</a>
         </div>
       </div>
     </div>
     <span class="hero-seam" aria-hidden="true"></span>
-    <Snow />
+    <Snow lang={lang} />
   </section>
 
   <!-- ============ NEWS (main column) + SIDEBAR ============ -->
@@ -128,8 +129,8 @@ const hasWpIds = Object.keys(wpRedirects.ids ?? {}).length > 0;
       <!-- Novosti iz kluba -->
       <div class="min-w-0">
         <div class="mb-7 flex flex-wrap items-end justify-between gap-4">
-          <h2 class="section-title reveal">Novosti iz kluba</h2>
-          <a href={withBase(routes.news[lang])} class="hidden items-center gap-2 font-semibold text-ink hover:text-gold-deep sm:inline-flex">Sve novosti <Icon name="arrowRight" size={18} /></a>
+          <h2 class="section-title reveal">{t('home.newsTitle')}</h2>
+          <a href={withBase(routes.news[lang])} class="hidden items-center gap-2 font-semibold text-ink hover:text-gold-deep sm:inline-flex">{t('home.allNews')} <Icon name="arrowRight" size={18} /></a>
         </div>
         {lead ? (
           <>
@@ -148,7 +149,7 @@ const hasWpIds = Object.keys(wpRedirects.ids ?? {}).length > 0;
                 {lead.data.categories[0] && <span class="cat-badge absolute left-3 top-3 rounded-full border border-white/40 bg-ink/75 px-3 py-1 text-xs font-medium text-white backdrop-blur-sm">{lead.data.categories[0]}</span>}
               </div>
               <div class="flex flex-col p-6 sm:p-7">
-                <p class="eyebrow text-gold-deep">Najnovije</p>
+                <p class="eyebrow text-gold-deep">{t('home.latest')}</p>
                 <h3 class="mt-2 font-display text-2xl font-bold leading-snug text-ink sm:text-[1.7rem]">
                   <a href={withBase(postUrl(lead))} class="after:absolute after:inset-0 focus-visible:outline-none group-focus-within:underline">{lead.data.title}</a>
                 </h3>
@@ -183,7 +184,7 @@ const hasWpIds = Object.keys(wpRedirects.ids ?? {}).length > 0;
               ))}
             </ul>
             <div class="mt-8 text-center">
-              <a href={withBase(routes.news[lang])} class="btn-dark">Sve novosti <Icon name="arrowRight" size={18} /></a>
+              <a href={withBase(routes.news[lang])} class="btn-dark">{t('home.allNews')} <Icon name="arrowRight" size={18} /></a>
             </div>
           </>
         ) : (
@@ -195,15 +196,15 @@ const hasWpIds = Object.keys(wpRedirects.ids ?? {}).length > 0;
       </div>
 
       <!-- Sidebar -->
-      <aside class="home-sidebar grid content-start gap-5" aria-label="Klub i šah">
+      <aside class="home-sidebar grid content-start gap-5" aria-label={t('home.sidebar')}>
         <section id="o-klubu" class="side-card about-card relative scroll-mt-28 overflow-hidden">
           <KnightMark class="about-knight pointer-events-none absolute -bottom-3 -right-3 h-28 w-28 text-ink/[0.07] [--knight-cut:transparent]" />
           <h2 class="side-card__title">
             <span class="grid h-5 w-5 grid-cols-2 overflow-hidden rounded-sm" aria-hidden="true"><span class="bg-ink"></span><span class="bg-gold"></span><span class="bg-gold"></span><span class="bg-ink"></span></span>
             {t('home.about.title')}
           </h2>
-          <p class="relative mt-2.5 leading-relaxed text-ink/75">{site.about}</p>
-          <a href={withBase(routes.members[lang])} class="link-gold relative mt-3 inline-flex items-center gap-1.5 text-sm">Upoznajte klub i članove <Icon name="arrowRight" size={15} /></a>
+          <p class="relative mt-2.5 leading-relaxed text-ink/75">{lang === 'en' ? t('club.about') : site.about}</p>
+          <a href={withBase(routes.members[lang])} class="link-gold relative mt-3 inline-flex items-center gap-1.5 text-sm">{t('home.meetClub')} <Icon name="arrowRight" size={15} /></a>
         </section>
 
         <section class="side-card side-card--dark training-card relative overflow-hidden" aria-labelledby="next-training">
@@ -214,13 +215,13 @@ const hasWpIds = Object.keys(wpRedirects.ids ?? {}).length > 0;
         </section>
 
         <section class="side-card side-card--dark" aria-labelledby="puzzle-h">
-          <h2 id="puzzle-h" class="side-card__title"><Icon name="crown" size={18} class="text-gold" /> Problem dana</h2>
-          <div class="mt-3"><DailyPuzzle compact /></div>
+          <h2 id="puzzle-h" class="side-card__title"><Icon name="crown" size={18} class="text-gold" /> {t('home.puzzle')}</h2>
+          <div class="mt-3"><DailyPuzzle compact lang={lang} /></div>
         </section>
 
         <section class="side-card" aria-labelledby="practice-h">
-          <h2 id="practice-h" class="side-card__title"><Icon name="play" size={18} class="text-gold-deep" /> Vježbaj šah online</h2>
-          <p class="side-card__sub">Besplatno na Lichessu – i za djecu i za početnike.</p>
+          <h2 id="practice-h" class="side-card__title"><Icon name="play" size={18} class="text-gold-deep" /> {t('home.practice')}</h2>
+          <p class="side-card__sub">{t('home.practiceSub')}</p>
           <ul class="practice-links">
             {practice.map((l) => (
               <li>
@@ -228,12 +229,12 @@ const hasWpIds = Object.keys(wpRedirects.ids ?? {}).length > 0;
                   <span class="practice-link__icon"><ChessPiece piece={l.piece} /></span>
                   <span class="practice-link__text"><span class="practice-link__title">{l.title}</span><span class="practice-link__desc">{l.desc}</span></span>
                   <Icon name="external" size={15} class="practice-link__arrow" />
-                  <span class="sr-only">(otvara se u novoj kartici)</span>
+                  <span class="sr-only">{t('a11y.newTab')}</span>
                 </a>
               </li>
             ))}
           </ul>
-          <a href="https://lichess.org/login" target="_blank" rel="noopener noreferrer" class="practice-login link-gold"><Icon name="users" size={15} /> Prijava na Lichess<span class="sr-only"> (otvara se u novoj kartici)</span></a>
+          <a href="https://lichess.org/login" target="_blank" rel="noopener noreferrer" class="practice-login link-gold"><Icon name="users" size={15} /> {t('home.lichessLogin')}<span class="sr-only"> {t('a11y.newTab')}</span></a>
         </section>
       </aside>
     </div>
@@ -246,18 +247,18 @@ const hasWpIds = Object.keys(wpRedirects.ids ?? {}).length > 0;
       <div class="container-site">
         <div class="mb-8 flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p class="eyebrow text-gold">Galerija</p>
+            <p class="eyebrow text-gold">{t('nav.gallery')}</p>
             <h2 id="gallery-h" class="mt-2 font-display text-3xl font-bold sm:text-4xl">{t('home.gallery.title')}</h2>
           </div>
-          <a href={withBase(routes.gallery[lang])} class="btn-outline">Pogledaj cijelu galeriju <Icon name="arrowRight" size={18} /></a>
+          <a href={withBase(routes.gallery[lang])} class="btn-outline">{t('home.galleryAll')} <Icon name="arrowRight" size={18} /></a>
         </div>
-        <PhotoCarousel photos={slides} />
+        <PhotoCarousel photos={slides} lang={lang} />
       </div>
     </section>
   )}
 
   <!-- ============ JESTE LI ZNALI? ============ -->
-  {lang === 'hr' && <FunFact />}
+  <FunFact lang={lang} />
 
   <!-- ============ CONTACT + MAP ============ -->
   <section class="py-14 sm:py-16" aria-labelledby="contact-h">
@@ -268,19 +269,19 @@ const hasWpIds = Object.keys(wpRedirects.ids ?? {}).length > 0;
         <div class="mt-6 flex gap-3">
           <span class="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-ink text-gold"><Icon name="pin" size={20} /></span>
           <address class="not-italic leading-relaxed text-ink/80">
-            <strong class="font-semibold text-ink">{site.venue || site.shortName}</strong><br />
+            <strong class="font-semibold text-ink">{lang === 'en' ? t('club.venue') : site.venue || site.shortName}</strong><br />
             {address.map((l) => <>{l}<br /></>)}
           </address>
         </div>
-        {lang === 'hr' && trainingDays && (
+        {trainingDays && (
           <div class="mt-5 flex gap-3">
             <span class="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-ink text-gold"><Icon name="clock" size={20} /></span>
             <div class="leading-relaxed text-ink/80">
-              <strong class="font-semibold text-ink">Treninzi: {trainingDays}</strong>
+              <strong class="font-semibold text-ink">{t('home.training')}: {trainingDays}</strong>
               <ul class="mt-0.5">
                 {trainingGroups.map((g) => <li>{g.name} – {g.time}</li>)}
               </ul>
-              <a href={withBase(routes.schedule[lang])} class="link-gold text-sm font-semibold">Raspored i promjene termina</a>
+              <a href={withBase(routes.schedule[lang])} class="link-gold text-sm font-semibold">{t('home.scheduleLink')}</a>
             </div>
           </div>
         )}
@@ -297,7 +298,7 @@ const hasWpIds = Object.keys(wpRedirects.ids ?? {}).length > 0;
         <div class="mt-auto pt-7"><a href={withBase(routes.contact[lang])} class="btn-dark"><Icon name="mail" size={18} /> {t('home.contact.cta')}</a></div>
       </div>
       <div class="flex flex-col overflow-hidden rounded-xl bg-ink p-2 shadow-card ring-1 ring-gold/25">
-        <GoogleMap class="flex flex-1 flex-col" height="h-[340px] sm:h-[400px] lg:h-auto lg:min-h-[400px] lg:flex-1" />
+        <GoogleMap lang={lang} class="flex flex-1 flex-col" height="h-[340px] sm:h-[400px] lg:h-auto lg:min-h-[400px] lg:flex-1" />
       </div>
     </div>
   </section>

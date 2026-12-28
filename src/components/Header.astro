@@ -3,7 +3,7 @@ import Icon from './Icon.astro';
 import KnightMark from './KnightMark.astro';
 import { site } from '../lib/data';
 import { useTranslations, type Lang } from '../i18n/ui';
-import { routes, withBase, stripBase, type RouteKey } from '../i18n/routes';
+import { routes, withBase, stripBase, alternatePath, type RouteKey } from '../i18n/routes';
 
 interface Props { lang: Lang; section?: string }
 const { lang, section } = Astro.props;
@@ -39,7 +39,7 @@ const isCurrent = (key: RouteKey) => path === routes[key][lang] || path === rout
     <a href={withBase(routes.home[lang])} class="site-logo group flex shrink-0 items-center gap-2.5 sm:gap-3">
       <KnightMark class="h-9 w-9 min-[360px]:h-11 min-[360px]:w-11 text-cream transition-colors group-hover:text-gold lg:h-12 lg:w-12" />
       <span class="leading-none">
-        <span class="block text-[0.8rem] min-[360px]:text-[0.95rem] font-medium tracking-wide text-white/90">{site.logoLine1}</span>
+        <span class="block text-[0.8rem] min-[360px]:text-[0.95rem] font-medium tracking-wide text-white/90">{lang === 'en' ? t('club.logoLine1') : site.logoLine1}</span>
         <span class="block font-display text-[1.4rem] min-[360px]:text-[1.7rem] font-bold leading-[1.05] text-white lg:text-[1.9rem]">{site.logoLine2}</span>
       </span>
     </a>
@@ -78,6 +78,10 @@ const isCurrent = (key: RouteKey) => path === routes[key][lang] || path === rout
     </nav>
 
     <div class="ml-auto flex items-center gap-1 xl:ml-4">
+      <nav class="lang-switch" aria-label={t('lang.switch')}>
+        <a href={withBase(alternatePath(path.endsWith('/') ? path : `${path}/`, 'hr'))} lang="hr" hreflang="hr" aria-current={lang === 'hr' ? 'true' : undefined} title="Hrvatski">HR</a>
+        <a href={withBase(alternatePath(path.endsWith('/') ? path : `${path}/`, 'en'))} lang="en" hreflang="en" aria-current={lang === 'en' ? 'true' : undefined} title="English">EN</a>
+      </nav>
       <a href={withBase(routes.search[lang])} class="rounded-md p-2 min-[360px]:p-2.5 text-white/85 transition-colors hover:bg-white/5 hover:text-gold" aria-label={t('nav.search')} title={t('nav.search')}>
         <Icon name="search" size={22} />
       </a>

@@ -1,12 +1,15 @@
 ---
+import { useTranslations, type Lang } from '../i18n/ui';
 /**
  * "Božićni mode": gentle falling snow inside the home-page hero (place it inside a positioned, overflow-hidden section).
  * Runs only between 1 December and 7 January (checked in the browser, so it switches itself off without a rebuild),
  * never with prefers-reduced-motion, and visitors can turn it off with the small snowflake button (remembered).
  */
+interface Props { lang?: Lang }
+const t = useTranslations(Astro.props.lang ?? 'hr');
 ---
 <canvas class="snow-canvas" aria-hidden="true" data-snow hidden></canvas>
-<button type="button" class="snow-toggle" data-snow-toggle hidden aria-pressed="true" aria-label="Isključi snijeg" title="Isključi snijeg">
+<button type="button" class="snow-toggle" data-snow-toggle hidden aria-pressed="true" aria-label={t('snow.off')} title={t('snow.off')} data-on={t('snow.on')} data-off={t('snow.off')}>
   <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
     <path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M9 3.5l3 2.5 3-2.5M9 20.5l3-2.5 3 2.5M4.2 10.5l3.6-1.3-.6-3.8M19.8 13.5l-3.6 1.3.6 3.8M4.2 13.5l3.6 1.3-.6 3.8M19.8 10.5l-3.6-1.3.6-3.8" />
   </svg>
@@ -79,7 +82,7 @@
     const stop = () => { cancelAnimationFrame(raf); raf = 0; };
     const sync = () => {
       btn.setAttribute('aria-pressed', String(enabled));
-      const label = enabled ? 'Isključi snijeg' : 'Uključi snijeg';
+      const label = enabled ? btn.dataset.off! : btn.dataset.on!;
       btn.setAttribute('aria-label', label); btn.title = label;
       if (enabled) start(); else { stop(); ctx.clearRect(0, 0, w, h); canvas.hidden = true; }
     };

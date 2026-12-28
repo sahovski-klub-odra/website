@@ -40,7 +40,7 @@ const fideUrl = m.fideId ? `https://ratings.fide.com/profile/${m.fideId}` : null
       <h3 class="member-card__name">{m.name}</h3>
       <p class="member-card__meta">
         {m.category && <span title={t('members.category')}>{m.category === 'vk' ? 'vk' : `${t('members.category')} ${m.category}`}</span>}
-        {m.birthYear && <span>{`${m.birthYear}. ${t('members.born')}`}</span>}
+        {m.birthYear && <span>{lang === 'en' ? `${t('members.born')} ${m.birthYear}` : `${m.birthYear}. ${t('members.born')}`}</span>}
       </p>
     </div>
     {badge && <span class="member-card__badge" title={m.title ? undefined : t('members.category')}>{badge}</span>}

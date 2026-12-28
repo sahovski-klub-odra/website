@@ -18,6 +18,8 @@ const vids = videos
     ...v,
     thumb: v.thumbnail ? withBase(v.thumbnail) : `https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`,
   }));
+const CAT_EN: Record<string, string> = { 'Kadetska liga': 'Cadet league', 'Klupski život': 'Club life', Liga: 'League', Turniri: 'Tournaments', 'Školska prvenstva': 'School championships' };
+const catLabel = (c: string) => (lang === 'en' ? CAT_EN[c] ?? c : c);
 const categories = [...new Set(albums.map((a) => a.category).filter((c): c is string => !!c))].sort((a, b) => a.localeCompare(b, locales[lang]));
 const fmt = new Intl.DateTimeFormat(locales[lang], { month: 'long', year: 'numeric' });
 const tabCls = 'flex items-center gap-2 border-b-2 px-1 pb-3 text-base font-semibold transition-colors';
@@ -38,7 +40,7 @@ const tabCls = 'flex items-center gap-2 border-b-2 px-1 pb-3 text-base font-semi
       {categories.length > 1 && (
         <div class="album-filter mb-8 flex flex-wrap gap-2" role="group" aria-label={t('gallery.filter')} data-album-filter hidden>
           <button type="button" class="chip" aria-pressed="true" data-cat="">{t('gallery.all')}</button>
-          {categories.map((c) => <button type="button" class="chip" aria-pressed="false" data-cat={c}>{c}</button>)}
+          {categories.map((c) => <button type="button" class="chip" aria-pressed="false" data-cat={c}>{catLabel(c)}</button>)}
         </div>
       )}
       {albums.length ? (
@@ -52,7 +54,7 @@ const tabCls = 'flex items-center gap-2 border-b-2 px-1 pb-3 text-base font-semi
                 </div>
                 <div class="p-5">
                   <h2 class="text-lg font-semibold group-hover:text-gold-deep">{a.title}</h2>
-                  <p class="mt-1 text-sm text-ink/60">{a.season ? <span>{a.season}</span> : <span class="capitalize">{fmt.format(a.date)}</span>}{a.category && <> · <span>{a.category}</span></>}</p>
+                  <p class="mt-1 text-sm text-ink/60">{a.season ? <span>{a.season}</span> : <span class="capitalize">{fmt.format(a.date)}</span>}{a.category && <> · <span>{catLabel(a.category)}</span></>}</p>
                 </div>
               </a>
             </li>

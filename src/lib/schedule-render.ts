@@ -11,7 +11,9 @@ import {
 } from './schedule';
 
 export interface ScheduleStrings {
-  lang: 'hr';
+  lang: 'hr' | 'en';
+  /** Croatian texts from the schedule data (group names, notes) shown in another language: exact phrase → translation */
+  dict?: Record<string, string>;
   locale: string;
   status: Record<Status, string>;
   none: string;
@@ -43,10 +45,11 @@ const ucFirst = (x: string) => x.charAt(0).toLocaleUpperCase() + x.slice(1);
 const badge = (status: Status, s: ScheduleStrings, dark = false, label?: string) =>
   `<span class="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-1 text-[0.7rem] font-bold uppercase tracking-wider ring-1 ring-inset ${dark ? DARK_BADGE[status] : STATUS_STYLES[status]}">${dark ? '' : `<span class="status-dot status-dot--${status} h-1.5 w-1.5 rounded-full ${STATUS_DOT[status]}"></span>`}${esc(label || s.status[status])}</span>`;
 
-const groupName = (o: Occurrence, _s: ScheduleStrings) => o.group;
-const noteOf = (o: Occurrence, _s: ScheduleStrings) => o.note;
+const tr = (text: string | undefined, s: ScheduleStrings) => (text && s.dict ? (s.dict[text.trim()] ?? text) : text);
+const groupName = (o: Occurrence, s: ScheduleStrings) => tr(o.group, s) ?? '';
+const noteOf = (o: Occurrence, s: ScheduleStrings) => tr(o.note, s);
 /** "Otkazano" – or the reason of a day without training, e.g. "Zimska pauza" */
-const offText = (o: Occurrence, s: ScheduleStrings) => o.offLabel || s.status.cancelled;
+const offText = (o: Occurrence, s: ScheduleStrings) => tr(o.offLabel, s) || s.status.cancelled;
 
 function changeLine(o: Occurrence, s: ScheduleStrings) {
   if (o.newDate)
@@ -65,7 +68,7 @@ export function renderNext(data: TrainingData, s: ScheduleStrings, now = zagrebN
   return `
     <div class="flex flex-wrap items-center justify-between gap-3">
       <p class="font-display text-2xl font-bold ${off ? 'text-red-400' : 'text-white'}">${esc(ucFirst(formatLongDate(next.date, s.locale)))}</p>
-      ${badge(next.status, s, true, next.offLabel)}
+      ${badge(next.status, s, true, tr(next.offLabel, s))}
     </div>
     <dl class="mt-4 grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 text-[0.95rem]">
       <dt class="text-white/55">${esc(s.time)}</dt><dd class="font-semibold ${off ? 'text-red-300 line-through decoration-red-400' : 'text-white'}">${esc(timeRange(next.startTime, next.endTime, s.locale))}</dd>
@@ -73,7 +76,7 @@ export function renderNext(data: TrainingData, s: ScheduleStrings, now = zagrebN
       ${next.coach ? `<dt class="text-white/55">${esc(s.coach)}</dt><dd class="text-white">${esc(next.coach)}</dd>` : ''}
     </dl>
     ${next.newDate ? `<p class="mt-3 text-sm font-medium text-gold">${esc(s.newTerm)}: ${esc(formatShortDate(next.newDate, s.locale))}, ${esc(timeRange(next.newStartTime ?? next.startTime, next.newEndTime, s.locale))}</p>` : ''}
-    ${off ? `<p class="sched-off-note mt-3 rounded-md bg-red-500/15 px-3 py-2 text-sm font-semibold text-red-300 ring-1 ring-inset ring-red-500/40">${esc(next.offLabel || s.offNote)}</p>` : ''}
+    ${off ? `<p class="sched-off-note mt-3 rounded-md bg-red-500/15 px-3 py-2 text-sm font-semibold text-red-300 ring-1 ring-inset ring-red-500/40">${esc(tr(next.offLabel, s) || s.offNote)}</p>` : ''}
     ${note ? `<p class="mt-3 text-sm ${off ? 'text-red-200/90' : 'text-white/70'}">${esc(note)}</p>` : ''}
     ${nextHeld ? `<p class="mt-4 border-t border-white/10 pt-3 text-sm text-white/75">${esc(s.nextHeld)}: <strong class="text-white">${esc(formatShortDate(nextHeld.date, s.locale))}, ${nextHeld.startTime}</strong> · ${esc(groupName(nextHeld, s))}</p>` : ''}
   `;
@@ -91,7 +94,7 @@ function groupByDay(list: Occurrence[]): Occurrence[][] {
   return days;
 }
 
-const sessionsLabel = (n: number) => `${n} treninga`; // 2, 3, 4… treninga
+const sessionsLabel = (n: number, s?: ScheduleStrings) => (s?.lang === 'en' ? `${n} sessions` : `${n} treninga`); // 2, 3, 4… treninga
 
 export function renderUpcoming(data: TrainingData, s: ScheduleStrings, limit = 8, now = zagrebNow()): string {
   // take whole days: a day is never cut in half by the limit
@@ -110,7 +113,7 @@ export function renderUpcoming(data: TrainingData, s: ScheduleStrings, limit = 8
     const note = noteOf(o, s);
     return `<div class="${multi ? 'sched-session' : ''} flex gap-3 sm:items-center">
         <div class="min-w-0 flex-1">
-          <div class="mb-1.5 sm:hidden">${badge(o.status, s, false, o.offLabel)}</div>
+          <div class="mb-1.5 sm:hidden">${badge(o.status, s, false, tr(o.offLabel, s))}</div>
           <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
             <p class="font-semibold ${o.status === 'cancelled' ? 'text-red-700 line-through decoration-red-500/70' : 'text-ink'}">${esc(timeRange(o.startTime, o.endTime, s.locale))}</p>
             <p class="${o.status === 'cancelled' ? 'text-red-700/85' : 'text-ink/80'}">${esc(groupName(o, s))}</p>
@@ -119,7 +122,7 @@ export function renderUpcoming(data: TrainingData, s: ScheduleStrings, limit = 8
           ${changeLine(o, s)}
           ${note ? `<p class="mt-1 text-sm ${o.status === 'cancelled' ? 'text-red-700/80' : 'text-ink/60'}">${esc(note)}</p>` : ''}
         </div>
-        <div class="hidden shrink-0 sm:block">${badge(o.status, s, false, o.offLabel)}</div>
+        <div class="hidden shrink-0 sm:block">${badge(o.status, s, false, tr(o.offLabel, s))}</div>
       </div>`;
   };
 
@@ -137,7 +140,7 @@ export function renderUpcoming(data: TrainingData, s: ScheduleStrings, limit = 8
           <div class="text-[0.65rem] uppercase text-white/85">${esc(new Intl.DateTimeFormat(s.locale, { month: 'short', timeZone: 'UTC' }).format(d))}</div>
         </div>
         <div class="min-w-0 flex-1">
-          ${multi ? `<p class="mb-2 flex flex-wrap items-center gap-2 text-sm font-semibold text-ink">${esc(ucFirst(new Intl.DateTimeFormat(s.locale, { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' }).format(d)))}<span class="rounded-full bg-gold/15 px-2 py-0.5 text-[0.7rem] font-bold uppercase tracking-wider text-gold-deep ring-1 ring-inset ring-gold/40">${esc(sessionsLabel(day.length))}</span></p>` : ''}
+          ${multi ? `<p class="mb-2 flex flex-wrap items-center gap-2 text-sm font-semibold text-ink">${esc(ucFirst(new Intl.DateTimeFormat(s.locale, { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' }).format(d)))}<span class="rounded-full bg-gold/15 px-2 py-0.5 text-[0.7rem] font-bold uppercase tracking-wider text-gold-deep ring-1 ring-inset ring-gold/40">${esc(sessionsLabel(day.length, s))}</span></p>` : ''}
           <div class="${multi ? 'grid gap-2.5' : ''}">${day.map((x) => session(x, multi)).join('')}</div>
         </div>
       </li>`;

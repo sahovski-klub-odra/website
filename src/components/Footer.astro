@@ -19,19 +19,19 @@ const address = formatAddress();
 const year = new Date().getFullYear();
 const usefulLinks = [
   {
-    title: 'Šahovski savezi i organizacije', icon: 'trophy',
+    title: t('footer.federations'), icon: 'trophy',
     links: [
-      { label: 'Hrvatski šahovski savez', href: 'https://hrvatski-sahovski-savez.hr/' },
-      { label: 'Zagrebački šahovski savez', href: 'https://www.zgss.hr/' },
-      { label: 'FIDE – Svjetska šahovska federacija', href: 'https://www.fide.com/' },
+      { label: t('footer.hss'), href: 'https://hrvatski-sahovski-savez.hr/' },
+      { label: t('footer.zgss'), href: 'https://www.zgss.hr/' },
+      { label: t('footer.fide'), href: 'https://www.fide.com/' },
     ],
   },
   {
-    title: 'Online šah i učenje', icon: 'crown',
+    title: t('footer.online'), icon: 'crown',
     links: [
-      { label: 'Lichess – Igraj šah online', href: 'https://lichess.org/' },
-      { label: 'Šahovske osnove', href: 'https://lichess.org/learn' },
-      { label: 'Šahovski zadaci', href: 'https://lichess.org/training' },
+      { label: t('footer.lichess'), href: 'https://lichess.org/' },
+      { label: t('footer.learn'), href: 'https://lichess.org/learn' },
+      { label: t('footer.puzzles'), href: 'https://lichess.org/training' },
     ],
   },
 ] as const;
@@ -42,11 +42,11 @@ const usefulLinks = [
       <a href={withBase(routes.home[lang])} class="inline-flex items-center gap-3 text-white">
         <KnightMark class="h-12 w-12 text-gold" />
         <span class="leading-none">
-          <span class="block text-sm text-white/80">{site.logoLine1}</span>
+          <span class="block text-sm text-white/80">{lang === 'en' ? t('club.logoLine1') : site.logoLine1}</span>
           <span class="block font-display text-3xl font-bold">{site.logoLine2}</span>
         </span>
       </a>
-      <p class="mt-5 max-w-md text-[0.95rem] leading-relaxed">{site.about}</p>
+      <p class="mt-5 max-w-md text-[0.95rem] leading-relaxed">{lang === 'en' ? t('club.about') : site.about}</p>
       {socials.length > 0 && (
         <ul class="mt-6 flex gap-2" aria-label={t('footer.follow')}>
           {socials.map(([key, url]) => (
@@ -68,7 +68,7 @@ const usefulLinks = [
     </nav>
 
     <nav aria-labelledby="footer-links" class="md:col-span-2 lg:col-span-5">
-      <h2 id="footer-links" class="eyebrow text-gold">Korisni linkovi</h2>
+      <h2 id="footer-links" class="eyebrow text-gold">{t('footer.links')}</h2>
       <div class="mt-4 grid gap-6 sm:grid-cols-2 lg:gap-5">
         {usefulLinks.map((g) => (
           <div>
@@ -78,7 +78,7 @@ const usefulLinks = [
                 <li>
                   <a href={l.href} target="_blank" rel="noopener noreferrer" class="footer-ext group inline-flex items-start gap-1.5 hover:text-gold">
                     <span>{l.label}</span><Icon name="external" size={12} class="mt-1 shrink-0 opacity-40 transition-opacity group-hover:opacity-100" />
-                    <span class="sr-only">(otvara se u novoj kartici)</span>
+                    <span class="sr-only">{t('a11y.newTab')}</span>
                   </a>
                 </li>
               ))}
@@ -102,7 +102,7 @@ const usefulLinks = [
     <div class="container-site flex flex-col gap-2 py-5 text-sm text-white/55 sm:flex-row sm:justify-between">
       <p>© {year} {site.name}. {t('footer.rights')}</p>
       {/* licence credit for the chess piece drawings used by the game viewer and the daily puzzle */}
-      <p class="text-xs text-white/40">Šahovske figure: <a href="https://commons.wikimedia.org/wiki/Category:SVG_chess_pieces/Standard" target="_blank" rel="noopener noreferrer" class="hover:text-gold">Cburnett, CC BY-SA 3.0</a></p>
+      <p class="text-xs text-white/40">{t('footer.pieces')}: <a href="https://commons.wikimedia.org/wiki/Category:SVG_chess_pieces/Standard" target="_blank" rel="noopener noreferrer" class="hover:text-gold">Cburnett, CC BY-SA 3.0</a></p>
     </div>
   </div>
 </footer>

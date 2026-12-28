@@ -1,4 +1,5 @@
 ---
+import { useTranslations, type Lang } from '../i18n/ui';
 /**
  * Club location on an embedded Google Map (official "Share → Embed a map" iframe, no API key)
  * with buttons that open the place or turn-by-turn directions in Google Maps.
@@ -6,13 +7,14 @@
  */
 import Icon from './Icon.astro';
 import { site, googleEmbedUrl, googleMapsLink, googleDirectionsLink } from '../lib/data';
-interface Props { class?: string; height?: string }
+interface Props { class?: string; height?: string; lang?: Lang }
 const { class: cls = '', height = 'h-[340px] sm:h-[400px] lg:h-[460px]' } = Astro.props;
+const t = useTranslations(Astro.props.lang ?? 'hr');
 ---
 <div class:list={['gmap', cls]}>
   <div class:list={['gmap__frame', height]}>
     <iframe
-      title={`Karta – ${site.name}, ${site.address.street}, ${site.address.locality}`}
+      title={`${t('map.title')} – ${site.name}, ${site.address.street}, ${site.address.locality}`}
       src={googleEmbedUrl()}
       class="h-full w-full border-0"
       loading="lazy"
@@ -21,7 +23,7 @@ const { class: cls = '', height = 'h-[340px] sm:h-[400px] lg:h-[460px]' } = Astr
     ></iframe>
   </div>
   <div class="gmap__bar">
-    <a href={googleDirectionsLink()} target="_blank" rel="noopener noreferrer" class="btn-gold"><Icon name="pin" size={18} /> Upute za dolazak</a>
-    <a href={googleMapsLink()} target="_blank" rel="noopener noreferrer" class="gmap__open">Otvori u Google kartama <Icon name="external" size={14} /></a>
+    <a href={googleDirectionsLink()} target="_blank" rel="noopener noreferrer" class="btn-gold"><Icon name="pin" size={18} /> {t('map.directions')}</a>
+    <a href={googleMapsLink()} target="_blank" rel="noopener noreferrer" class="gmap__open">{t('map.open')} <Icon name="external" size={14} /></a>
   </div>
 </div>

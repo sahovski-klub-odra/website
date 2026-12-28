@@ -11,8 +11,10 @@ import { getImage } from 'astro:assets';
 import Icon from './Icon.astro';
 import type { SlidePhoto } from '../lib/gallery';
 import { withBase, albumPath } from '../i18n/routes';
-interface Props { photos: SlidePhoto[] }
-const { photos } = Astro.props;
+import { useTranslations, type Lang } from '../i18n/ui';
+interface Props { photos: SlidePhoto[]; lang?: Lang }
+const { photos, lang = 'hr' } = Astro.props;
+const t = useTranslations(lang);
 const fmtSeason = (p: SlidePhoto) => p.album.season ?? String(p.album.date.getFullYear()) + '.';
 const SIZES = '(min-width: 1280px) 1216px, 100vw';
 // responsive WebP versions; photos 3+ get their address only when the slideshow comes near the screen
@@ -24,10 +26,10 @@ const slides = await Promise.all(
 );
 ---
 {photos.length > 0 && (
-  <div class="carousel" data-carousel aria-roledescription="carousel" aria-label="Najnovije fotografije iz galerije" tabindex="0">
+  <div class="carousel" data-carousel aria-roledescription="carousel" aria-label={t('carousel.label')} tabindex="0" data-play-label={t('carousel.play')} data-pause-label={t('carousel.pause')}>
     <div class="carousel__stage">
       {slides.map((p, i) => (
-        <figure class:list={['carousel__slide', i === 0 && 'is-active']} data-slide aria-roledescription="slide" aria-label={`${i + 1} od ${photos.length}`} aria-hidden={i === 0 ? undefined : 'true'}>
+        <figure class:list={['carousel__slide', i === 0 && 'is-active']} data-slide aria-roledescription="slide" aria-label={`${i + 1} ${t('carousel.of')} ${photos.length}`} aria-hidden={i === 0 ? undefined : 'true'}>
           {i < 2 ? (
             <img src={p.src} srcset={p.srcset} sizes={SIZES} alt={p.caption ?? p.album.title} width={p.width} height={p.height} loading="lazy" decoding="async" class="carousel__img" />
           ) : (
@@ -42,12 +44,12 @@ const slides = await Promise.all(
     </div>
     {photos.length > 1 && (
       <div class="carousel__controls" data-js-only>
-        <button type="button" class="carousel__btn" data-prev aria-label="Prethodna fotografija"><Icon name="chevronLeft" size={20} /></button>
-        <div class="carousel__dots" role="group" aria-label="Odabir fotografije">
-          {photos.map((_, i) => <button type="button" class="carousel__dot" data-dot={i} aria-label={`Fotografija ${i + 1}`} aria-current={i === 0 ? 'true' : undefined}></button>)}
+        <button type="button" class="carousel__btn" data-prev aria-label={t('carousel.prev')}><Icon name="chevronLeft" size={20} /></button>
+        <div class="carousel__dots" role="group" aria-label={t('carousel.pick')}>
+          {photos.map((_, i) => <button type="button" class="carousel__dot" data-dot={i} aria-label={`${t('carousel.photo')} ${i + 1}`} aria-current={i === 0 ? 'true' : undefined}></button>)}
         </div>
-        <button type="button" class="carousel__btn" data-next aria-label="Sljedeća fotografija"><Icon name="chevronRight" size={20} /></button>
-        <button type="button" class="carousel__btn carousel__toggle" data-toggle aria-label="Zaustavi izmjenu fotografija" aria-pressed="false">
+        <button type="button" class="carousel__btn" data-next aria-label={t('carousel.next')}><Icon name="chevronRight" size={20} /></button>
+        <button type="button" class="carousel__btn carousel__toggle" data-toggle aria-label={t('carousel.pause')} aria-pressed="false">
           <svg class="i-pause" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
           <svg class="i-play" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
         </button>
@@ -103,11 +105,11 @@ const slides = await Promise.all(
     toggle.addEventListener('click', () => {
       userPaused = !userPaused;
       toggle.setAttribute('aria-pressed', String(userPaused));
-      toggle.setAttribute('aria-label', userPaused ? 'Pokreni izmjenu fotografija' : 'Zaustavi izmjenu fotografija');
+      toggle.setAttribute('aria-label', (userPaused ? root.dataset.playLabel : root.dataset.pauseLabel) ?? '');
       schedule();
     });
     toggle.setAttribute('aria-pressed', String(userPaused));
-    if (userPaused) toggle.setAttribute('aria-label', 'Pokreni izmjenu fotografija');
+    if (userPaused) toggle.setAttribute('aria-label', root.dataset.playLabel ?? '');
     root.addEventListener('keydown', (e) => {
       if (e.key === 'ArrowLeft') go(index - 1);
       if (e.key === 'ArrowRight') go(index + 1);

@@ -6,7 +6,7 @@ import Footer from '../components/Footer.astro';
 import SideRails from '../components/SideRails.astro';
 import { site } from '../lib/data';
 import { useTranslations, type Lang } from '../i18n/ui';
-import { withBase, rssPath } from '../i18n/routes';
+import { withBase, rssPath, stripBase, alternatePath, hasAlternate } from '../i18n/routes';
 import defaultOg from '../assets/hero.jpg';
 import { getImage } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
@@ -49,7 +49,9 @@ const {
 const t = useTranslations(lang);
 const siteName = site.name;
 const fullTitle = seoTitle ? seoTitle : title ? `${title} | ${site.shortName}` : `${siteName} – ${t('site.tagline')}`;
-const desc = description || site.about;
+const desc = description || (lang === 'en' ? t('seo.home.description') : site.about);
+const _p = stripBase(Astro.url.pathname);
+const altPath = _p.endsWith('/') ? _p : `${_p}/`;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const abs = (p: string) => new URL(withBase(p), Astro.site).href;
 
@@ -95,6 +97,13 @@ const ld = [orgLd, ...(jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : []
     <link rel="icon" href={withBase('/favicon.svg')} type="image/svg+xml" />
     <link rel="apple-touch-icon" href={withBase('/apple-touch-icon.png')} />
     <link rel="sitemap" href={withBase('/sitemap-index.xml')} />
+    {hasAlternate(altPath) && (
+      <>
+        <link rel="alternate" hreflang="hr" href={new URL(withBase(alternatePath(altPath, 'hr')), Astro.site).href} />
+        <link rel="alternate" hreflang="en" href={new URL(withBase(alternatePath(altPath, 'en')), Astro.site).href} />
+        <link rel="alternate" hreflang="x-default" href={new URL(withBase(alternatePath(altPath, 'hr')), Astro.site).href} />
+      </>
+    )}
     <link rel="alternate" type="application/rss+xml" title={`${site.shortName} – ${t('nav.news')}`} href={withBase(rssPath(lang))} />
 
     <meta property="og:site_name" content={siteName} />

@@ -15,7 +15,7 @@ const names: Record<string, string> = { facebook: 'Facebook', instagram: 'Instag
 const form = site.contactForm;
 const showForm = form.provider !== 'none' && !!form.endpoint;
 ---
-<BaseLayout rails lang={lang} title={t('contact.title')} seoTitle={lang === 'hr' ? t('seo.contact.title') : undefined} description={t('contact.intro')}>
+<BaseLayout rails lang={lang} title={t('contact.title')} seoTitle={t('seo.contact.title')} description={t('contact.intro')}>
   <PageHeader title={t('contact.title')} intro={t('contact.intro')} />
   <div class="container-site grid gap-8 py-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)]">
     <div class="space-y-6">
@@ -24,7 +24,7 @@ const showForm = form.provider !== 'none' && !!form.endpoint;
         <dl class="mt-5 space-y-5">
           <div class="flex gap-4">
             <dt class="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-ink text-gold"><Icon name="pin" /><span class="sr-only">{t('contact.address')}</span></dt>
-            <dd class="pt-0.5"><p class="text-sm font-semibold uppercase tracking-wider text-ink/65" aria-hidden="true">{t('contact.address')}</p><address class="not-italic">{site.venue && <>{site.venue}<br /></>}{address.map((l) => <>{l}<br /></>)}</address></dd>
+            <dd class="pt-0.5"><p class="text-sm font-semibold uppercase tracking-wider text-ink/65" aria-hidden="true">{t('contact.address')}</p><address class="not-italic">{site.venue && <>{lang === 'en' ? t('club.venue') : site.venue}<br /></>}{address.map((l) => <>{l}<br /></>)}</address></dd>
           </div>
           {site.email && (
             <div class="flex gap-4">
@@ -46,7 +46,7 @@ const showForm = form.provider !== 'none' && !!form.endpoint;
             <ul class="mt-3 space-y-3">
               {site.contacts.map((c, i) => (
                 <li class="contact-person reveal rounded-lg bg-cream/60 p-3.5 ring-1 ring-ink/5" style={`--reveal-delay:${i * 70}ms`}>
-                  <p class="font-semibold">{c.name}{c.role && <span class="ml-2 text-sm font-normal text-ink/70">{c.role}</span>}</p>
+                  <p class="font-semibold">{c.name}{c.role && <span class="ml-2 text-sm font-normal text-ink/70">{lang === 'en' && /^voditelj/i.test(c.role) ? 'Club leader' : c.role}</span>}</p>
                   <p class="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-[0.93rem]">
                     {c.phone && <a class="link-gold inline-flex items-center gap-1.5" href={`tel:+385${c.phone.replace(/\D/g, '').replace(/^0/, '')}`}><Icon name="phone" size={15} />{c.phone}</a>}
                     {c.email && <a class="link-gold inline-flex items-center gap-1.5 break-all" href={`mailto:${c.email}`}><Icon name="mail" size={15} />{c.email}</a>}
@@ -91,8 +91,8 @@ const showForm = form.provider !== 'none' && !!form.endpoint;
 
     <section class="contact-map overflow-hidden rounded-xl bg-ink p-2 shadow-card ring-1 ring-gold/25 lg:sticky lg:top-28 lg:self-start" aria-labelledby="h-map">
       <h2 id="h-map" class="sr-only">{t('contact.map')}</h2>
-      <GoogleMap height="h-[380px] sm:h-[440px] lg:h-[520px]" />
+      <GoogleMap lang={lang} height="h-[380px] sm:h-[440px] lg:h-[520px]" />
     </section>
   </div>
-  {lang === 'hr' && <div class="container-site pb-14"><Faq id="faq-kontakt" class="max-w-4xl" /></div>}
+  <div class="container-site pb-14"><Faq id="faq-kontakt" class="max-w-4xl" lang={lang} /></div>
 </BaseLayout>

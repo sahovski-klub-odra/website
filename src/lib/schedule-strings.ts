@@ -1,6 +1,20 @@
 import { useTranslations, locales, type Lang } from '../i18n/ui';
 import type { ScheduleStrings } from './schedule-render';
 
+const SCHEDULE_EN: Record<string, string> = {
+  'Šahovska škola – mlađa skupina': 'Chess school – younger group',
+  'Šahovska škola – starija skupina': 'Chess school – older group',
+  'Šahovska škola - mlađa skupina': 'Chess school – younger group',
+  'Šahovska škola - starija skupina': 'Chess school – older group',
+  'Mlađa skupina': 'Younger group',
+  'Starija skupina': 'Older group',
+  'Zimska pauza': 'Winter break',
+  'Ljetna pauza': 'Summer break',
+  'Praznik': 'Public holiday',
+  'Blagdan': 'Holiday',
+  'Društveni dom Mala Mlaka': 'Mala Mlaka community centre',
+};
+
 export function scheduleStrings(lang: Lang): ScheduleStrings {
   const t = useTranslations(lang);
   const fmt = new Intl.DateTimeFormat(locales[lang], { weekday: 'short', timeZone: 'UTC' });
@@ -24,8 +38,10 @@ export function scheduleStrings(lang: Lang): ScheduleStrings {
     movedFrom: t('schedule.movedFrom'),
     prevMonth: t('schedule.prevMonth'),
     nextMonth: t('schedule.nextMonth'),
-    nextHeld: 'Sljedeći održani trening',
-    offNote: 'Trening se ne održava',
+    nextHeld: t('schedule.nextHeld'),
+    offNote: t('schedule.offNote'),
     weekdaysShort,
+    // the schedule data is entered in Croatian in the CMS; known phrases are shown in English on /en/
+    dict: lang === 'en' ? SCHEDULE_EN : undefined,
   };
 }

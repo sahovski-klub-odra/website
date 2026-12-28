@@ -2,10 +2,14 @@
 /** "Česta pitanja" – shared by Škola šaha and Kontakt (src/data/faq.json, editable in the CMS).
  * Answers are plain text; [text](/link) becomes a link, e-mail addresses and phone numbers become clickable. */
 import Icon from './Icon.astro';
-import data from '../data/faq.json';
+import dataHr from '../data/faq.json';
+import dataEn from '../data/faq.en.json';
+import { useTranslations, type Lang } from '../i18n/ui';
 import { withBase } from '../i18n/routes';
-interface Props { id?: string; jsonLd?: boolean; class?: string }
-const { id = 'faq', jsonLd = false, class: cls } = Astro.props;
+interface Props { id?: string; jsonLd?: boolean; class?: string; lang?: Lang }
+const { id = 'faq', jsonLd = false, class: cls, lang = 'hr' } = Astro.props;
+const t = useTranslations(lang);
+const data = lang === 'en' ? dataEn : dataHr;
 const items = (data.items ?? []).filter((i: { q?: string; a?: string }) => i.q?.trim() && i.a?.trim());
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const render = (a: string) =>
@@ -22,7 +26,7 @@ const ld = {
 ---
 {items.length > 0 && (
   <section class:list={['faq', cls]} aria-labelledby={`${id}-h`}>
-    <h2 id={`${id}-h`} class="font-display text-2xl font-bold sm:text-3xl">Česta pitanja</h2>
+    <h2 id={`${id}-h`} class="font-display text-2xl font-bold sm:text-3xl">{t('faq.title')}</h2>
     <div class="faq__list mt-5">
       {items.map((i) => (
         <details class="faq__item">

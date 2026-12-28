@@ -13,7 +13,7 @@ import {
   isHomework, HOMEWORK_CATEGORY, postsByLang, postsForListing,
 } from '../lib/blog';
 import { useTranslations } from '../i18n/ui';
-import { routes, withBase, categoryPath, tagPath } from '../i18n/routes';
+import { routes, withBase, categoryPath, tagPath, oldHomeworkPath } from '../i18n/routes';
 
 interface Props { post: Post }
 const { post } = Astro.props;
@@ -29,7 +29,7 @@ const hwUrl = routes.homework[lang];
 // homework is left out of the news listings, so a category used only by homework has no page: send it to the homework archive
 const listedCats = homework ? new Set((await postsForListing(lang)).flatMap((p) => p.data.categories.map(slugify))) : null;
 const catHref = (c: string) => (homework && (slugify(c) === HOMEWORK_CATEGORY || !listedCats!.has(slugify(c))) ? hwUrl : categoryPath(lang, slugify(c)));
-const tagHref = (tag: string) => (homework ? (slugify(tag) === 'stare-zadace' ? `${hwUrl}stare/` : hwUrl) : tagPath(lang, slugify(tag)));
+const tagHref = (tag: string) => (homework ? (slugify(tag) === 'stare-zadace' ? oldHomeworkPath(lang) : hwUrl) : tagPath(lang, slugify(tag)));
 
 const related = await relatedPosts(post, 3);
 // two articles with the same title (e.g. the same fixture in different seasons) get the year in <title>

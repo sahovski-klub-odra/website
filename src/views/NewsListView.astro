@@ -51,6 +51,12 @@ const pageSuffix = page > 1 ? ` – ${t('news.page')} ${page}` : '';
   </PageHeader>
 
   <div class="container-site py-12">
+    {lang === 'en' ? (
+      <p class="mb-10 flex flex-wrap items-center gap-x-4 gap-y-2 rounded-xl bg-ink/[0.04] px-5 py-4 text-ink/80 ring-1 ring-ink/5">
+        <span><Icon name="info" size={18} class="mr-1.5 inline text-gold-deep" />{t('news.inCroatian')}</span>
+        <a href={withBase(routes.news.hr)} lang="hr" class="link-gold font-semibold">{t('news.browseHr')}</a>
+      </p>
+    ) : (
     <nav aria-label={t('news.categories')} class="mb-10">
       <ul class="flex flex-wrap gap-2">
         <li>
@@ -88,6 +94,7 @@ const pageSuffix = page > 1 ? ` – ${t('news.page')} ${page}` : '';
         </ul>
       )}
     </nav>
+    )}
 
     {posts.length > 0 ? (
       <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">

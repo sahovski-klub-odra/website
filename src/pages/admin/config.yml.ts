@@ -179,6 +179,25 @@ ${scheduleRepo() ? '' : trainingCollection}
             fields:
               - { label: "Pitanje", name: q, widget: string }
               - { label: "Odgovor", name: a, widget: text }
+      - name: faq_en
+        label: "Česta pitanja – ENGLESKI (/en/)"
+        file: src/data/faq.en.json
+        fields:
+          - label: "Questions"
+            name: items
+            widget: list
+            collapsed: true
+            required: false
+            summary: "{{fields.q}}"
+            hint: "Engleska verzija čestih pitanja za stranice /en/chess-school/ i /en/contact/. Poveznica: [text](/en/schedule/)."
+            fields:
+              - { label: "Question", name: q, widget: string }
+              - { label: "Answer", name: a, widget: text }
+      - name: funfacts_en
+        label: "Jeste li znali? – ENGLESKI (Did you know?)"
+        file: src/data/fun-facts.en.json
+        fields:
+          - { label: "Facts", name: facts, widget: list, required: false, hint: "Engleske zanimljivosti za početnu stranicu /en/. Ne moraju odgovarati hrvatskima jedna-na-jednu." }
       - name: funfacts
         label: "Jeste li znali? (zanimljivosti)"
         file: src/data/fun-facts.json

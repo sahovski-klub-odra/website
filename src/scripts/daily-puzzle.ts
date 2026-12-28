@@ -19,6 +19,14 @@ import { parseDaily, checkMove, type DailyPuzzle } from '../lib/lichess-puzzle';
 const API = 'https://lichess.org/api/puzzle/daily';
 const LASTMOVE = { class: 'marker-lastmove', slice: 'markerSquare' };
 const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const EN = document.documentElement.lang === 'en';
+const M = EN
+  ? { white: 'White to move', black: 'Black to move', find: 'Find the best move – drag or click a piece.', wrong: 'Not quite. Try again.',
+      right: 'Correct! Keep going…', yourMove: 'Your move.', solved: 'Solved! Well done.', solution: 'Solution…',
+      shown: 'This is the solution. Click “Try again” and play it yourself.' }
+  : { white: 'Bijeli na potezu', black: 'Crni na potezu', find: 'Pronađite najbolji potez – povucite ili kliknite figuru.', wrong: 'Nije točno. Pokušajte ponovno.',
+      right: 'Točno! Nastavite…', yourMove: 'Vaš potez.', solved: 'Riješeno! Bravo.', solution: 'Rješenje…',
+      shown: 'Ovo je rješenje. Kliknite „Pokušaj ponovno” i odigrajte ga sami.' };
 
 const today = () => new Intl.DateTimeFormat('sv-SE', { timeZone: 'UTC' }).format(new Date());
 
@@ -63,7 +71,7 @@ class PuzzleBoard {
     const p = this.puzzle;
     const color = p.fen.split(' ')[1] === 'b' ? 'b' : 'w';
     (this.el.open as HTMLAnchorElement).href = `https://lichess.org/training/${encodeURIComponent(p.id)}`;
-    this.el.turn.textContent = color === 'w' ? 'Bijeli na potezu' : 'Crni na potezu';
+    this.el.turn.textContent = color === 'w' ? M.white : M.black;
     this.board = new Chessboard(this.el.board, {
       position: p.fen,
       orientation: color === 'w' ? COLOR.white : COLOR.black,
@@ -97,7 +105,7 @@ class PuzzleBoard {
     this.board.setPosition(this.puzzle.fen, false);
     this.mark(this.puzzle.lastMove);
     this.root.dataset.result = '';
-    this.say('Pronađite najbolji potez – povucite ili kliknite figuru.');
+    this.say(M.find);
     this.enableInput();
   }
 
@@ -129,7 +137,7 @@ class PuzzleBoard {
     if (verdict === 'wrong') {
       this.busy = true;
       this.root.dataset.result = 'wrong';
-      this.say('Nije točno. Pokušajte ponovno.', 'bad');
+      this.say(M.wrong, 'bad');
       // show the wrong move briefly, then take it back
       const before = this.chess.fen();
       const wrong = new Chess(before);
@@ -146,7 +154,7 @@ class PuzzleBoard {
     this.mark(uci);
     this.step++;
     if (verdict === 'mate' || this.step >= this.puzzle.solution.length) return this.solved(), true;
-    this.say('Točno! Nastavite…', 'good');
+    this.say(M.right, 'good');
     this.busy = true;
     const reply = this.puzzle.solution[this.step];
     setTimeout(() => {
@@ -155,7 +163,7 @@ class PuzzleBoard {
       this.mark(reply);
       this.step++;
       this.busy = false;
-      this.say('Vaš potez.', 'info');
+      this.say(M.yourMove, 'info');
     }, REDUCED ? 150 : 600);
     return true;
   }
@@ -163,14 +171,14 @@ class PuzzleBoard {
   private solved() {
     this.board.disableMoveInput();
     this.root.dataset.result = 'solved';
-    this.say('Riješeno! Bravo.', 'done');
+    this.say(M.solved, 'done');
   }
 
   private async showSolution() {
     this.reset();
     this.board.disableMoveInput();
     this.busy = true;
-    this.say('Rješenje…');
+    this.say(M.solution);
     for (const uci of this.puzzle.solution) {
       await new Promise((r) => setTimeout(r, REDUCED ? 200 : 750));
       this.apply(uci);
@@ -178,7 +186,7 @@ class PuzzleBoard {
       this.mark(uci);
     }
     this.root.dataset.result = 'shown';
-    this.say('Ovo je rješenje. Kliknite „Pokušaj ponovno” i odigrajte ga sami.', 'info');
+    this.say(M.shown, 'info');
   }
 }
 

@@ -19,8 +19,11 @@ export async function allPosts(): Promise<Post[]> {
   return cache;
 }
 
+/** Articles are written in Croatian only; the English interface lists the same Croatian articles. */
+export const contentLang = (_lang: Lang): Lang => 'hr';
 export async function postsByLang(lang: Lang) {
-  return (await allPosts()).filter((p) => postLang(p) === lang);
+  const l = contentLang(lang);
+  return (await allPosts()).filter((p) => postLang(p) === l);
 }
 
 /** Homework (category "Domaća zadaća") lives under Škola šaha → Zadaća, not in the news. */
