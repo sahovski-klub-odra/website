@@ -1,4 +1,4 @@
-/** Monthly FIDE rating update (scripts/update-fide-ratings.ts). Run with: npm test */
+/** FIDE rating parsing (scripts/check-fide-ratings.ts and the older list reader). Run with: npm test */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { mkdtempSync, writeFileSync } from 'node:fs';
@@ -61,4 +61,23 @@ test('applies ratings, keeps other fields, reports changes; refuses broken resul
   assert.equal(changes.length, 3);
   assert.equal(sanityCheck(1, 1, changes), null);
   assert.match(String(sanityCheck(40, 5, [])), /only 5 of 40/);
+});
+
+// --- per-player check from the FIDE profile page (scripts/check-fide-ratings.ts) ---
+import { parseFideProfile, parseLichessFide } from '../scripts/lib/fide-profile';
+
+const profile = `<div class="profile-games "> <div class="profile-standart profile-game "> <img src="/img/logo_std.svg" alt="standart" height=25> <p>1976</p><p style="font-size: 8px; padding:0; margin:0;">STANDARD <span class=inactiv_note>inactive</span></p> </div> <div class="profile-rapid profile-game "> <img src="/img/logo_rpd.svg" alt="rapid" height=25> <p>Not rated</p><p style="font-size: 8px; padding:0; margin:0;">RAPID<span class=inactiv_note></p> </div> <div class="profile-blitz profile-game "> <img src="/img/logo_blitz.svg " alt="blitz" height=25> <p>1960</p><p style="font-size: 8px; padding:0; margin:0;">BLITZ<span class=inactiv_note>inactive</p> </div> <!--profile-games--> </div> <div class="profile-info "> <div class="profile-info-row "> <h5>FIDE ID</h5> <p class="profile-info-id ">14506246</p> </div>`;
+
+test('reads standard, rapid and blitz from a FIDE profile page', () => {
+  assert.deepEqual(parseFideProfile(profile, '14506246'), { standard: 1976, rapid: null, blitz: 1960 });
+});
+
+test('ignores a FIDE page that is not the requested player', () => {
+  assert.equal(parseFideProfile(profile, '999'), null);
+  assert.equal(parseFideProfile('<html>Not found</html>', '14506246'), null);
+});
+
+test('reads the Lichess copy of the FIDE list', () => {
+  assert.deepEqual(parseLichessFide({ id: 14506246, name: 'Bacurin, Juraj', standard: 1976, blitz: 1960 }, '14506246'), { standard: 1976, rapid: null, blitz: 1960 });
+  assert.equal(parseLichessFide({ id: 1 }, '14506246'), null);
 });

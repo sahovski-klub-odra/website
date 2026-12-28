@@ -119,6 +119,18 @@ Do tog vremena ispod zadaće stoji samo zaključan gumb „Rješenja”. Rješen
 
 Članak koji nema naslovnu fotografiju na karticama i pri dijeljenju dobiva opću naslovnu sliku kluba.
 
+### FIDE rejtinzi članova (automatski)
+
+Rejtinze na stranici Članovi kluba ne treba ručno mijenjati:
+
+1. **2. u mjesecu** (FIDE novu listu objavljuje 1.) automatski se otvori FIDE profil svakog člana s FIDE ID-jem (npr. `https://ratings.fide.com/profile/14506246`) i usporede se standardni, ubrzani i brzopotezni rejting. Promijenjeni se spreme i stranica se ponovno objavi.
+2. **5. u mjesecu** ista provjera radi još jednom kao kontrola – ispravi sve što 2. nije uspjelo (npr. ako FIDE tog dana nije radio).
+3. Kad su provjereni svi igrači, datum „Popis ažuriran” na stranici postavi se na dan provjere.
+
+Ako FIDE ne odgovara, isti službeni rejtinzi čitaju se s Lichessa, koji preuzima FIDE listu. Rezultat svake provjere (tko je promijenjen, s kojeg izvora) vidi se na GitHubu: **Actions → Update FIDE ratings** → zadnje pokretanje. Provjera se može pokrenuti i ručno gumbom **Run workflow**. Rejting se nikad ne briše automatski – ako FIDE kod nekog igrača pokazuje „Not rated”, to se samo zapiše kao napomena.
+
+Za novog člana dovoljno je u CMS-u upisati njegov FIDE ID – od sljedeće provjere rejtinzi mu se ažuriraju sami.
+
 ## Način 2: izravno na GitHubu (rezervni način)
 
 ### Otkazivanje ili promjena jednog treninga
