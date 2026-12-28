@@ -31,7 +31,8 @@ export const lastError: Record<string, string> = {};
 
 async function get(url: string, ms: number): Promise<Response | null> {
   const host = new URL(url).host;
-  for (let attempt = 0; attempt < 3; attempt++) {
+  // a 429 is retried once after a minute; if Lichess still refuses, the player is tried again in the next pass
+  for (let attempt = 0; attempt < 2; attempt++) {
     try {
       const r = await fetch(url, {
         signal: AbortSignal.timeout(ms),
