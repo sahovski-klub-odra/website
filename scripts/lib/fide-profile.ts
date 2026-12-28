@@ -62,6 +62,11 @@ export async function fetchRatings(id: string, opts: { fideTimeout?: number; ski
     }
   }
   const res = await get(`https://lichess.org/api/fide/player/${id}`, 20000);
+  // Lichess only lists players who have at least one FIDE rating: 404 = no standard, rapid or blitz rating
+  if (!res && lastError['lichess.org'] === 'HTTP 404') {
+    delete lastError['lichess.org'];
+    return { r: { standard: null, rapid: null, blitz: null }, source: 'Lichess' };
+  }
   if (res) {
     const r = parseLichessFide(await res.json().catch(() => null), id);
     if (r) return { r, source: 'Lichess' };
