@@ -27,24 +27,33 @@ const failed: string[] = [];
 const sources: Record<Source, number> = { FIDE: 0, Lichess: 0 };
 let fideDown = 0;
 
-for (const m of withId) {
-  const id = String(m.fideId).trim();
-  // once FIDE has failed for several players in a row it is down: go straight to Lichess for the rest
-  const got = await fetchRatings(id, { skipFide: fideDown >= 3 });
-  if (!got) { failed.push(`${m.name} (${id})`); continue; }
-  if (got.source === 'FIDE') fideDown = 0; else fideDown++;
-  sources[got.source]++;
-  const r: FideRatings = got.r;
-  for (const f of Object.keys(fields) as (keyof typeof fields)[]) {
-    const from = (m[f] as number | null | undefined) ?? null;
-    const to = r[fields[f]];
-    if (from === to) continue;
-    if (to === null) { notes.push(`${m.name}: ${names[f]} ${from} na našoj stranici, na FIDE-u „Not rated” – nije mijenjano`); continue; }
-    changes.push({ name: m.name, field: f, from, to });
-    m[f] = to;
+const sleep = (ms: number) => new Promise((res) => setTimeout(res, ms));
+let todo = withId;
+// up to three passes: players that could not be read (e.g. Lichess "too many requests") are tried again after a pause
+for (let pass = 0; pass < 3 && todo.length; pass++) {
+  if (pass) { console.log(`Ponovni pokušaj za ${todo.length} igrača nakon pauze…`); await sleep(120000); }
+  const again: Member[] = [];
+  for (const m of todo) {
+    const id = String(m.fideId).trim();
+    // once FIDE has failed for several players in a row it is down: go straight to Lichess for the rest
+    const got = await fetchRatings(id, { skipFide: fideDown >= 3 });
+    await sleep(3000); // be gentle with the servers (Lichess: one request at a time)
+    if (!got) { again.push(m); continue; }
+    if (got.source === 'FIDE') fideDown = 0; else fideDown++;
+    sources[got.source]++;
+    const r: FideRatings = got.r;
+    for (const f of Object.keys(fields) as (keyof typeof fields)[]) {
+      const from = (m[f] as number | null | undefined) ?? null;
+      const to = r[fields[f]];
+      if (from === to) continue;
+      if (to === null) { notes.push(`${m.name}: ${names[f]} ${from} na našoj stranici, na FIDE-u „Not rated” – nije mijenjano`); continue; }
+      changes.push({ name: m.name, field: f, from, to });
+      m[f] = to;
+    }
   }
-  await new Promise((res) => setTimeout(res, 1500)); // be gentle with the servers (Lichess: one request at a time)
+  todo = again;
 }
+failed.push(...todo.map((m) => `${m.name} (${m.fideId})`));
 
 const checked = withId.length - failed.length;
 const problem = sanityCheck(withId.length, checked, changes);
