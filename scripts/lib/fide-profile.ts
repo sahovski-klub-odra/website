@@ -26,16 +26,28 @@ export function parseLichessFide(json: unknown, id: string): FideRatings | null 
   return { standard: num(j.standard), rapid: num(j.rapid), blitz: num(j.blitz) };
 }
 
+/** Last failure per host, for the run report. */
+export const lastError: Record<string, string> = {};
+
 async function get(url: string, ms: number): Promise<Response | null> {
-  try {
-    const r = await fetch(url, {
-      signal: AbortSignal.timeout(ms),
-      headers: { 'user-agent': 'SK-Odra-website/1.0 (+https://sahovski-klub.com; monthly club rating check)' },
-    });
-    return r.ok ? r : null;
-  } catch {
-    return null;
+  const host = new URL(url).host;
+  for (let attempt = 0; attempt < 3; attempt++) {
+    try {
+      const r = await fetch(url, {
+        signal: AbortSignal.timeout(ms),
+        headers: { 'user-agent': 'SK-Odra-website/1.0 (+https://sahovski-klub.com; monthly club rating check)', accept: '*/*' },
+      });
+      if (r.ok) return r;
+      lastError[host] = `HTTP ${r.status}`;
+      // Lichess asks API users to wait a full minute after "429 Too Many Requests"
+      if (r.status === 429) { await new Promise((res) => setTimeout(res, 61000)); continue; }
+      return null;
+    } catch (e) {
+      lastError[host] = (e as Error).name === 'TimeoutError' ? 'timeout' : String((e as Error).message ?? e).slice(0, 80);
+      return null;
+    }
   }
+  return null;
 }
 
 export type Source = 'FIDE' | 'Lichess';

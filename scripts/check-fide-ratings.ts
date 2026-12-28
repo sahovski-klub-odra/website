@@ -7,7 +7,7 @@
  * When every player could be checked, the "Popis ažuriran" date (members.json "updated") is set to today.
  */
 import { readFileSync, writeFileSync, appendFileSync } from 'node:fs';
-import { fetchRatings, type Source } from './lib/fide-profile';
+import { fetchRatings, lastError, type Source } from './lib/fide-profile';
 import { sanityCheck, type Change, type FideRatings, type Member } from './lib/fide-ratings';
 
 const dry = process.argv.includes('--dry-run');
@@ -43,7 +43,7 @@ for (const m of withId) {
     changes.push({ name: m.name, field: f, from, to });
     m[f] = to;
   }
-  await new Promise((res) => setTimeout(res, 700)); // be gentle with the servers
+  await new Promise((res) => setTimeout(res, 1500)); // be gentle with the servers (Lichess: one request at a time)
 }
 
 const checked = withId.length - failed.length;
@@ -58,7 +58,7 @@ const summary = [
   `Promijenjenih rejtinga: ${changes.length}`,
   ...changes.map((c) => `- ${c.name} (${names[c.field]}): ${c.from ?? '–'} → ${c.to}`),
   ...(notes.length ? ['', 'Napomene:', ...notes.map((n) => `- ${n}`)] : []),
-  ...(failed.length ? ['', `Nije uspjelo provjeriti: ${failed.join(', ')}`] : []),
+  ...(failed.length ? ['', `Nije uspjelo provjeriti: ${failed.join(', ')}`, `Zadnje greške: ${JSON.stringify(lastError)}`] : []),
   ...(problem ? ['', `NIJE SPREMLJENO: ${problem}`] : []),
   '',
   complete ? `Datum „Popis ažuriran” postavljen na ${today}.` : 'Datum „Popis ažuriran” nije promijenjen jer provjera nije potpuna.',
@@ -66,7 +66,7 @@ const summary = [
 console.log(summary);
 if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, summary + '\n');
 // one-line result as an annotation, visible on the run page
-console.log(`::notice title=FIDE rejtinzi (${label})::provjereno ${checked}/${withId.length}, promjena ${changes.length}${failed.length ? `, neuspjelo ${failed.length}` : ''}${changes.length ? ': ' + changes.map((c) => `${c.name} ${names[c.field]} ${c.from ?? '–'}→${c.to}`).join('; ') : ''}`);
+console.log(`::notice title=FIDE rejtinzi (${label})::provjereno ${checked}/${withId.length} (FIDE ${sources.FIDE}, Lichess ${sources.Lichess}), promjena ${changes.length}${failed.length ? `, neuspjelo ${failed.length} ${JSON.stringify(lastError)}` : ''}${changes.length ? ': ' + changes.map((c) => `${c.name} ${names[c.field]} ${c.from ?? '–'}→${c.to}`).join('; ') : ''}`);
 
 if (problem) process.exit(1);
 if (!dry) {
