@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-28",
+  "updated": "2027-01-02",
   "source": "http://sahovski-klub.com/clanovi/",
   "members": [
     {
@@ -38,7 +38,7 @@
       "fideId": "14552523",
       "rating": 1926,
       "ratingRapid": 1793,
-      "ratingBlitz": 1926,
+      "ratingBlitz": 1909,
       "birthYear": 2004
     },
     {
@@ -90,7 +90,7 @@
       "registrationNumber": "334",
       "fideId": "14503328",
       "rating": 2008,
-      "ratingBlitz": 1972,
+      "ratingBlitz": 1993,
       "birthYear": 1974
     },
     {
@@ -110,7 +110,7 @@
       "fideId": "14503247",
       "rating": 2043,
       "ratingRapid": 2037,
-      "ratingBlitz": 2047,
+      "ratingBlitz": 2045,
       "birthYear": 1974
     },
     {
@@ -129,8 +129,8 @@
       "registrationNumber": "10969",
       "fideId": "14543770",
       "rating": 2132,
-      "ratingRapid": 1996,
-      "ratingBlitz": 2214,
+      "ratingRapid": 2033,
+      "ratingBlitz": 2231,
       "birthYear": 2004
     },
     {
@@ -150,7 +150,7 @@
       "fideId": "14545004",
       "rating": 1857,
       "ratingRapid": 1816,
-      "ratingBlitz": 1895,
+      "ratingBlitz": 1947,
       "birthYear": 2004
     },
     {
@@ -266,8 +266,8 @@
       "category": "IV",
       "registrationNumber": "18367",
       "fideId": "79324100",
-      "rating": 1644,
-      "ratingRapid": 1644,
+      "rating": 1621,
+      "ratingRapid": 1669,
       "ratingBlitz": 1658,
       "birthYear": 2015
     },
